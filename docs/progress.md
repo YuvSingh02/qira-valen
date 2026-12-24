@@ -45,3 +45,5 @@
 - 2026-12-24: expression batch (12 images): 5 PASS / 6 HELD / 1 REJECT. Proposed V2 = 36 images; V1 untouched. See `docs/audit/expressions1_audit.md`.
 
 - 2026-12-24: V2 frozen as the final dataset (36). Captioned with Mick's tagger, all 36 captions corrected, 36 pairs verified. Training config prepared, not started. See `docs/audit/captions_v2_audit.md`, `docs/training_plan.md`.
+
+- 2026-12-24: **LoRA training paused at step 1500** as instructed (`docs/training_log.md`). Checkpoints 750-1500 evaluated: 1500 is best (identity 8.5, realism 7.5, usability 7.5). Main faults: ageing in serious close-ups and leak without the trigger (`docs/audit/eval1_1500_audit.md`). **Gate: owner review.**

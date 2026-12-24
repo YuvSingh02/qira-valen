@@ -34,7 +34,7 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 
 Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/training_v2` (72 files). **Next gate: the owner approves training** with `configs/qira_krea2_lora.yaml`; steps in `docs/training_plan.md`. Nothing of the trainer is installed yet.
 
-## Latest state (2026-12-24, LoRA training running, automatic stop at step 1500)
+## Latest state (2026-12-24, LoRA training PAUSED at step 1500, evaluation done, waiting for the owner)
 
 - Job `Q1r4V4l3n_krea2_v1` in AI Toolkit (`5686b55`), max 3000 steps, **must not pass 1500 without the owner's approval**. Pause and resume were proven first on a throwaway job (`docs/training_log.md`).
 - Tools: `scripts/training/aitk.py` (ui, submit, pause, resume, stop, status, opt), `scripts/training/backup_watch.py` (every 250 steps: LoRA + optimizer + config + log + SHA256SUMS to private HF `training/Q1r4V4l3n_krea2_v1/step_NNNN`).
@@ -42,3 +42,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - To resume on a new box: install with F05's `install_ai_toolkit.sh`, restore `dataset/training_v2` and one `step_NNNN` folder into `ai-toolkit/output/<job name>/` (LoRA + `optimizer.pt`), check SHA256SUMS, submit the same config. It continues from the step in the LoRA's metadata.
 - Not saved by AI Toolkit: random-number state and image order. A resumed run is a true continuation, but not bit-identical to an uninterrupted one. The learning rate is constant, so no scheduler state is lost.
 - Evaluation: `bash scripts/evaluation/run_eval.sh` (checkpoints 750, 1000, 1250, 1500).
+- Results: `docs/training_log.md`, `docs/audit/eval1_1500_audit.md`. Best so far: 1500. **Next gate: the owner decides on a small prompt/strength test, or on continuing to 3000.**

@@ -24,3 +24,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-24: expression batch: 334 s generation, about USD 0.07 (idle time not included).
 
 - 2026-12-24: captioning: 100 s of tagging plus about 5 min of setup and an 8.89 GB model download.
+
+- 2026-12-24: LoRA training to step 1500: 1.47 h, about USD 1.08. Evaluation (144 images + sheets): 0.75 h, about USD 0.55. Setup, downloads and resume test: about 0.4 h, USD 0.30. Whole project so far about USD 5.1 (estimate from 16:49 UTC at USD 0.734/h, storage and bandwidth not included).
