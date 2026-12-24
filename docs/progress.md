@@ -12,3 +12,9 @@
   - Leggings width at row 1190, original 516 px: B1 532, B2 538, B3 544, B4 554, B5 564, B6 574. Waistband at row 1000, original 430 px: 424, 421, 418, 415, 412, 409.
   - Backup: private HF `candidates/body_edit_round1/`, `HF_OK 39`, 0 bad.
   - **Gate: awaiting the owner's choice of master.** No dataset, captioning or training.
+- 2026-12-24: **Q05 locked as provisional master** (`configs/provisional_master.json`; sha256 checked on the box; private HF `provisional_master/`). The B1-B6 body edits had finished before the owner's "do not edit yet"; they are separate files and are on hold.
+- 2026-12-24: **Candidate round 2 done**: Q13-Q24, 12 individually written prompts and seeds (`configs/candidates_round2.json`), Krea 2 Turbo, no LoRA, real editor, 10-12 s each, `POST_OK 12`. No downloads.
+  - Sheets with Q05 first, images, crops, evidence: private HF `candidates/round2/`, `HF_OK 60` (includes the Q05 copy), 0 bad.
+  - Observations: faces clearly distinct. Body wording was identical, but the build followed the face wording: Q13, Q17, Q19, Q23 plus-size; Q14, Q15, Q16, Q18, Q20, Q22 slim; Q21 and Q24 closest to the requested hourglass.
+  - Off-brief: Q18 hair reads auburn, not chestnut; Q19 hair near black; Q20 looks older than 25.
+  - **Gate: awaiting the owner's selection.** No dataset, captioning or training.

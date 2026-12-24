@@ -6,3 +6,4 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 |---|---|---|---|
 | Step 2: setup + 12 candidates + backup (2026-12-24, approx. 16:49-17:07 UTC) | ~0.3 h | ~$0.22 (estimate: rate x time; excludes storage/bandwidth) | 18.64 GB Krea models |
 | Body edit round 1: models + 6 edits + backup (approx. 17:07-17:21 UTC, incl. waiting) | ~0.25 h | ~$0.18 (estimate) | 18.77 GB klein files |
+| Round 2: 12 candidates + backup (approx. 17:21-17:28 UTC) | ~0.12 h | ~$0.09 (estimate) | none |
