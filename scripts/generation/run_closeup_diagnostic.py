@@ -27,11 +27,12 @@ def refsize(p):                                        # Mick's crop+resize only
     while td: k = td.pop(); k2[k] = p[k]; td += [x[0] for x in p[k]["inputs"].values() if isinstance(x, list) and x[0] not in k2]
     h = P.run(B, {**k2, "z": {"class_type": "SaveImage", "inputs": {"images": ["562", 0], "filename_prefix": "qira/diag/ref"}}}); im = h["outputs"]["z"]["images"][0]; return Image.open(C / "output" / im["subfolder"] / im["filename"]).size
 for i, p in jobs.items():
-    t0 = time.time(); h = P.run(B, p); e = ex(h); t = next(x for x in cfg["tests"] if x["id"] == i)
+    t0 = time.time(); h = P.run(B, p); assert h["status"]["status_str"] == "success", str(h["status"])[:900]
+    e = ex(h); t = next(x for x in cfg["tests"] if x["id"] == i)
     d = sorted([n, a, base[n]["inputs"][a], e[n]["inputs"][a]] for n in e for a in e[n]["inputs"] if e[n]["inputs"][a] != base[n]["inputs"][a])
     assert set(e) == set(base) and {(x[0], x[1]) for x in d} == {(n, a) for n, kv in t["set"].items() for a in kv}, (i, d)
     assert not any(isinstance(x[3], list) for x in d), "a link still drives the changed input"
-    proof[i] = {"variable": t["variable"], "executed_changes": d, "face_reference_px": refsize(e)}; print(i, "PROOF", t["variable"], [(x[0], x[1], str(x[2])[:24], "->", str(x[3])[:24]) for x in d], "face ref", proof[i]["face_reference_px"], flush=True) assert h["status"]["status_str"] == "success", str(h["status"])[:900]
+    proof[i] = {"variable": t["variable"], "executed_changes": d, "face_reference_px": refsize(e)}; print(i, "PROOF", t["variable"], [(x[0], x[1], str(x[2])[:24], "->", str(x[3])[:24]) for x in d], "face ref", proof[i]["face_reference_px"], flush=True)
     im = h["outputs"][save]["images"][0]; f = O / "images" / f"{i}.png"; shutil.copy(C / "output" / im["subfolder"] / im["filename"], f); shutil.copy(f, C / f"input/qira/diag_{i}.png")
     h = P.run(B, P.crop_prompt(info, f"qira/diag_{i}.png", f"qira/diag_faces/{i}")); im = h["outputs"]["3"]["images"][0]; shutil.copy(C / "output" / im["subfolder"] / im["filename"], O / "faces" / f"{i}.png")
     res.append({"id": i, "sha256": sha(f), "seconds": round(time.time() - t0, 1)}); print(res[-1], flush=True)
