@@ -1,0 +1,6 @@
+{
+ "character": "Qira Valen", "approved": "C5 (owner, 2026-12-24)",
+ "master": {"file": "master/master_QIRA_C5_final.png", "sha256": "826ab42b137393f5ef38244c18e2fd9aededc0eabcce90f7a723d574ed2256e8", "licence": "contains FLUX.2 klein 9B output (Q-R1)"},
+ "twin_krea_only": {"file": "master/master_QIRA_C5_twin_krea_only.png", "sha256": "3693bcc401a435673d2232750ddf787aa33d5e7b336e4ba0f3ca97a7efc10e4a", "licence": "Krea 2 only"},
+ "identity_source": "configs/provisional_master.json (Q05)"
+}

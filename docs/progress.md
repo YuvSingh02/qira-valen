@@ -25,3 +25,5 @@
   - Minor: a thin dark remnant of the old leggings beside the hand on the image's left; side creases in the tank remain in C1-C4.
   - Backup: private HF `candidates/body_edit_round2/`, `HF_OK 37`, 0 bad. Made with klein 9B, so Q-R1 applies.
   - **Gate: awaiting the owner's approval of one image as master.** No dataset, captioning or training.
+- 2026-12-24: **C5 approved as Qira's final appearance.** Final master and a Krea-only twin saved; face and hair 0 difference vs Q05 in both. 24-pass CCC copy built and preflighted (749 nodes, 0 problems, not queued). Audit: `docs/dataset_audit_before_generation.md`. Private HF `master/` and `dataset_prep/`, `HF_OK 9`.
+  - **Gate: licence route (Q-R1).** No dataset image generated.

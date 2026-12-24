@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 2. Character selected: Q05 (`configs/provisional_master.json`). Body variations B1-B6 (original outfit) and C1-C6 (activewear, same body settings) are done and backed up. **Gate:** the owner approves one body as the master. No dataset, captioning or training before that. Rerun: `run_body_edit_q05.py --config configs/body_edit_round2.json`.
+**Stage:** Step 3 prepared, not started. Master: C5 (`configs/master.json`). The 24-pass CCC copy is preflighted. **Gate:** the owner chooses the licence route (`docs/dataset_audit_before_generation.md`). On a new box: `setup_qira_krea.sh`, `add_body_edit.sh`, fetch `master/` from private HF into ComfyUI `input/master_QIRA_C5.png`, `prep_ccc.sh`, then run Mick's 24 passes with the F05 `run_ccc_original_ui.py`. No captioning or training before the curated dataset is approved.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)

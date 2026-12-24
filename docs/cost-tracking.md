@@ -8,3 +8,4 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 | Body edit round 1: models + 6 edits + backup (approx. 17:07-17:21 UTC, incl. waiting) | ~0.25 h | ~$0.18 (estimate) | 18.77 GB klein files |
 | Round 2: 12 candidates + backup (approx. 17:21-17:28 UTC) | ~0.12 h | ~$0.09 (estimate) | none |
 | Body edit round 2 + backup (approx. 17:28-17:41 UTC, incl. idle) | ~0.22 h | ~$0.16 (estimate) | none |
+| Master, audit, CCC preflight (approx. 17:41-17:52 UTC, incl. idle) | ~0.18 h | ~$0.13 (estimate) | none (node code only) |
