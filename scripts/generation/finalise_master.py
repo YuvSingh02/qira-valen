@@ -12,7 +12,7 @@ assert sha(C5) == "bf5dd405420e13a0b88d56c09eb1902c61c9011e3ec71b59e6a5258422876
 c = np.asarray(Image.open(C5).convert("RGB")).astype(float); q = np.asarray(Image.open(Q).convert("RGB")).astype(int); out = c.copy(); H, W = c.shape[:2]
 # 1 left of image: refill the patch from the clean fabric to its right, slightly darker towards the thigh edge
 ys = np.arange(H); edge = np.interp(ys, [1331, 1350, 1372, 1385, 1402, 1424, 1439], [273.4, 275.2, 279.6, 282.2, 285.2, 291.8, 297.4]); X = np.arange(W)[None, :]
-d = X - edge[:, None]; m = np.clip(d + .5, 0, 1) * np.clip((36 - d) / 8, 0, 1) * np.clip((ys - 1326) / 8, 0, 1)[:, None]; m[:1326] = 0
+d = X - edge[:, None]; m = np.clip(d + .5, 0, 1) * np.clip((36 - d) / 8, 0, 1) * np.clip((ys - 1296) / 36, 0, 1)[:, None]; m[:1296] = 0
 low = np.stack([gaussian_filter(c[..., k], 4) for k in range(3)], -1); tex = np.roll(c, -44, 1) - np.roll(low, -44, 1)
 base = np.roll(low, -44, 1) * (.80 + .20 * np.clip(d / 30, 0, 1))[..., None]; out = out * (1 - m[..., None]) + (base + tex) * m[..., None]
 # 2 right of image: navy sliver between thumb and fingers becomes shadowed sage
