@@ -1,0 +1,367 @@
+{
+ "name": "final_v2",
+ "status": "FROZEN: Qira Valen's final training dataset, approved by the owner 2026-12-25 (their local date)",
+ "pass": [
+  {
+   "file": "batch1/images/*T-POSE*.png",
+   "label": "T-POSE",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "frontal",
+   "setting": "plain",
+   "id": "qira_01"
+  },
+  {
+   "file": "batch1/images/*BACK-VIEW*.png",
+   "label": "BACK-VIEW",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "behind",
+   "setting": "plain",
+   "id": "qira_02"
+  },
+  {
+   "file": "batch1/images/*LOW-ANGLE*.png",
+   "label": "LOW-ANGLE",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_03"
+  },
+  {
+   "file": "batch1/images/*FOREST*.png",
+   "label": "FOREST",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "turned",
+   "setting": "outdoor",
+   "id": "qira_04"
+  },
+  {
+   "file": "batch1/images/*SIDE-WALK*.png",
+   "label": "SIDE-WALK",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "profile",
+   "setting": "plain",
+   "id": "qira_05"
+  },
+  {
+   "file": "batch1/images/*CANYON*.png",
+   "label": "CANYON",
+   "outfit": "master outfit",
+   "framing": "full",
+   "view": "behind",
+   "setting": "outdoor",
+   "id": "qira_06"
+  },
+  {
+   "file": "soft_set1/images/EYES-CLOSED.png",
+   "label": "EYES-CLOSED",
+   "outfit": "white linen shirt",
+   "framing": "close",
+   "view": "frontal",
+   "setting": "plain",
+   "id": "qira_07"
+  },
+  {
+   "file": "soft_set1/images/THREE-QUARTER.png",
+   "label": "THREE-QUARTER",
+   "outfit": "black turtleneck",
+   "framing": "close",
+   "view": "turned",
+   "setting": "plain",
+   "id": "qira_08"
+  },
+  {
+   "file": "soft_set1/images/QUIET-ANGER.png",
+   "label": "QUIET-ANGER",
+   "outfit": "grey hoodie",
+   "framing": "medium",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_09"
+  },
+  {
+   "file": "soft_set2/images/I03-THREEQ-SMILE.png",
+   "label": "I03 THREE-QUARTER SMILE",
+   "outfit": "striped top",
+   "framing": "close",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_10"
+  },
+  {
+   "file": "soft_set2/images/I05-ARMCHAIR-BOOK.png",
+   "label": "I05 ARMCHAIR",
+   "outfit": "burgundy dress",
+   "framing": "full",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_11"
+  },
+  {
+   "file": "soft_set2/images/I06-KITCHEN-STAND.png",
+   "label": "I06 KITCHEN",
+   "outfit": "blue shirt",
+   "framing": "full",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_12"
+  },
+  {
+   "file": "soft_set2/images/I07-HALLWAY-WALK.png",
+   "label": "I07 HALLWAY WALK",
+   "outfit": "charcoal blazer",
+   "framing": "full",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_13"
+  },
+  {
+   "file": "soft_set2/images/I08-DESK-THINK.png",
+   "label": "I08 DESK",
+   "outfit": "plaid shirt",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_14"
+  },
+  {
+   "file": "soft_set2/images/O02-LAKE-STAND.png",
+   "label": "O02 LAKE",
+   "outfit": "olive jacket",
+   "framing": "full",
+   "view": "frontal",
+   "setting": "outdoor",
+   "id": "qira_15"
+  },
+  {
+   "file": "soft_set3/images/F1-FRONT-NEUTRAL.png",
+   "label": "F1 FRONT NEUTRAL",
+   "outfit": "lavender t-shirt",
+   "framing": "close",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_16"
+  },
+  {
+   "file": "soft_set3/images/F3-FRONT-OUTDOOR.png",
+   "label": "F3 FRONT OUTDOOR",
+   "outfit": "grey coat",
+   "framing": "close",
+   "view": "frontal",
+   "setting": "outdoor",
+   "id": "qira_17"
+  },
+  {
+   "file": "soft_set3/images/P2-PROFILE-RIGHT.png",
+   "label": "P2 PROFILE RIGHT",
+   "outfit": "trench coat",
+   "framing": "close",
+   "view": "profile",
+   "setting": "outdoor",
+   "id": "qira_18"
+  },
+  {
+   "file": "soft_set3/images/T1-THREEQ-CALM.png",
+   "label": "T1 THREE-QUARTER",
+   "outfit": "gingham shirt",
+   "framing": "close",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_19"
+  },
+  {
+   "file": "soft_set3/images/W2-STUDIO-SMILE.png",
+   "label": "W2 STUDIO SMILE",
+   "outfit": "purple sweater",
+   "framing": "medium",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_20"
+  },
+  {
+   "file": "soft_set3/images/C1-COFFEE-CANDID.png",
+   "label": "C1 COFFEE",
+   "outfit": "navy sweatshirt",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_21"
+  },
+  {
+   "file": "soft_set4/images/A2-RIVER-PROFILE.png",
+   "label": "A2 RIVER PROFILE",
+   "outfit": "green parka",
+   "framing": "medium",
+   "view": "profile",
+   "setting": "outdoor",
+   "id": "qira_22"
+  },
+  {
+   "file": "soft_set4/images/A3-LOOK-BACK.png",
+   "label": "A3 LOOK BACK",
+   "outfit": "red raincoat",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "outdoor",
+   "id": "qira_23"
+  },
+  {
+   "file": "soft_set4/images/A4-PATH-AWAY.png",
+   "label": "A4 PATH AWAY",
+   "outfit": "yellow raincoat",
+   "framing": "full",
+   "view": "behind",
+   "setting": "outdoor",
+   "id": "qira_24"
+  },
+  {
+   "file": "soft_set4/images/A5-LOOK-UP.png",
+   "label": "A5 LOOK UP",
+   "outfit": "powder blue sweater",
+   "framing": "close",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_25"
+  },
+  {
+   "file": "soft_set4/images/A6-WINDOW-READ.png",
+   "label": "A6 WINDOW READ",
+   "outfit": "white chunky knit",
+   "framing": "full",
+   "view": "profile",
+   "setting": "indoor",
+   "id": "qira_26"
+  },
+  {
+   "file": "soft_set4/images/B1-RUG-SEATED.png",
+   "label": "B1 RUG",
+   "outfit": "black long-sleeved t-shirt",
+   "framing": "full",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_27"
+  },
+  {
+   "file": "soft_set4/images/B3-TERRACE-SEATED.png",
+   "label": "B3 TERRACE",
+   "outfit": "orange sweater",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "outdoor",
+   "id": "qira_28"
+  },
+  {
+   "file": "soft_set4/images/C1-YOGA-LUNGE.png",
+   "label": "YOGA",
+   "outfit": "plum sports top",
+   "framing": "full",
+   "view": "profile",
+   "setting": "indoor",
+   "id": "qira_29"
+  },
+  {
+   "file": "soft_set4/images/C2-COOKING.png",
+   "label": "COOKING",
+   "outfit": "red apron",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_30"
+  },
+  {
+   "file": "soft_set4/images/C3-BRIDGE-LEAN.png",
+   "label": "BRIDGE",
+   "outfit": "red and black checked jacket",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "outdoor",
+   "id": "qira_31"
+  },
+  {
+   "file": "expressions1/images/LAUGH-WAIST.png",
+   "label": "LAUGH",
+   "outfit": "green knitted vest over white shirt",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_32"
+  },
+  {
+   "file": "expressions1/images/SAD-HEAD.png",
+   "label": "SAD CLOSE",
+   "outfit": "dark teal turtleneck",
+   "framing": "close",
+   "view": "turned",
+   "setting": "plain",
+   "id": "qira_33"
+  },
+  {
+   "file": "expressions1/images/SAD-WAIST.png",
+   "label": "SAD SOFA",
+   "outfit": "oatmeal hoodie",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_34"
+  },
+  {
+   "file": "expressions1/images/WINK-WAIST.png",
+   "label": "WINK",
+   "outfit": "cobalt blue sweater",
+   "framing": "medium",
+   "view": "frontal",
+   "setting": "indoor",
+   "id": "qira_35"
+  },
+  {
+   "file": "expressions1/images/TOOTHY-WAIST.png",
+   "label": "TOOTHY SMILE",
+   "outfit": "khaki linen shirt",
+   "framing": "medium",
+   "view": "turned",
+   "setting": "indoor",
+   "id": "qira_36"
+  }
+ ],
+ "not_included": [
+  {
+   "file": "expressions1/images/LAUGH-HEAD.png",
+   "verdict": "HELD",
+   "reason": "crowded uneven teeth on one side, scrunched nose changes the face"
+  },
+  {
+   "file": "expressions1/images/SURPRISE-HEAD.png",
+   "verdict": "HELD",
+   "reason": "weak expression, many freckles, uneven teeth"
+  },
+  {
+   "file": "expressions1/images/SURPRISE-WAIST.png",
+   "verdict": "HELD",
+   "reason": "good photo, but rounder face and different nose; reads as a smile, not surprise"
+  },
+  {
+   "file": "expressions1/images/FEAR-HEAD.png",
+   "verdict": "REJECT",
+   "reason": "unnatural forehead folds, heavy freckles, looks older"
+  },
+  {
+   "file": "expressions1/images/FEAR-WAIST.png",
+   "verdict": "HELD",
+   "reason": "clean photo, but no fear visible"
+  },
+  {
+   "file": "expressions1/images/WINK-HEAD.png",
+   "verdict": "HELD",
+   "reason": "good wink, but repeats F1 framing; WINK-WAIST is cleaner"
+  },
+  {
+   "file": "expressions1/images/TOOTHY-HEAD.png",
+   "verdict": "HELD",
+   "reason": "pointed uneven teeth, repeats F1 framing (hash distance 1 of 64)"
+  }
+ ]
+}
