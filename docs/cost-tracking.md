@@ -9,3 +9,4 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 | Round 2: 12 candidates + backup (approx. 17:21-17:28 UTC) | ~0.12 h | ~$0.09 (estimate) | none |
 | Body edit round 2 + backup (approx. 17:28-17:41 UTC, incl. idle) | ~0.22 h | ~$0.16 (estimate) | none |
 | Master, audit, CCC preflight (approx. 17:41-17:52 UTC, incl. idle) | ~0.18 h | ~$0.13 (estimate) | none (node code only) |
+| Dataset batch 1 + QC + backup (approx. 17:52-18:15 UTC, incl. idle) | ~0.38 h | ~$0.28 (estimate) | none |

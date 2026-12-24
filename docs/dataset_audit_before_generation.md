@@ -1,6 +1,6 @@
 # Audit before dataset generation (2026-12-24)
 
-**Status: ready to run, NOT run.** Zero dataset images exist. Blocked on the owner's licence decision (Q-R1).
+**Status: owner approved route A (private). Batch 1 was run on 2026-12-24, see `docs/audit/batch1_audit.md`. The text below is the audit as written before the run.**
 
 ## Master
 - `master_QIRA_C5_final.png`: C5 with two local pixel repairs beside the hands (5,233 pixels, rows 1297-1439). Head and hair (rows 0-679): max difference 0 vs Q05. `configs/master.json`, private HF `master/`.

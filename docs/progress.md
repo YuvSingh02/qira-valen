@@ -27,3 +27,4 @@
   - **Gate: awaiting the owner's approval of one image as master.** No dataset, captioning or training.
 - 2026-12-24: **C5 approved as Qira's final appearance.** Final master and a Krea-only twin saved; face and hair 0 difference vs Q05 in both. 24-pass CCC copy built and preflighted (749 nodes, 0 problems, not queued). Audit: `docs/dataset_audit_before_generation.md`. Private HF `master/` and `dataset_prep/`, `HF_OK 9`.
   - **Gate: licence route (Q-R1).** No dataset image generated.
+- 2026-12-24: **Owner chose klein 9B, private only (route A) while Q-R1 is open.** Dataset batch 1 (Mick's 24 passes, Option A settings, C5 master) generated through the real editor in 704 s; job proof OK (2 intended differences). Strict QC: **7 PASS / 9 REVIEW / 8 REJECT**. Cause: the F05 CLOSE-FRONT seed ages Qira and 6 passes inherit it. `docs/audit/batch1_audit.md`. **Gate: owner review.** No captioning or training.

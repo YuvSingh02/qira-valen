@@ -2,7 +2,7 @@
 
 The F05 register is kept unchanged in `docs/upstream/RISK_REGISTER_F05_project.md`.
 
-## Q-R1: planned FLUX.2 [klein] 9B dataset stage (OPEN, decide BEFORE Step 3)
+## Q-R1: FLUX.2 [klein] 9B used for the Qira dataset (OPEN; owner decision 2026-12-24: proceed, PRIVATE and non-commercial only)
 - The proven CCC 4.01 workflow generates the dataset with FLUX.2 klein 9B, under a non-commercial licence. Qira is intended for a premium Instagram account, so this conflicts with the intended use.
 - F05 routes: B, a BFL licence in writing; C, Apache-2.0 Klein 4B. Details: `docs/upstream/licence_flux2_klein_training.md`.
 - Candidate round 1 used Krea 2 only.
@@ -13,3 +13,5 @@ The F05 register is kept unchanged in `docs/upstream/RISK_REGISTER_F05_project.m
 
 ## Q-R3: ComfyUI-Flux2Klein-Enhancer (CCC node), PolyForm Noncommercial
 - Applies if Step 3 uses the CCC workflow unchanged.
+
+**Controls while Q-R1 is open:** dataset, captions, any LoRA and every image derived from them stay private. No posting, no monetised use, no distribution.

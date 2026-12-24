@@ -1,0 +1,108 @@
+{
+ "batch": "batch1",
+ "master": "826ab42b...56e8",
+ "criteria": "identity, age, skin, anatomy, body proportions, hands/eyes/teeth/hair, realism vs the approved master; by eye on the 1024 px image and the face crop",
+ "counts": {
+  "PASS": 7,
+  "REVIEW": 9,
+  "REJECT": 8
+ },
+ "verdicts": {
+  "T-POSE": {
+   "verdict": "PASS",
+   "reason": "Anchor. Face, hair and hourglass match; hands and feet clean."
+  },
+  "BACK-VIEW": {
+   "verdict": "PASS",
+   "reason": "Anchor. Hair and body match; a small bracelet was added."
+  },
+  "HIGH-ANGLE": {
+   "verdict": "PASS",
+   "reason": "True high angle, clear surprised expression, best face match of the expressions."
+  },
+  "LOW-ANGLE": {
+   "verdict": "PASS",
+   "reason": "Lying on a couch (Mick's label is misleading). Face matches; hands and foot clean."
+  },
+  "FOREST": {
+   "verdict": "PASS",
+   "reason": "Squatting, eyes down, warm light. Face matches; hands and feet clean."
+  },
+  "SIDE-WALK": {
+   "verdict": "PASS",
+   "reason": "Side view walking. Profile plausible, slightly soft; hands clean."
+  },
+  "CANYON": {
+   "verdict": "PASS",
+   "reason": "Back view, arms raised. Hair and body match; a ring was added."
+  },
+  "CLOSE-FRONT": {
+   "verdict": "REVIEW",
+   "reason": "Anchor. Structure matches, but freckles and lines the master does not have; reads older."
+  },
+  "BACKLIT": {
+   "verdict": "REVIEW",
+   "reason": "Eyes closed, good expression; freckles and lines inherited from CLOSE-FRONT."
+  },
+  "CLOSE-SMILE": {
+   "verdict": "REVIEW",
+   "reason": "Good smile; hard sun adds texture and age."
+  },
+  "FLYING": {
+   "verdict": "REVIEW",
+   "reason": "Face matches well; visible halo around the hair, looks composited."
+  },
+  "OFFICE": {
+   "verdict": "REVIEW",
+   "reason": "Plausible face looking down; small red marks on the cheek; leggings became trousers."
+  },
+  "BEACH": {
+   "verdict": "REVIEW",
+   "reason": "Good outfit variety; wet, sunlit face reads older."
+  },
+  "FLYING-LAVA": {
+   "verdict": "REVIEW",
+   "reason": "Night by a car. Face broader and older."
+  },
+  "NIGHTCLUB": {
+   "verdict": "REVIEW",
+   "reason": "Face wider, arm heavier than the master."
+  },
+  "COFFEE": {
+   "verdict": "REVIEW",
+   "reason": "No face visible; hands look older. Little identity value."
+  },
+  "CLOSE-PROFILE": {
+   "verdict": "REJECT",
+   "reason": "Dense freckles and moles the master does not have; reads older."
+  },
+  "CLOSE-ANGRY": {
+   "verdict": "REJECT",
+   "reason": "Strong ageing and freckles."
+  },
+  "CLOSE-SAD": {
+   "verdict": "REJECT",
+   "reason": "Dense blotchy freckles, aged."
+  },
+  "PARK-SMOKE": {
+   "verdict": "REJECT",
+   "reason": "Reads about 15 years older; leggings malformed at the waist."
+  },
+  "DECKCHAIR": {
+   "verdict": "REJECT",
+   "reason": "Reads much older; large hand."
+  },
+  "BED": {
+   "verdict": "REJECT",
+   "reason": "Dirt-like blotches on face and shirt."
+  },
+  "SKY-LOOKUP": {
+   "verdict": "REJECT",
+   "reason": "True low angle, but shoulders and arms are muscular and broad."
+  },
+  "RUNNING": {
+   "verdict": "REJECT",
+   "reason": "Aged, strained face; muscular body."
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 3 prepared, not started. Master: C5 (`configs/master.json`). The 24-pass CCC copy is preflighted. **Gate:** the owner chooses the licence route (`docs/dataset_audit_before_generation.md`). On a new box: `setup_qira_krea.sh`, `add_body_edit.sh`, fetch `master/` from private HF into ComfyUI `input/master_QIRA_C5.png`, `prep_ccc.sh`, then run Mick's 24 passes with the F05 `run_ccc_original_ui.py`. No captioning or training before the curated dataset is approved.
+**Stage:** Step 3. Batch 1 is done and audited (7 PASS, `docs/audit/batch1_audit.md`), klein 9B, private only. **Gate:** owner review; proposed next: new CLOSE-FRONT seed for Qira, then rerun its dependants. On a new box: `setup_qira_krea.sh`, `add_body_edit.sh`, fetch `master/` from private HF, `prep_ccc.sh`, `run_ccc_batch.sh batch1`. No captioning or training before the curated dataset is approved.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)
