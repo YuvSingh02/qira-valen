@@ -25,3 +25,7 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 ## Latest state (2026-12-24, final dataset v1 frozen)
 
 31 images in private HF `dataset/final_v1`, checksums in `configs/final_v1.sha256`. **Generation is finished.** Next gate: the owner approves the dataset, then captioning, then training.
+
+## Latest state (2026-12-24, after the expression batch)
+
+`final_v1` (31) is frozen and unchanged. `proposed_v2` (36 = V1 + 5 expressions) is in private HF `dataset/proposed_v2`, list in `configs/dataset_v2_proposed.json`. Next gate: the owner chooses V1 or V2. No captioning or training is authorised.

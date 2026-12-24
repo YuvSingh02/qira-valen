@@ -20,3 +20,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-24: soft-light set 3: 334 s generation, about USD 0.07 (idle time not included).
 
 - 2026-12-24: final batch: 451 s generation, about USD 0.09 (idle time not included).
+
+- 2026-12-24: expression batch: 334 s generation, about USD 0.07 (idle time not included).

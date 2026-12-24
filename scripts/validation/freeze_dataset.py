@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Copies the selected images byte for byte into dataset/final_v1, writes manifest + SHA256SUMS, makes them read-only. Refuses to overwrite."""
-import hashlib, itertools, json, os, shutil
+import hashlib, itertools, json, os, shutil, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-R = Path("/workspace/qira-run/dataset"); s = json.load(open("configs/dataset_status.json")); O = R / s["name"]; I = O / "images"; assert not O.exists(), "already frozen"; I.mkdir(parents=True)
+R = Path("/workspace/qira-run/dataset"); s = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "configs/dataset_status.json")); O = R / s["name"]; I = O / "images"; assert not O.exists(), "already frozen"; I.mkdir(parents=True)
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest(); known = {}
-for d in ("soft_set1", "soft_set2", "soft_set3", "soft_set4"): known |= {f"{d}/images/{r['id']}.png": r for r in json.load(open(R / d / "manifest.json"))["results"]}
+for d in ("soft_set1", "soft_set2", "soft_set3", "soft_set4", "expressions1"): known |= {f"{d}/images/{r['id']}.png": r for r in json.load(open(R / d / "manifest.json"))["results"]}
 out, H = [], {}
 for t in s["pass"]:
     m = list(R.glob(t["file"])); assert len(m) == 1, (t["file"], m); src = m[0]; rel = str(src.relative_to(R)); h = sha(src); k = known.get(rel); assert k is None or k["sha256"] == h, rel

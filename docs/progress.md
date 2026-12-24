@@ -41,3 +41,5 @@
 - 2026-12-24: soft-light set 3 (12 targeted images): 7 PASS / 5 REVIEW / 0 REJECT. Dataset 23 PASS. See `docs/audit/soft_set3_audit.md`.
 
 - 2026-12-24: final batch (16 images): 10 kept, 5 held, 1 rejected. Final dataset v1 frozen with 31 images. See `docs/audit/final_dataset_v1.md`.
+
+- 2026-12-24: expression batch (12 images): 5 PASS / 6 HELD / 1 REJECT. Proposed V2 = 36 images; V1 untouched. See `docs/audit/expressions1_audit.md`.
