@@ -20,6 +20,7 @@ The hand is normal: natural knuckles and fingers, partly hidden by the table edg
 
 ## Proof
 
+V2 checksums: `configs/proposed_v2.sha256`; its first 31 lines are identical to V1. Closest pair in V2: 6 of 64.
 Two jobs of 221 nodes, 14 intended changes each. 12 new unique seeds. Reference close-up identical (max difference 0). 121 earlier images on the instance unchanged; `final_v1` checksums verified after generation. 0 exact duplicates. 334 s.
 
 ## Diversity of the proposed 36
