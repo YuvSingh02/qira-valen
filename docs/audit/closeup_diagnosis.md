@@ -1,5 +1,7 @@
 # Why Qira's CLOSE-FRONT looks older (2026-12-24, nothing generated)
 
+> Superseded in part: D1-D6 were run. The prompt wording, not the face reference size, is the main cause. See `closeup_diagnostic_results.md`.
+
 **Ruled out: the seed** (9 seeds, same result). Same pass, same wiring and same models as F05 Option A.
 
 ## Main evidence: F05 had the same fault, and one clean version
