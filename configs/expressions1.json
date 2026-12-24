@@ -1,0 +1,100 @@
+{
+ "name": "expressions1",
+ "status": "approved by the owner 2026-12-25 (their local date)",
+ "style": "",
+ "reference": "approved close-up (D4 wording + empty STYLE)",
+ "jobs": [
+  {
+   "shots": [
+    {
+     "id": "LAUGH-HEAD",
+     "pass": "2674",
+     "seed": 2026122701,
+     "outfit": "yellow t-shirt",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman, head tilted slightly, laughing naturally at something funny, mouth open, eyes bright and slightly narrowed. She wears a yellow t-shirt. Bright kitchen softly blurred behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "LAUGH-WAIST",
+     "pass": "2701",
+     "seed": 2026122702,
+     "outfit": "green knitted vest over white shirt",
+     "prompt": "A waist-up photograph of the same 25-year-old woman sitting on a bed with one hand resting on her knee, laughing naturally and looking slightly to the side. She wears a green knitted vest over a white shirt. Bright bedroom. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "SURPRISE-HEAD",
+     "pass": "2657",
+     "seed": 2026122703,
+     "outfit": "peach blouse",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman in a slight three-quarter view, pleasantly surprised: eyebrows a little raised, eyes open, lips just parted in the start of a smile. She wears a peach blouse. Pale hallway softly blurred behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "SURPRISE-WAIST",
+     "pass": "2771",
+     "seed": 2026122704,
+     "outfit": "denim shirt",
+     "prompt": "A waist-up photograph of the same 25-year-old woman standing at a table and opening a small gift box, looking down into it, pleasantly surprised, with raised eyebrows and a small delighted smile. She wears a blue denim shirt. Bright dining room. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "SAD-HEAD",
+     "pass": "2702",
+     "seed": 2026122705,
+     "outfit": "dark teal turtleneck",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman in a three-quarter view, quietly sad: eyes lowered, eyebrows slightly drawn up in the middle, lips closed. She wears a dark teal turtleneck. Plain light grey wall behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "SAD-WAIST",
+     "pass": "2774",
+     "seed": 2026122706,
+     "outfit": "oatmeal hoodie",
+     "prompt": "A waist-up photograph of the same 25-year-old woman sitting on a sofa with her arms around a cushion, looking down, quietly sad, lips closed. She wears an oatmeal-coloured hoodie. Calm living room. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  },
+  {
+   "shots": [
+    {
+     "id": "FEAR-HEAD",
+     "pass": "2771",
+     "seed": 2026122707,
+     "outfit": "burgundy cardigan",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman looking to the side, subtly afraid: eyes a little wider, eyebrows slightly raised and tense, lips barely parted. She wears a burgundy cardigan. Quiet room softly blurred behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "FEAR-WAIST",
+     "pass": "2702",
+     "seed": 2026122708,
+     "outfit": "grey flannel pyjama shirt",
+     "prompt": "A waist-up photograph of the same 25-year-old woman standing in a doorway with one hand on the door frame, looking to the side, uneasy and subtly afraid, body slightly tense. She wears a grey flannel pyjama shirt. Bright hallway. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "WINK-HEAD",
+     "pass": "2657",
+     "seed": 2026122709,
+     "outfit": "red polka dot blouse",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman looking at the camera and giving a playful wink, one eye closed and the other eye open, with a small closed-mouth smile. She wears a red blouse with white polka dots. Light cream wall behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "WINK-WAIST",
+     "pass": "2701",
+     "seed": 2026122710,
+     "outfit": "cobalt blue sweater",
+     "prompt": "A waist-up photograph of the same 25-year-old woman leaning on a kitchen island, looking at the camera and giving a playful wink, one eye closed and the other eye open, with a slight smile. She wears a cobalt blue sweater. Bright kitchen. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "TOOTHY-HEAD",
+     "pass": "2774",
+     "seed": 2026122711,
+     "outfit": "pink shirt",
+     "prompt": "A head-and-shoulders portrait of the same 25-year-old woman in a slight three-quarter view, looking at the camera with a broad, natural smile that shows her upper teeth. She wears a pink button-up shirt. Room with plants softly blurred behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "TOOTHY-WAIST",
+     "pass": "2674",
+     "seed": 2026122712,
+     "outfit": "khaki linen shirt",
+     "prompt": "A waist-up photograph of the same 25-year-old woman standing beside a bookshelf, body turned slightly, looking at the camera with a broad, natural smile that shows her upper teeth. She wears a khaki linen shirt. Bright home library. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  }
+ ]
+}
