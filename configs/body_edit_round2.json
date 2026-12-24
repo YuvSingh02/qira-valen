@@ -1,0 +1,54 @@
+{
+ "master_candidate": "Q05",
+ "seed_image": 2612291,
+ "source_sha256_prefix": "9288e87584d3a11b0cafdaf978d7a21c6",
+ "note": "Same per-side pixel amounts as round 1 (C1=B1 ... C6=B6), new outfit: smooth fitted activewear so the figure reads clearly. One fixed noise seed.",
+ "noise_seed": 2612601,
+ "variations": [
+  {
+   "id": "C1",
+   "level": "subtle",
+   "bust": 4,
+   "waist": 6,
+   "hip": 8
+  },
+  {
+   "id": "C2",
+   "level": "subtle",
+   "bust": 6,
+   "waist": 9,
+   "hip": 11
+  },
+  {
+   "id": "C3",
+   "level": "subtle",
+   "bust": 8,
+   "waist": 12,
+   "hip": 14
+  },
+  {
+   "id": "C4",
+   "level": "moderate",
+   "bust": 10,
+   "waist": 15,
+   "hip": 19
+  },
+  {
+   "id": "C5",
+   "level": "moderate",
+   "bust": 13,
+   "waist": 18,
+   "hip": 24
+  },
+  {
+   "id": "C6",
+   "level": "moderate",
+   "bust": 16,
+   "waist": 21,
+   "hip": 29
+  }
+ ],
+ "tag": "body_edit_round2",
+ "outfit": "She now wears a matching fitted activewear set: the same oatmeal-coloured tank top with the same neckline, now in smooth, opaque, close-fitting compression fabric without wrinkles, tucked into plain matte sage green high-waisted full-length leggings, smooth and opaque. The leggings are sage green, not charcoal.",
+ "dark_leggings_in_source": true
+}

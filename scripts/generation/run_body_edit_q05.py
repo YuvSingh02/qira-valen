@@ -10,12 +10,12 @@ import argparse, hashlib, json, shutil, sys, time, uuid
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import binary_dilation, binary_fill_holes, gaussian_filter, label, map_coordinates
 ap = argparse.ArgumentParser(); ap.add_argument("--prep", action="store_true"); ap.add_argument("--source", default="/workspace/acfs")
 ap.add_argument("--comfy", default="/workspace/acfs-env/ComfyUI"); ap.add_argument("--config", default="configs/body_edit_round1.json")
-ap.add_argument("--image", default="/workspace/qira-run/round1/result/images/Q05_s2612291.png"); ap.add_argument("--out", default="/workspace/qira-run/body_edit_round1"); a = ap.parse_args()
+ap.add_argument("--image", default="/workspace/qira-run/round1/result/images/Q05_s2612291.png"); ap.add_argument("--out", default=None); a = ap.parse_args()
 sys.path.insert(0, a.source + "/scripts/generation"); import run_body_edit as F
-cfg = json.load(open(a.config)); O, C = Path(a.out), Path(a.comfy)
+cfg = json.load(open(a.config)); TAG = cfg.get("tag", "body_edit_round1"); O, C = Path(a.out or f"/workspace/qira-run/{TAG}"), Path(a.comfy)
 for d in ("ref", "raw", "final", "sheets"): (O / d).mkdir(parents=True, exist_ok=True)
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert sha(a.image).startswith(cfg["source_sha256_prefix"]), "not the approved Q05 file"
@@ -49,12 +49,17 @@ def warp(v):
     return np.where(moved[..., None], np.clip(np.rint(out), 0, 255), src).astype(np.uint8), moved
 
 
-def masks(v):
+def masks(v, ref):
     p = int(v["hip"]); m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m); q = range(712, H, 6)
     dx = lambda y: v["hip"] * wy["hip"][y] - v["waist"] * wy["waist"][y] + v["bust"] * wy["bust"][y]
     d.polygon([(left[y] - dx(y) - 14, y) for y in q] + [(right[y] + dx(y) + 14, y) for y in reversed(q)], fill=255)
     d.rectangle((0, 1225, 322 - p, H), fill=0); d.rectangle((742 + p, 1225, W, H), fill=0)   # hands stay the original pixels, only shifted
     alpha = np.asarray(m.filter(ImageFilter.GaussianBlur(8))).astype(float) / 255; alpha[:690] = 0; alpha[alpha < .01] = 0
+    if cfg.get("dark_leggings_in_source"):                             # outfit change: also cover the charcoal strips beside the hands
+        q = ref.astype(float); dark = (q.mean(-1) < 82) & (q[..., 0] - q[..., 2] < 6); dark[:960] = False
+        lab, _ = label(dark); leg = binary_fill_holes(lab == lab[1100, 480]); leg = binary_dilation(leg, iterations=3)
+        alpha = np.maximum(alpha, gaussian_filter(leg.astype(float), 1.2)); alpha[:690] = 0; alpha[alpha < .01] = 0
+        return Image.fromarray((binary_dilation(alpha > .05, iterations=16) * 255).astype(np.uint8)), alpha
     return m.filter(ImageFilter.MaxFilter(17)), alpha
 
 
@@ -67,33 +72,35 @@ def sheet(tiles, name, crop=None, tw=480, cols=4):
     S.save(O / "sheets" / name, quality=92)
 
 
-orig = Image.fromarray(src); refs, mv, al = {}, {}, {}; (C / "input/acfs").mkdir(parents=True, exist_ok=True)
+LAST = cfg["variations"][-1]["id"]; orig = Image.fromarray(src); refs, mv, al = {}, {}, {}; (C / "input/acfs").mkdir(parents=True, exist_ok=True)
 for v in cfg["variations"]:
-    i = v["id"]; w, mv[i] = warp(v); refs[i] = w; m, al[i] = masks(v)
+    i = v["id"]; w, mv[i] = warp(v); refs[i] = w; m, al[i] = masks(v, w)
     Image.fromarray(w).save(O / "ref" / f"{i}_reference.png"); m.save(O / "ref" / f"{i}_mask_edit.png")
     for n in ("reference", "mask_edit"): shutil.copy(O / "ref" / f"{i}_{n}.png", C / "input/acfs" / f"q05_{i}_{n}.png")
 sheet([("ORIGINAL Q05", orig)] + [(f"{v['id']} reference", Image.fromarray(refs[v["id"]])) for v in cfg["variations"]], "references.jpg")
-sheet([("B6 mask", Image.composite(Image.new("RGB", (W, H), (255, 0, 0)), Image.fromarray(refs["B6"]), Image.fromarray((al["B6"] * 115).astype(np.uint8))))], "mask_B6.jpg", cols=1)
+sheet([("mask, largest variation", Image.composite(Image.new("RGB", (W, H), (255, 0, 0)), Image.fromarray(refs[LAST]), Image.fromarray((al[LAST] * 115).astype(np.uint8))))], "mask_largest.jpg", cols=1)
 if a.prep: print("PREP_OK"); sys.exit()
 
 LV = {"subtle": "a softly curved natural hourglass figure with a slightly fuller natural bust, a gently defined waist and slightly wider rounded hips",
       "moderate": "a curvy natural hourglass figure with a fuller natural bust, a clearly defined waist and wider rounded hips balanced with her shoulders"}
 PROMPT = ("Keep this exact woman and this exact photograph: her face, long dark wavy hair with bangs, skin tone, pose, camera angle and framing stay exactly as in the reference. "
           "Her body has {} exactly following the outline in the reference, healthy, realistic proportions and natural anatomy without exaggeration. "
-          "She wears the same fitted opaque oatmeal tank top tucked into the same high-waisted charcoal leggings, with natural fabric folds. Same soft daylight from the window on the left, same plain grey wall. "
+          + cfg.get("outfit", "She wears the same fitted opaque oatmeal tank top tucked into the same high-waisted charcoal leggings, with natural fabric folds.") +
+          " Same soft daylight from the window on the left, same plain grey wall. "
           "Photorealistic photograph, natural skin texture, true-to-life colour.")
 base = "http://127.0.0.1:8388"; res = []
 
 
 def span(im, y):                                                       # leggings width: longest dark run through the centre
-    g = np.asarray(im.convert("L")).astype(float)[y - 2:y + 3].mean(0) < 85; x = int(CX); lo = hi = x
+    q = np.asarray(im).astype(float); med = np.median(q[1120:1200, 420:500], axis=(0, 1)); row = q[y - 2:y + 3].mean(0)
+    g = row.mean(-1) < 85 if med.mean() < 85 else ((row[:, 1] - row[:, 0]) > .4 * (med[1] - med[0])); x = int(CX); lo = hi = x
     while lo > 0 and g[max(lo - 6, 0):lo].any(): lo -= 1
     while hi < W - 1 and g[hi + 1:hi + 7].any(): hi += 1
     return hi - lo
 
 
 for v in cfg["variations"]:
-    i = v["id"]; p = F.api_prompt(W, H, cfg["noise_seed"], f"qira/body1/{i}")
+    i = v["id"]; p = F.api_prompt(W, H, cfg["noise_seed"], f"qira/{TAG}/{i}")
     p["3"]["inputs"]["image"] = f"acfs/q05_{i}_reference.png"; p["8"]["inputs"]["text"] = PROMPT.format(LV[v["level"]]); p["15"]["inputs"]["image"] = f"acfs/q05_{i}_mask_edit.png"
     for n in ("19", "20", "21"): p.pop(n)                              # paste-back is done below, with exact pixel copies
     t = time.time(); pid = F.post(base + "/prompt", {"prompt": p, "client_id": str(uuid.uuid4())})["prompt_id"]
