@@ -79,9 +79,49 @@
    "file": "soft_set2/images/O02-LAKE-STAND.png",
    "label": "O02 LAKE",
    "outfit": "olive jacket"
+  },
+  {
+   "file": "soft_set3/images/F1-FRONT-NEUTRAL.png",
+   "label": "F1 FRONT NEUTRAL",
+   "outfit": "lavender t-shirt"
+  },
+  {
+   "file": "soft_set3/images/F2-FRONT-SMILE.png",
+   "label": "F2 FRONT SMILE",
+   "outfit": "teal blouse"
+  },
+  {
+   "file": "soft_set3/images/F3-FRONT-OUTDOOR.png",
+   "label": "F3 FRONT OUTDOOR",
+   "outfit": "grey coat"
+  },
+  {
+   "file": "soft_set3/images/P2-PROFILE-RIGHT.png",
+   "label": "P2 PROFILE RIGHT",
+   "outfit": "trench coat"
+  },
+  {
+   "file": "soft_set3/images/T1-THREEQ-CALM.png",
+   "label": "T1 THREE-QUARTER",
+   "outfit": "gingham shirt"
+  },
+  {
+   "file": "soft_set3/images/W1-CAFE-SMILE.png",
+   "label": "W1 CAFE SMILE",
+   "outfit": "coral t-shirt"
+  },
+  {
+   "file": "soft_set3/images/W2-STUDIO-SMILE.png",
+   "label": "W2 STUDIO SMILE",
+   "outfit": "purple sweater"
+  },
+  {
+   "file": "soft_set3/images/C1-COFFEE-CANDID.png",
+   "label": "C1 COFFEE",
+   "outfit": "navy sweatshirt"
   }
  ],
- "review_set2": [
+ "held_earlier": [
   {
    "file": "soft_set2/images/I01-FRONT-NEUTRAL.png",
    "label": "I01: freckles, same framing as EYES-CLOSED"
@@ -105,6 +145,24 @@
   {
    "file": "soft_set2/images/O04-COAST-THINK.png",
    "label": "O04: dark cheek patch and spots"
+  }
+ ],
+ "review_latest": [
+  {
+   "file": "soft_set3/images/P1-PROFILE-LEFT.png",
+   "label": "P1: not a full profile, glossy patch"
+  },
+  {
+   "file": "soft_set3/images/T2-THREEQ-AMUSED.png",
+   "label": "T2: dark cheek, freckled nose"
+  },
+  {
+   "file": "soft_set3/images/T3-THREEQ-THINK.png",
+   "label": "T3: many freckles, spot on nose"
+  },
+  {
+   "file": "soft_set3/images/C2-FLOWERS-CANDID.png",
+   "label": "C2: face and hair drift from C5"
   }
  ]
 }

@@ -37,3 +37,5 @@
 - 2026-12-24: soft-light set 1 (6 images): 3 PASS / 2 REVIEW / 1 REJECT. Dataset 10 PASS. See `docs/audit/soft_set1_audit.md`.
 
 - 2026-12-24: soft-light set 2 (12 images): 6 PASS / 6 REVIEW / 0 REJECT. Dataset 16 PASS. See `docs/audit/soft_set2_audit.md`.
+
+- 2026-12-24: soft-light set 3 (12 targeted images): 8 PASS / 4 REVIEW / 0 REJECT. Dataset 24 PASS. See `docs/audit/soft_set3_audit.md`.
