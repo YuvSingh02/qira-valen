@@ -21,3 +21,7 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 ## Latest state (2026-12-24, after soft-light set 3)
 
 23 PASS images, listed in `configs/dataset_status.json`. Target 40-50. Next batch needs owner approval. No captioning or training is authorised.
+
+## Latest state (2026-12-24, final dataset v1 frozen)
+
+31 images in private HF `dataset/final_v1`, checksums in `configs/final_v1.sha256`. **Generation is finished.** Next gate: the owner approves the dataset, then captioning, then training.
