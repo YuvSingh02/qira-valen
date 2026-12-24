@@ -9,3 +9,7 @@
 
 The proven code comes from `YuvSingh02/AI-Character-Film-Studio` at `d07146c`, cloned with push disabled.
 Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. Nothing visual goes on GitHub.
+
+## Latest state (2026-12-24, after soft-light set 1)
+
+10 PASS images: 7 from batch 1 + EYES-CLOSED, THREE-QUARTER, QUIET-ANGER from `dataset/soft_set1`. Next needs owner approval: a larger indoor soft-light batch. No captioning or training is authorised.

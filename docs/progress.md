@@ -33,3 +33,5 @@
 - 2026-12-24: Close-up tests D1-D6 run (owner approved). Executed jobs proven one-variable. **D4 (prompt wording) brings the skin to master level but loses the smile; no PASS yet.** `docs/audit/closeup_diagnostic_results.md`. Private HF `dataset/closeup_diagnostic/`. **Gate: owner review.**
 - 2026-12-24: Close-up combination D3+D4 (one image): skin and age now match the master, expression is neutral. Conditional PASS as the reference close-up. **Gate: owner accepts it or chooses the master face crop.** Six dependants not rerun.
 - 2026-12-24: Six CLOSE-FRONT dependants rerun with the approved reference, settings unchanged: **0 PASS / 3 REVIEW / 3 REJECT** (`docs/audit/batch1_fix_audit.md`). The 7 earlier PASS images are untouched. **Gate: owner review.** No further experiments, captioning or training.
+
+- 2026-12-24: soft-light set 1 (6 images): 3 PASS / 2 REVIEW / 1 REJECT. Dataset 10 PASS. See `docs/audit/soft_set1_audit.md`.
