@@ -1,0 +1,88 @@
+{
+ "name": "soft_set3",
+ "status": "approved by the owner 2026-12-25 (their local date)",
+ "style": "",
+ "reference": "approved close-up (D4 wording + empty STYLE)",
+ "jobs": [
+  {
+   "shots": [
+    {
+     "id": "F1-FRONT-NEUTRAL",
+     "pass": "2657",
+     "seed": 2026122501,
+     "prompt": "A close-up portrait of the same 25-year-old woman, facing the camera directly, eyes open, relaxed neutral expression. She wears a lavender crew-neck t-shirt. Bright bedroom softly blurred behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "F2-FRONT-SMILE",
+     "pass": "2674",
+     "seed": 2026122502,
+     "prompt": "A close-up portrait of the same 25-year-old woman, facing the camera directly, eyes open, with a slight closed-mouth smile. She wears a teal silk blouse. Pale plain wall behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "F3-FRONT-OUTDOOR",
+     "pass": "2771",
+     "seed": 2026122503,
+     "prompt": "A close-up portrait of the same 25-year-old woman, facing the camera directly, eyes open, calm and friendly expression. She wears a grey wool coat and a cream scarf. Quiet city park softly blurred behind her. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "P1-PROFILE-LEFT",
+     "pass": "2774",
+     "seed": 2026122504,
+     "prompt": "A close-up portrait of the same 25-year-old woman in full side profile, facing the left edge of the picture, calm neutral expression. She wears a light pink fine-knit sweater. Plain white wall behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "T1-THREEQ-CALM",
+     "pass": "2702",
+     "seed": 2026122505,
+     "prompt": "A close-up portrait of the same 25-year-old woman with her head in a three-quarter view turned to the right, looking at the camera, calm and confident expression. She wears a black and white gingham shirt. Bright room softly blurred behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "W1-CAFE-SMILE",
+     "pass": "2701",
+     "seed": 2026122506,
+     "prompt": "A waist-up portrait of the same 25-year-old woman sitting at a small café table indoors beside a window, looking at the camera with a relaxed, natural smile, lips slightly parted and upper teeth just visible. She wears a coral short-sleeved t-shirt. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  },
+  {
+   "shots": [
+    {
+     "id": "T2-THREEQ-AMUSED",
+     "pass": "2674",
+     "seed": 2026122507,
+     "prompt": "A close-up portrait of the same 25-year-old woman with her head in a three-quarter view turned to the left, looking at the camera, slightly amused expression, lips closed. She wears a chocolate brown cardigan buttoned up. Home library softly blurred behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "T3-THREEQ-THINK",
+     "pass": "2771",
+     "seed": 2026122508,
+     "prompt": "A close-up portrait of the same 25-year-old woman with her head in a three-quarter view, looking into the distance, thoughtful expression. She wears a maroon puffer jacket. Misty hills softly blurred behind her. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "P2-PROFILE-RIGHT",
+     "pass": "2774",
+     "seed": 2026122509,
+     "prompt": "A close-up portrait of the same 25-year-old woman in full side profile, facing the right edge of the picture, calm neutral expression. She wears a beige trench coat. Quiet street softly blurred behind her. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "W2-STUDIO-SMILE",
+     "pass": "2701",
+     "seed": 2026122510,
+     "prompt": "A waist-up portrait of the same 25-year-old woman standing in an art studio, facing the camera with a relaxed, natural smile, lips slightly parted and upper teeth just visible. She wears a purple v-neck sweater. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "C1-COFFEE-CANDID",
+     "pass": "2702",
+     "seed": 2026122511,
+     "prompt": "A candid medium-distance photograph of the same 25-year-old woman pouring coffee into a mug at a kitchen counter, looking down at the mug, relaxed expression. She wears a navy sweatshirt and light grey jogging trousers. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "C2-FLOWERS-CANDID",
+     "pass": "2657",
+     "seed": 2026122512,
+     "prompt": "A candid medium-distance photograph of the same 25-year-old woman standing at an outdoor flower stall, holding a small bunch of flowers and looking at them, soft closed-mouth smile. She wears a black leather jacket, a white t-shirt and blue jeans. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  }
+ ]
+}
