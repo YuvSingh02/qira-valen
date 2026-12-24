@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 2, round 1 of 12 candidates is done and backed up; waiting for the owner. **Gate:** the owner picks the master. No dataset, captioning or training before that.
+**Stage:** Step 2. Identity chosen: Q05 (seed 2612291). Body edit round 1 (B1-B6) is done and backed up. **Gate:** the owner approves one image as master. No dataset, captioning or training before that. Body edit rerun: `scripts/setup/add_body_edit.sh`, then `run_body_edit_q05.py`.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)
