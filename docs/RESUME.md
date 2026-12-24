@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 3. Batch 1 done (7 PASS). Close-up tests D1-D6 done: the prompt wording causes the rough skin (`docs/audit/closeup_diagnostic_results.md`). The D3+D4 combination is the best close-up (conditional PASS, private HF `dataset/closeup_combo/`). **Gate:** owner accepts it before the six dependants are rerun. No dependants rerun, no captioning, no training.
+**Stage:** Step 3. 7 PASS images (batch 1). Provisional facial reference: `dataset/closeup_combo/D3D4.png` (private HF). The six dependants were rerun: 0 PASS (`docs/audit/batch1_fix_audit.md`). **Gate:** owner decides on a small soft-light set. No captioning, no training.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)

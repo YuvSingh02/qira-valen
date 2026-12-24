@@ -11,3 +11,4 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 | Master, audit, CCC preflight (approx. 17:41-17:52 UTC, incl. idle) | ~0.18 h | ~$0.13 (estimate) | none (node code only) |
 | Dataset batch 1 + QC + backup (approx. 17:52-18:15 UTC, incl. idle) | ~0.38 h | ~$0.28 (estimate) | none |
 | Close-up seeds, diagnosis and D1-D6 (approx. 18:15-19:07 UTC, mostly idle or waiting) | ~0.87 h | ~$0.64 (estimate) | none |
+| D3+D4 close-up and six dependants + QC (approx. 19:07-19:23 UTC, incl. idle) | ~0.27 h | ~$0.20 (estimate) | none |
