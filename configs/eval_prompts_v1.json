@@ -1,5 +1,5 @@
 {
- "note": "Checkpoint evaluation, F05 method: Mick's Krea 2 IMG workflow on Krea 2 Turbo, LoRA strength 0.96, no other LoRA. Identical prompts and seeds for every checkpoint. 'woman' is included as F05's notes advise; C2 leaves it out on purpose to test for the gender flips F05 saw.",
+ "note": "Checkpoint evaluation, F05 method: Mick's Krea 2 IMG workflow on Krea 2 Turbo, LoRA strength 0.96, no other LoRA. Identical prompts and seeds for every checkpoint. 'woman' is included as F05's notes advise; prompt 11 leaves it out on purpose to test for the gender flips F05 saw.",
  "checkpoints": [750, 1000, 1250, 1500], "seeds": [101, 202],
  "prompts": {
   "01_neutral": "Q1r4V4l3n, a woman, close-up portrait, front view, neutral expression, white t-shirt, plain light gray background, soft daylight, photorealistic photograph",

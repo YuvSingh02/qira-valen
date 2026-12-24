@@ -26,4 +26,11 @@ for pid in pids:
         for i, st in enumerate(steps):
             x, y, k = (i % 2) * 860, (i // 2) * 860, f"{st}_{pid}_s{sd}"; d.text((x + 8, y + 2), f"#{n:02d}  step {st}   {pid[3:]}   seed {sd}", fill=(255, 210, 0), font=F); X.paste(fit(E / "images" / f"{k}.png", 850, 478), (x + 4, y + 34)); X.paste(fit(E / "faces" / f"{k}.png", 336, 336), (x + 90, y + 516)); X.paste(fit(mf, 336, 336), (x + 440, y + 516)); d.text((x + 446, y + 520), "C5", fill=(90, 220, 110), font=F)
         X.save(E / "sheets" / f"{n:02d}_{pid[3:]}_s{sd}.jpg", quality=92)
+(E / "review").mkdir(exist_ok=True); f2 = ImageFont.load_default(size=15)     # small pages for on-screen QC: per prompt, 8 faces + C5, then 8 full images
+for q, pid in enumerate(pids, 1):
+    X = Image.new("RGB", (858, 858)); Y = Image.new("RGB", (858, 984)); d, e = ImageDraw.Draw(X), ImageDraw.Draw(Y); X.paste(fit(mf, 284, 284), (572, 572)); d.text((576, 574), "C5 master", fill=(90, 220, 110), font=f2)
+    for i, (sd, st) in enumerate((a, b) for a in seeds for b in steps):
+        k = f"{st}_{pid}_s{sd}"; x, y = i % 3 * 286, i // 3 * 286; X.paste(fit(E / "faces" / f"{k}.png", 284, 284), (x, y)); d.text((x + 4, y + 2), f"{st} s{sd}", fill=(255, 210, 0), font=f2)
+        x, y = seeds.index(sd) * 430, steps.index(st) * 246; Y.paste(fit(E / "images" / f"{k}.png", 428, 241), (x, y)); e.text((x + 4, y + 2), f"{st} s{sd}", fill=(255, 210, 0), font=f2)
+    X.save(E / "review" / f"f{q:02d}.png"); Y.save(E / "review" / f"i{q:02d}.png")
 near.sort(); json.dump({"closest_training_image_of_64": [(a, b, k) for (a, b), k in near]}, open(E / "memorisation.json", "w"), indent=1); print("closest to a training image (of 64):", [(k, b, a) for (a, b), k in near[:5]]); print("SHEETS_OK", n)
