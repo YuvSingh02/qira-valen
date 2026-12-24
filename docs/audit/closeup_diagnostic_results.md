@@ -25,3 +25,17 @@ The mottling index is a rough guide: the master is softer, and D4 frames the fac
 
 ## Proposed next step (not run)
 One image: D4 wording + empty STYLE (D3). If it still is not a PASS: use Mick's own crop of the master face as the CLOSE-FRONT reference for the six dependants, so nothing is invented. That is a wiring change and needs its own approval.
+
+## Follow-up: D4 wording + D3 empty STYLE, one image (2026-12-24, owner approved)
+Server record: only `2772 string` and `547 string` differ from the batch 1 job; seed 2608003. Private HF `dataset/closeup_combo/`, `HF_OK 3`.
+
+| | C5 master | D4 | Combination |
+|---|---|---|---|
+| Cheek mottling L / R | 4.4 / 5.5 | 3.6 / 5.2 | **3.5 / 4.2** |
+| Face width / eye distance | 2.10 | 2.07 | 2.15 |
+| Eye-to-chin / eye distance | 1.71 | 1.71 | 1.76 |
+| Eye-to-mouth / eye distance | 1.03 | 1.09 | 1.10 |
+
+Landmarks were read by eye, so the ratios are approximate; the mouth value also includes the lost smile.
+
+**Verdict: usable as the reference close-up (conditional PASS).** Youngest and cleanest result; age fits the master. Open points: neutral instead of the master's slight smile (Mick's prompt asks for "neutral expression"), a few light spots remain, lips slightly fuller, no tank straps visible. No wiring changed; the six dependants were not rerun.
