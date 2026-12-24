@@ -1,0 +1,92 @@
+{
+ "character": "Qira Valen",
+ "status": "round 1: awaiting owner selection",
+ "notes": "Entirely fictional adult, 25. No real person is named or targeted. Body, clothing, light, framing and expression text are identical; only facial structure, hair parting and seed vary. Body shape leads the prompt (F05 Phase 2 round-2 lesson).",
+ "settings": {
+  "unet": "krea2_turbo_fp8_scaled",
+  "clip": "qwen3vl_4b_fp8_scaled (krea2)",
+  "vae": "wan_2.1_vae",
+  "lora": "none (node #28 bypassed)",
+  "steps": 10,
+  "cfg": 1,
+  "sampler": "er_sde",
+  "scheduler": "simple",
+  "resolution": "1088x1440",
+  "post": "ImageAddNoise 0.02 (Mick's)"
+ },
+ "shared_template": "A natural-light photograph of a curvy 25-year-old American woman with a pronounced hourglass figure: a full bust, a narrow, clearly defined waist and wide rounded hips, about 5 foot 6, with healthy, realistic proportions. {face} Her fair skin has a warm, lightly sun-kissed tone with visible pores and a few small natural imperfections. {hair} She stands facing the camera in a relaxed posture with her arms loose at her sides, looking into the lens with a calm, confident expression and the hint of a smile. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed. Plain light grey wall, soft natural daylight from a large window.",
+ "candidates": [
+  {
+   "id": "Q01",
+   "seed": 2612251,
+   "face": "She has a soft oval face with high, defined cheekbones, large almond-shaped hazel-green eyes, a straight, slender nose and full lips with a sharply drawn cupid's bow.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves from a centre parting."
+  },
+  {
+   "id": "Q02",
+   "seed": 2612261,
+   "face": "She has a soft oval face with gently rounded cheeks over defined cheekbones, wide-set hazel-green eyes, a short, slightly upturned nose and full, pillowy lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves from a deep side parting."
+  },
+  {
+   "id": "Q03",
+   "seed": 2612271,
+   "face": "She has a soft oval face with sculpted cheekbones, deep-set hazel-green eyes under strong straight brows, a nose with a subtle bridge bump and full, wide lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves swept back from her forehead."
+  },
+  {
+   "id": "Q04",
+   "seed": 2612281,
+   "face": "She has a soft oval face tapering to a delicate pointed chin, upturned cat-like hazel-green eyes, high arched brows, a narrow nose and a full lower lip.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves with long face-framing layers."
+  },
+  {
+   "id": "Q05",
+   "seed": 2612291,
+   "face": "She has a soft oval face with broad cheekbones and dimples, round, bright hazel-green eyes, softly curved brows, a small rounded nose and full lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves with loose curtain bangs parted away from her eyes."
+  },
+  {
+   "id": "Q06",
+   "seed": 2612301,
+   "face": "She has a long, soft oval face with elegant high cheekbones, heavy-lidded hazel-green eyes, a long straight nose and full lips with gently downturned corners.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves from a slightly off-centre parting."
+  },
+  {
+   "id": "Q07",
+   "seed": 2612311,
+   "face": "She has a soft oval face with a defined jawline and cheekbones, narrow almond-shaped hazel-green eyes, thick natural brows, a softly aquiline nose and full lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves over one shoulder."
+  },
+  {
+   "id": "Q08",
+   "seed": 2612321,
+   "face": "She has a soft oval face with apple cheeks and defined cheekbones, large, slightly downturned hazel-green eyes, light feathery brows, a button nose and full, heart-shaped lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves from a centre parting, with softly tousled ends."
+  },
+  {
+   "id": "Q09",
+   "seed": 2612331,
+   "face": "She has a soft oval face with wide, defined cheekbones and a small cleft in her chin, hazel-green eyes with a golden ring around the pupil, full brows, a straight nose with a rounded tip and full, even lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves from a side parting."
+  },
+  {
+   "id": "Q10",
+   "seed": 2612341,
+   "face": "She has a soft oval face with prominent cheekbones, a small beauty mark above the left corner of her mouth, almond-shaped hazel-green eyes, tapered brows, a slim nose with a soft tip and full lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves with plenty of lift at the crown."
+  },
+  {
+   "id": "Q11",
+   "seed": 2612351,
+   "face": "She has a soft oval face with a high forehead and fine cheekbones, wide-set, slightly upturned hazel-green eyes, low straight brows, a small, narrow nose and full lips with a prominent upper lip.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves down past her chest from a centre parting."
+  },
+  {
+   "id": "Q12",
+   "seed": 2612361,
+   "face": "She has a soft oval face with strong cheekbones and a softly squared chin, bright, close-set hazel-green eyes, bold arched brows, a nose with a gently wide bridge and full, broad lips.",
+   "hair": "Her long, voluminous dark chocolate brown hair falls in loose waves brushed to one side."
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+# ---- Secrets: never commit ----
+.env
+.env.*
+*.pem
+*token*
+*secret*
+hf_token*
+.huggingface/
+.cache/huggingface/
+
+# ---- Weights / checkpoints: go to Hugging Face (GitHub blocks files > 100 MiB) ----
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.tar
+models/
+checkpoints/
+
+# ---- Full-resolution media: go to Hugging Face; only small previews stay in git ----
+**/fullres/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.png.full
+*.tif
+*.tiff
+*.exr
+
+# ---- Tool output / environments ----
+ComfyUI/
+ai-toolkit/
+output/
+temp/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log.tmp
+character/approved/*.png
+character/body_edit/*.png
+character/pilot/*.png
+character/pilot2/*.png
+character/pilot2b/*.png
+character/audit/panels/
+character/audit/regions/
+character/anchors/*.png
+character/chain/*.png
+character/chain/audit/panels/
+character/ccc_original/*.png
+character/ccc_original/audit/panels/
+character/ccc_optionA/*.png
+character/ccc_optionA/audit/panels/
+character/ccc_optionA_bw/*.png
+character/ccc_optionA_bw/audit/panels/
+character/ccc_optionC/*.png
+character/ccc_optionC/audit/panels/
+character/ccc_batch2/*.png
+character/ccc_batch2/audit/panels/
+
+# owner reference photos: private (box + private HF only)
+benchmarks/*/refs_private/
+
+# Qira: every image stays on private Hugging Face
+*.png
+*.jpg
+*.jpeg
+*.webp
+run_private/
