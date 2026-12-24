@@ -1,0 +1,14 @@
+{
+ "master_candidate": "Q05", "seed_image": 2612291,
+ "source_sha256_prefix": "9288e87584d3a11b0cafdaf978d7a21c6",
+ "note": "Amounts are pixels per side on the 1088x1440 image. One fixed noise seed for all six, so only the body amounts and the level wording differ.",
+ "noise_seed": 2612501,
+ "variations": [
+  {"id": "B1", "level": "subtle",   "bust": 4,  "waist": 6,  "hip": 8},
+  {"id": "B2", "level": "subtle",   "bust": 6,  "waist": 9,  "hip": 11},
+  {"id": "B3", "level": "subtle",   "bust": 8,  "waist": 12, "hip": 14},
+  {"id": "B4", "level": "moderate", "bust": 10, "waist": 15, "hip": 19},
+  {"id": "B5", "level": "moderate", "bust": 13, "waist": 18, "hip": 24},
+  {"id": "B6", "level": "moderate", "bust": 16, "waist": 21, "hip": 29}
+ ]
+}
