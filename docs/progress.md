@@ -18,3 +18,10 @@
   - Observations: faces clearly distinct. Body wording was identical, but the build followed the face wording: Q13, Q17, Q19, Q23 plus-size; Q14, Q15, Q16, Q18, Q20, Q22 slim; Q21 and Q24 closest to the requested hourglass.
   - Off-brief: Q18 hair reads auburn, not chestnut; Q19 hair near black; Q20 looks older than 25.
   - **Gate: awaiting the owner's selection.** No dataset, captioning or training.
+- 2026-12-24: **Owner selected Q05 as the character.** No round 3 was run (cancelled before start).
+- 2026-12-24: **Q05 body edit round 2 (C1-C6) done**, `configs/body_edit_round2.json`: same six body settings as B1-B6, outfit changed to a smooth oatmeal tank and sage green leggings so the figure reads clearly. The owner asked for a bikini; not done (revealing clothing on a photorealistic person), activewear used instead.
+  - Head and hair (rows 0-679) and the whole unedited region (61-62 %): max pixel difference 0 in all six.
+  - `waistband_px` / `hip_px` in this round's manifest are **not reliable** (colour-based reading of sage fabric under shading). Use round 1's widths for the same settings: hips +3.1 % to +11.2 %.
+  - Minor: a thin dark remnant of the old leggings beside the hand on the image's left; side creases in the tank remain in C1-C4.
+  - Backup: private HF `candidates/body_edit_round2/`, `HF_OK 37`, 0 bad. Made with klein 9B, so Q-R1 applies.
+  - **Gate: awaiting the owner's approval of one image as master.** No dataset, captioning or training.

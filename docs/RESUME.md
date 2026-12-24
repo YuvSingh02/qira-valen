@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 2. Provisional master: Q05 (`configs/provisional_master.json`), not to be edited. Round 2 (Q13-Q24) and body edits B1-B6 are done and backed up. **Gate:** the owner selects the master. No dataset, captioning or training before that. Rerun a round: `run_candidates.sh 2`.
+**Stage:** Step 2. Character selected: Q05 (`configs/provisional_master.json`). Body variations B1-B6 (original outfit) and C1-C6 (activewear, same body settings) are done and backed up. **Gate:** the owner approves one body as the master. No dataset, captioning or training before that. Rerun: `run_body_edit_q05.py --config configs/body_edit_round2.json`.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)
