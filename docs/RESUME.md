@@ -29,3 +29,7 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 ## Latest state (2026-12-24, after the expression batch)
 
 `final_v1` (31) is frozen and unchanged. `proposed_v2` (36 = V1 + 5 expressions) is in private HF `dataset/proposed_v2`, list in `configs/dataset_v2_proposed.json`. Next gate: the owner chooses V1 or V2. No captioning or training is authorised.
+
+## Latest state (2026-12-24, captions done)
+
+Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/training_v2` (72 files). **Next gate: the owner approves training** with `configs/qira_krea2_lora.yaml`; steps in `docs/training_plan.md`. Nothing of the trainer is installed yet.

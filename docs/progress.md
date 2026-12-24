@@ -43,3 +43,5 @@
 - 2026-12-24: final batch (16 images): 10 kept, 5 held, 1 rejected. Final dataset v1 frozen with 31 images. See `docs/audit/final_dataset_v1.md`.
 
 - 2026-12-24: expression batch (12 images): 5 PASS / 6 HELD / 1 REJECT. Proposed V2 = 36 images; V1 untouched. See `docs/audit/expressions1_audit.md`.
+
+- 2026-12-24: V2 frozen as the final dataset (36). Captioned with Mick's tagger, all 36 captions corrected, 36 pairs verified. Training config prepared, not started. See `docs/audit/captions_v2_audit.md`, `docs/training_plan.md`.
