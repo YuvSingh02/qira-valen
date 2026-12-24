@@ -1,0 +1,78 @@
+{
+ "name": "soft_set2",
+ "status": "approved by the owner 2026-12-25 (their local date)",
+ "style": "",
+ "reference": "approved close-up (D4 wording + empty STYLE)",
+ "jobs": [
+  {
+   "seed_shift": 0,
+   "shots": [
+    {
+     "id": "I01-FRONT-NEUTRAL",
+     "pass": "2657",
+     "prompt": "A close-up portrait of the same 25-year-old woman, facing the camera directly with a relaxed, neutral expression. She wears a sage green blouse. Plain light wall behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I02-PROFILE",
+     "pass": "2774",
+     "prompt": "A close-up portrait of the same 25-year-old woman in full side profile, looking straight ahead with a calm, neutral expression. She wears a rust-coloured crew-neck sweater. Plain light grey wall behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I03-THREEQ-SMILE",
+     "pass": "2674",
+     "prompt": "A close-up portrait of the same 25-year-old woman with her head in a three-quarter view, eyes towards the camera, with a soft, closed-mouth smile. She wears a navy and white striped long-sleeved top. Simple bright room behind her. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I04-SOFA-LAUGH",
+     "pass": "2701",
+     "prompt": "A waist-up photograph of the same 25-year-old woman sitting on a sofa, laughing gently with a relaxed face. She wears a mustard yellow knit sweater. Bright living room. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I05-ARMCHAIR-BOOK",
+     "pass": "2771",
+     "prompt": "A full-body photograph of the same 25-year-old woman sitting in an armchair with an open book on her lap, looking thoughtfully to the side. She wears a burgundy long-sleeved midi dress and brown ankle boots. Quiet reading corner. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I06-KITCHEN-STAND",
+     "pass": "2702",
+     "prompt": "A full-body photograph of the same 25-year-old woman standing in a bright kitchen with one hand resting on the counter, looking at the camera with a soft smile. She wears a light blue button-up shirt, beige trousers and white sneakers. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  },
+  {
+   "seed_shift": 1,
+   "shots": [
+    {
+     "id": "I07-HALLWAY-WALK",
+     "pass": "2657",
+     "prompt": "A full-body photograph of the same 25-year-old woman walking towards the camera through a bright office hallway with a neutral, confident expression. She wears a charcoal blazer, a black top, black trousers and loafers. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "I08-DESK-THINK",
+     "pass": "2774",
+     "prompt": "A waist-up photograph of the same 25-year-old woman sitting at a wooden desk in a three-quarter view, looking out of the window, thoughtful. She wears a green plaid flannel shirt. Home office. Soft, even window light. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "O01-STREET-WALK",
+     "pass": "2674",
+     "prompt": "A full-body photograph of the same 25-year-old woman walking along a quiet city street, seen from a three-quarter angle, with a neutral expression. She wears a long camel wool coat, dark blue jeans and black boots. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "O02-LAKE-STAND",
+     "pass": "2701",
+     "prompt": "A photograph from the knees up of the same 25-year-old woman standing beside a lake, facing the camera with a soft smile. She wears an olive green rain jacket and dark grey hiking trousers. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "O03-BENCH-LAUGH",
+     "pass": "2771",
+     "prompt": "A photograph of the same 25-year-old woman sitting on a park bench, laughing gently and looking slightly away from the camera. She wears a navy quilted jacket, a red scarf and black jeans. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "O04-COAST-THINK",
+     "pass": "2702",
+     "prompt": "A close-up portrait of the same 25-year-old woman in side profile on a beach, looking out to sea, thoughtful. She wears a cream cable-knit sweater. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  }
+ ]
+}
