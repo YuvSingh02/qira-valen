@@ -1,6 +1,6 @@
 # Resume: Qira Valen
 
-**Stage:** Step 3. Batch 1 is done and audited (7 PASS, `docs/audit/batch1_audit.md`), klein 9B, private only. **Gate:** owner review; proposed next: new CLOSE-FRONT seed for Qira, then rerun its dependants. On a new box: `setup_qira_krea.sh`, `add_body_edit.sh`, fetch `master/` from private HF, `prep_ccc.sh`, `run_ccc_batch.sh batch1`. No captioning or training before the curated dataset is approved.
+**Stage:** Step 3. Batch 1 done (7 PASS). Seed is not the cause of the aged close-up; six one-variable tests are prepared (`docs/audit/closeup_diagnosis.md`). **Gate:** owner approval, then `python scripts/generation/run_closeup_diagnostic.py --run`. No dependants rerun, no captioning, no training.
 
 1. `git clone https://github.com/YuvSingh02/Qira-Valen.git /workspace/qira-valen`
 2. `bash scripts/setup/setup_qira_krea.sh` (ends with `QIRA_SETUP_OK`)

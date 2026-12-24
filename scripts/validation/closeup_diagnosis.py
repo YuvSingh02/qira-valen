@@ -20,8 +20,8 @@ while todo:
     k = todo.pop(); keep[k] = S[k]; todo += [b[0] for b in S[k]["inputs"].values() if isinstance(b, list) and b[0] in S and b[0] not in keep]
 j = {**keep, "a": {"class_type": "SaveImage", "inputs": {"images": ["537", 0], "filename_prefix": "qira/diag/crop"}}, "b": {"class_type": "SaveImage", "inputs": {"images": ["562", 0], "filename_prefix": "qira/diag/face512"}}}
 h = P.run("http://127.0.0.1:8388", j); print(sorted(keep), h["status"].get("status_str"), [k for k in h["outputs"]]); g = lambda k: C / "output" / h["outputs"][k]["images"][0]["subfolder"] / h["outputs"][k]["images"][0]["filename"]
-crop, f512 = Image.open(g("a")).convert("RGB"), Image.open(g("b")).convert("RGB"); shutil.copy(g("a"), O / "input_face_crop_native.png"); shutil.copy(g("b"), O / "input_face_512.png")
-m = Image.open(M).convert("RGB"); print("master", m.size, "| face crop native", crop.size, "-> 512, enlargement x", round(512 / crop.width, 2))
+crop, f512 = Image.open(g("a")).convert("RGB"), Image.open(g("b")).convert("RGB"); shutil.copy(g("a"), O / "input_face_crop_native.png"); shutil.copy(g("b"), O / "input_face_as_fed.png")
+m = Image.open(M).convert("RGB"); print("master", m.size, "| face crop native", crop.size, "-> fed at", f512.size, "enlargement x", round(f512.width / crop.width, 2))
 def eyes(p): return None
 # face width by skin row at mid-face: hair-to-hair width of skin-coloured pixels in the crop and in the close-ups
 def fw(i):
@@ -36,7 +36,7 @@ def band(i):                                             # mottling = freckle-to
 faces = {"MASTER": CF / "faces/MASTER.png", "batch1 seed": CF / "faces/BATCH1.png", **{f"CF{n}": CF / f"faces/CF{n}.png" for n in range(1, 9)}}
 for k, p in faces.items(): print("cheek mottling", k, band(Image.open(p)))
 o = np.asarray(m.resize((1024, 1024), Image.BILINEAR)).astype(float); q = np.asarray(cf).astype(float)
-F = ImageFont.load_default(size=30); T = [("1 master (what the full reference is)", m.resize((774, 1024))), ("2 same master as IdentityGuidance sees it: squashed to 1:1", Image.fromarray(o.astype(np.uint8))), ("3 laid over the close-up it pulls on", Image.fromarray((.5 * o + .5 * q).astype(np.uint8))), ("4 Mick's face reference, 512 px", f512.resize((1024, 1024), Image.LANCZOS)), ("5 batch 1 CLOSE-FRONT result", cf)]
+F = ImageFont.load_default(size=30); T = [("1 master (what the full reference is)", m.resize((774, 1024))), ("2 same master as IdentityGuidance sees it: squashed to 1:1", Image.fromarray(o.astype(np.uint8))), ("3 laid over the close-up it pulls on", Image.fromarray((.5 * o + .5 * q).astype(np.uint8))), ("4 Mick's face reference (416 px crop, fed at 1024)", f512.resize((1024, 1024), Image.LANCZOS)), ("5 batch 1 CLOSE-FRONT result", cf)]
 w = 700; X = Image.new("RGB", (w * 3, 2 * (w + 44)), (16, 16, 16)); D = ImageDraw.Draw(X)
 for n, (t, i) in enumerate(T): x, y = n % 3 * w, n // 3 * (w + 44); D.text((x + 8, y + 6), t, fill=(255, 210, 0), font=ImageFont.load_default(size=24)); i = i.resize((round(i.width * w / i.height), w)); X.paste(i, (x + (w - i.width) // 2, y + 44))
 X.save(O / "diagnosis.jpg", quality=92); print("DIAG_OK")

@@ -1,0 +1,13 @@
+{
+ "status": "PROPOSED, not run. Needs owner approval.",
+ "control": "batch 1 CLOSE-FRONT (seed 2608003), already generated; not repeated",
+ "seed": 2608003,
+ "tests": [
+  {"id": "D1", "variable": "face reference size", "from": "1024 px (416 px crop enlarged 2.46x)", "to": "512 px (as in the clean F05 anchor)", "set": {"562": {"width": 512, "height": 512}}},
+  {"id": "D2", "variable": "noise schedule size", "from": "1088x1440 (size of the master)", "to": "1248x832 (as in the clean F05 anchor; same area as the 1024x1024 output)", "set": {"2651:642": {"width": 1248, "height": 832}}},
+  {"id": "D3", "variable": "STYLE text", "from": "Photorealistic photograph, natural human skin texture, realistic anatomy.", "to": "empty (as in the clean F05 anchor)", "set": {"547": {"string": ""}}},
+  {"id": "D4", "variable": "close-up prompt wording", "from": "Extreme close-up ... face visible in detail", "to": "Close-up ..., detail phrase removed, rest identical", "set": {"2772": {"string": "Close-up of the character's frontal face against a plain white background, neutral expression, frontal view. The head fills the entire frame. Match the exact same style, skin tone, hairstyle and facial proportions as the reference. No hands visible. Relaxed pose. Symmetrical front view looking directly into the camera."}}},
+  {"id": "D5", "variable": "IdentityGuidance strength", "from": "0.3", "to": "0 (off for this pass; Mick's own OFFICE pass runs without it)", "set": {"824": {"strength": 0.0}}},
+  {"id": "D6", "variable": "consistency LoRA strength", "from": "0.35", "to": "0.60", "set": {"664": {"strength_model": 0.6}}}
+ ]
+}
