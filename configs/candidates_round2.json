@@ -1,0 +1,105 @@
+{
+ "character": "Qira Valen",
+ "round": 2,
+ "tag": "round2",
+ "status": "awaiting owner selection",
+ "notes": "Entirely fictional adults, 24-26. No real person is named or targeted. Each face, hair and expression text is individually written; body wording, clothing, framing, light and background are shared.",
+ "settings": {
+  "unet": "krea2_turbo_fp8_scaled",
+  "clip": "qwen3vl_4b_fp8_scaled (krea2)",
+  "vae": "wan_2.1_vae",
+  "lora": "none (node #28 bypassed)",
+  "steps": 10,
+  "cfg": 1,
+  "sampler": "er_sde",
+  "scheduler": "simple",
+  "resolution": "1088x1440",
+  "post": "ImageAddNoise 0.02 (Mick's)"
+ },
+ "candidates": [
+  {
+   "id": "Q13",
+   "seed": 2613150,
+   "age": 24,
+   "look": "golden blonde, blue eyes, heart-shaped, soft",
+   "prompt": "A natural-light photograph of a curvy, full-figured 24-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. Her face is heart-shaped: a broad smooth forehead narrowing to a small, softly pointed chin. She has big round cornflower-blue eyes, pale arched brows, a tiny upturned nose and a small rosebud mouth with a plump lower lip. Fair peach-toned skin with a natural flush. Bright golden blonde hair, long and silky with loose bouncy ends, parted in the centre. A sweet, open smile. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q14",
+   "seed": 2613288,
+   "age": 26,
+   "look": "chocolate brunette, hazel eyes, cheekbones, full lips",
+   "prompt": "A natural-light photograph of a curvy, full-figured 26-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. The first things you notice are her very prominent, high cheekbones with soft hollows beneath and her wide, very full lips. She has long almond-shaped hazel eyes, thick straight dark brows and a strong, straight nose on a long face. Fair skin with a light golden tan. Glossy milk-chocolate brown hair, sleek and straight, past her shoulders with a deep side part. A cool, self-assured closed-mouth expression. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q15",
+   "seed": 2613426,
+   "age": 24,
+   "look": "auburn, green eyes, freckles, delicate",
+   "prompt": "A natural-light photograph of a curvy, full-figured 24-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A delicate, fine-boned small face with a narrow chin and slender neck. She has clear leaf-green eyes with pale auburn lashes, thin soft auburn brows, a dainty narrow nose and thin, gently curved lips. Very fair porcelain skin with a subtle scatter of light freckles over the nose. Rich copper-auburn red hair in a collarbone-length wavy lob, one side tucked behind her ear. A shy half smile. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q16",
+   "seed": 2613564,
+   "age": 26,
+   "look": "jet-black, grey eyes, defined jaw, striking",
+   "prompt": "A natural-light photograph of a curvy, full-figured 26-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A striking, angular face with a wide, sharply defined square jaw and a strong chin. She has pale icy grey eyes that contrast with bold, straight black brows, a long high-bridged nose and medium lips with a crisp outline. Cool fair skin. Blunt-cut, pin-straight jet-black hair to the collarbones, parted precisely in the middle. A direct, intense, unsmiling gaze. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q17",
+   "seed": 2613702,
+   "age": 25,
+   "look": "honey blonde, brown eyes, rounder face, dimples",
+   "prompt": "A natural-light photograph of a curvy, full-figured 25-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A round, youthful adult face with soft full cheeks, a short chin and deep dimples in both cheeks. She has large warm chocolate-brown eyes, rounded light-brown brows, a broad button nose and a wide mouth. Fair skin with a sunny tan. Honey blonde hair in a thick, beachy shoulder-length cut with a side part. A big, cheerful grin showing her teeth. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q18",
+   "seed": 2613840,
+   "age": 26,
+   "look": "chestnut waves, green eyes, elegant oval",
+   "prompt": "A natural-light photograph of a curvy, full-figured 26-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. An elegant, long oval face with a high forehead, smooth contours and a graceful long neck. She has calm, hooded moss-green eyes, finely tapered brows, a slender, slightly aquiline nose and balanced medium lips. Even ivory skin. Reddish chestnut brown hair in polished old-Hollywood waves, swept to one side over her shoulder. A serene, composed expression. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q19",
+   "seed": 2613978,
+   "age": 24,
+   "look": "dark brunette, curtain bangs, blue eyes, fuller cheeks",
+   "prompt": "A natural-light photograph of a curvy, full-figured 24-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A wide, soft face with plump apple cheeks, a rounded jaw and a small double curve under her chin when she smiles. She has bright sky-blue, slightly downturned eyes, straight full dark brows, a short wide-tipped nose and a full pouty mouth. Fair, rosy skin. Dark brunette hair, straight with a slight flip at the shoulders, with wispy curtain bangs framing her eyes. A warm, playful smile. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q20",
+   "seed": 2614116,
+   "age": 25,
+   "look": "strawberry blonde, hazel eyes, soft angular",
+   "prompt": "A natural-light photograph of a curvy, full-figured 25-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A softly angular, diamond-shaped face, widest at the cheeks with a narrow forehead and a neat tapered chin. She has wide-set golden-hazel eyes, sparse straight reddish-blonde brows, a slim nose with a small bump on the bridge and a wide, thin upper lip over a fuller lower one. Fair, warm skin with a faint sun-kissed glow. Pale strawberry blonde hair, long, fine and straight, pulled back into a loose low ponytail with a few strands free. A quiet, knowing smile. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q21",
+   "seed": 2614254,
+   "age": 26,
+   "look": "long black waves, amber eyes, high cheekbones, glamorous",
+   "prompt": "A natural-light photograph of a curvy, full-figured 26-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A glamorous, sultry face with high, wide cheekbones, a tapered jaw and a small beauty mark on her right cheek. She has luminous amber, cat-shaped eyes tilted up at the outer corners, dramatic high-arched black brows, a refined narrow nose and full, sculpted lips. Fair olive-toned skin, lightly sun-kissed. Very long black hair in big, glossy waves down to her waist. A confident, slightly raised chin and a subtle smirk. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q22",
+   "seed": 2614392,
+   "age": 26,
+   "look": "ash blonde, grey-green eyes, sculpted",
+   "prompt": "A natural-light photograph of a curvy, full-figured 26-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A sculpted, high-fashion face: long and lean with sharp cheekbones, hollow cheeks and a narrow chin with a slight cleft. She has narrow, deep-set grey-green eyes, straight low ash-brown brows, a long straight nose and a wide, flat-bowed mouth. Pale, cool-toned skin. Cool ash blonde hair in a sleek chin-length bob, tucked behind both ears. A calm, distant expression. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q23",
+   "seed": 2614530,
+   "age": 25,
+   "look": "caramel balayage, brown eyes, full lips, warm",
+   "prompt": "A natural-light photograph of a curvy, full-figured 25-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A warm, broad face with a strong rounded jaw, wide-set cheeks and a wide smile. She has deep brown, heavily lashed round eyes, softly thick brown brows, a rounded medium-width nose and very full lips. Warm, golden sun-kissed fair skin with a healthy glow. Medium-brown hair with bright caramel and honey balayage ends, long, layered and blown out with volume. A friendly, laughing smile. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  },
+  {
+   "id": "Q24",
+   "seed": 2614668,
+   "age": 25,
+   "look": "dark brown voluminous curls, green eyes, distinctive",
+   "prompt": "A natural-light photograph of a curvy, full-figured 25-year-old American woman with a pronounced, realistic hourglass figure: a full natural bust, a small, clearly defined waist, wide rounded hips and full thighs, softly toned and healthy. A distinctive, characterful face with a prominent, proud Roman nose, a long philtrum and a slightly crooked smile with a small gap between her front teeth. She has large, vivid emerald-green eyes set close together, wild thick brows and a full lower lip on a narrow face. Fair skin with a few small moles. A huge halo of voluminous, tight spiral dark brown curls to her shoulders. A lively, mischievous expression. She stands facing the camera in a relaxed posture, arms loose at her sides, looking into the lens. The frame runs from just above her head to mid-thigh, at eye level. She wears a fitted opaque oatmeal-coloured tank top tucked into fitted high-waisted charcoal leggings. Minimal natural makeup, her face unobstructed, real skin texture with visible pores. Plain light grey wall, soft natural daylight from a large window."
+  }
+ ]
+}

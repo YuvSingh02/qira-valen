@@ -1,0 +1,14 @@
+{
+ "id": "Q05",
+ "status": "provisional master (owner, 2026-12-24); do not edit",
+ "seed": 2612291,
+ "sha256": "9288e87584d3a11b0cafdaf978d7a21c6d5dbccd8d3da5992846bc8e959abad1",
+ "size": [
+  1088,
+  1440
+ ],
+ "private_hf": [
+  "candidates/round1/result/images/Q05_s2612291.png",
+  "provisional_master/Q05_s2612291.png"
+ ]
+}

@@ -14,12 +14,14 @@ N = {n["id"]: n for n in base["nodes"]}
 assert N[28]["mode"] == 4 and N[7]["widgets_values"][1:] == ["fixed", 10, 1, "er_sde", "simple", 1]
 assert N[6]["widgets_values"] == [1088, 1440, 1] and N[1]["widgets_values"][0] == "krea2_turbo_fp8_scaled.safetensors"
 seeds = [c["seed"] for c in cfg["candidates"]]; assert len(seeds) == len(set(seeds)) == 12
-plan = []
+plan = []; tag = cfg.get("tag", "round1")
+text = lambda c: c.get("prompt") or cfg["shared_template"].format(face=c["face"], hair=c["hair"])
+assert len({text(c) for c in cfg["candidates"]}) == 12
 for c in cfg["candidates"]:
     w = copy.deepcopy(base); M = {n["id"]: n for n in w["nodes"]}
-    M[4]["widgets_values"][0] = cfg["shared_template"].format(face=c["face"], hair=c["hair"])
+    M[4]["widgets_values"][0] = text(c)
     M[7]["widgets_values"][0] = c["seed"]
-    M[20]["widgets_values"][0] = f"qira/round1/{c['id']}_s{c['seed']}"
+    M[20]["widgets_values"][0] = f"qira/{tag}/{c['id']}_s{c['seed']}"
     chk = copy.deepcopy(w); K = {n["id"]: n for n in chk["nodes"]}
     for i in (4, 7, 20): K[i]["widgets_values"][0] = N[i]["widgets_values"][0]
     assert chk == base, "unexpected change"
