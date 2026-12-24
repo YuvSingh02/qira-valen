@@ -1,0 +1,37 @@
+{
+ "status": "approved by the owner 2026-12-24",
+ "style": "",
+ "reference": "approved close-up (D4 wording + empty STYLE)",
+ "shots": [
+  {
+   "id": "EYES-CLOSED",
+   "pass": "2657",
+   "prompt": "A close-up portrait of the same 25-year-old woman, facing the camera with her eyes gently closed and a calm, relaxed expression. She wears a white linen shirt. Soft, even window light, plain pale background. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  },
+  {
+   "id": "SOFT-SMILE",
+   "pass": "2674",
+   "prompt": "A close-up portrait of the same 25-year-old woman, looking at the camera with a soft, closed-mouth smile. She wears a light blue denim jacket over a white t-shirt. Soft open shade in a garden, softly blurred greenery behind her. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  },
+  {
+   "id": "THREE-QUARTER",
+   "pass": "2774",
+   "prompt": "A close-up portrait of the same 25-year-old woman with her head turned in a three-quarter view, looking just past the camera with a thoughtful, neutral expression. She wears a black fine-knit turtleneck. Soft, even window light, plain warm grey background. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  },
+  {
+   "id": "QUIET-ANGER",
+   "pass": "2771",
+   "prompt": "A waist-up photograph of the same 25-year-old woman, facing the camera with her arms loosely crossed. She looks quietly annoyed: brows slightly drawn together, lips closed, a steady gaze. She wears a grey hoodie. Bright living room, soft, even daylight. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  },
+  {
+   "id": "QUIET-SADNESS",
+   "pass": "2702",
+   "prompt": "A waist-up photograph of the same 25-year-old woman sitting beside a window, quietly sad: eyes lowered a little, face relaxed, the corners of her mouth slightly down. She wears a beige knit cardigan over a cream top. Soft overcast daylight. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  },
+  {
+   "id": "LAUGHING",
+   "pass": "2701",
+   "prompt": "A waist-up photograph of the same 25-year-old woman sitting at a table on a shaded café terrace, laughing naturally and looking at the camera. She wears a floral summer dress with short sleeves. Soft, even daylight in the shade. Keep her long, loose dark wavy hair with bangs, her face and her body proportions exactly as in the reference."
+  }
+ ]
+}
