@@ -35,3 +35,5 @@
 - 2026-12-24: Six CLOSE-FRONT dependants rerun with the approved reference, settings unchanged: **0 PASS / 3 REVIEW / 3 REJECT** (`docs/audit/batch1_fix_audit.md`). The 7 earlier PASS images are untouched. **Gate: owner review.** No further experiments, captioning or training.
 
 - 2026-12-24: soft-light set 1 (6 images): 3 PASS / 2 REVIEW / 1 REJECT. Dataset 10 PASS. See `docs/audit/soft_set1_audit.md`.
+
+- 2026-12-24: soft-light set 2 (12 images): 6 PASS / 6 REVIEW / 0 REJECT. Dataset 16 PASS. See `docs/audit/soft_set2_audit.md`.

@@ -13,3 +13,7 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 ## Latest state (2026-12-24, after soft-light set 1)
 
 10 PASS images: 7 from batch 1 + EYES-CLOSED, THREE-QUARTER, QUIET-ANGER from `dataset/soft_set1`. Next needs owner approval: a larger indoor soft-light batch. No captioning or training is authorised.
+
+## Latest state (2026-12-24, after soft-light set 2)
+
+16 PASS images, listed in `configs/dataset_status.json`. Next needs owner approval: a close-up-heavy batch with new seeds for every image. No captioning or training is authorised.

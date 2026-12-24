@@ -1,0 +1,110 @@
+{
+ "pass": [
+  {
+   "file": "batch1/images/*T-POSE*.png",
+   "label": "T-POSE",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*BACK-VIEW*.png",
+   "label": "BACK-VIEW",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*HIGH-ANGLE*.png",
+   "label": "HIGH-ANGLE",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*LOW-ANGLE*.png",
+   "label": "LOW-ANGLE",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*FOREST*.png",
+   "label": "FOREST",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*SIDE-WALK*.png",
+   "label": "SIDE-WALK",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "batch1/images/*CANYON*.png",
+   "label": "CANYON",
+   "outfit": "master outfit"
+  },
+  {
+   "file": "soft_set1/images/EYES-CLOSED.png",
+   "label": "EYES-CLOSED",
+   "outfit": "white linen shirt"
+  },
+  {
+   "file": "soft_set1/images/THREE-QUARTER.png",
+   "label": "THREE-QUARTER",
+   "outfit": "black turtleneck"
+  },
+  {
+   "file": "soft_set1/images/QUIET-ANGER.png",
+   "label": "QUIET-ANGER",
+   "outfit": "grey hoodie"
+  },
+  {
+   "file": "soft_set2/images/I03-THREEQ-SMILE.png",
+   "label": "I03 THREE-QUARTER SMILE",
+   "outfit": "striped top"
+  },
+  {
+   "file": "soft_set2/images/I05-ARMCHAIR-BOOK.png",
+   "label": "I05 ARMCHAIR",
+   "outfit": "burgundy dress"
+  },
+  {
+   "file": "soft_set2/images/I06-KITCHEN-STAND.png",
+   "label": "I06 KITCHEN",
+   "outfit": "blue shirt"
+  },
+  {
+   "file": "soft_set2/images/I07-HALLWAY-WALK.png",
+   "label": "I07 HALLWAY WALK",
+   "outfit": "charcoal blazer"
+  },
+  {
+   "file": "soft_set2/images/I08-DESK-THINK.png",
+   "label": "I08 DESK",
+   "outfit": "plaid shirt"
+  },
+  {
+   "file": "soft_set2/images/O02-LAKE-STAND.png",
+   "label": "O02 LAKE",
+   "outfit": "olive jacket"
+  }
+ ],
+ "review_set2": [
+  {
+   "file": "soft_set2/images/I01-FRONT-NEUTRAL.png",
+   "label": "I01: freckles, same framing as EYES-CLOSED"
+  },
+  {
+   "file": "soft_set2/images/I02-PROFILE.png",
+   "label": "I02: two moles C5 does not have"
+  },
+  {
+   "file": "soft_set2/images/I04-SOFA-LAUGH.png",
+   "label": "I04: laugh ages her"
+  },
+  {
+   "file": "soft_set2/images/O01-STREET-WALK.png",
+   "label": "O01: small face, older, eyes look brown"
+  },
+  {
+   "file": "soft_set2/images/O03-BENCH-LAUGH.png",
+   "label": "O03: laugh ages her"
+  },
+  {
+   "file": "soft_set2/images/O04-COAST-THINK.png",
+   "label": "O04: dark cheek patch and spots"
+  }
+ ]
+}
