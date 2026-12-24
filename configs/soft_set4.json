@@ -1,0 +1,132 @@
+{
+ "name": "soft_set4",
+ "status": "approved by the owner 2026-12-25 (their local date), final batch",
+ "style": "",
+ "reference": "approved close-up (D4 wording + empty STYLE)",
+ "jobs": [
+  {
+   "shots": [
+    {
+     "id": "A1-LEFT-PROFILE",
+     "pass": "2774",
+     "seed": 2026122601,
+     "outfit": "ivory ribbed top",
+     "prompt": "A close-up portrait of the same 25-year-old woman in exact left side profile, her nose pointing at the left edge of the picture, only one eye visible, calm expression. She wears an ivory ribbed long-sleeved top. Plain light wall behind her. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "A2-RIVER-PROFILE",
+     "pass": "2702",
+     "seed": 2026122602,
+     "outfit": "green parka",
+     "prompt": "A waist-up photograph of the same 25-year-old woman in exact left side profile, standing at a riverside railing and looking across the water, thoughtful. She wears a forest green parka. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "A3-LOOK-BACK",
+     "pass": "2657",
+     "seed": 2026122603,
+     "outfit": "red raincoat",
+     "prompt": "A waist-up photograph of the same 25-year-old woman seen from behind on a quiet street, turning her head to look back over her shoulder at the camera, slight closed-mouth smile. She wears a red raincoat. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "A4-PATH-AWAY",
+     "pass": "2771",
+     "seed": 2026122604,
+     "outfit": "yellow raincoat",
+     "prompt": "A full-body photograph of the same 25-year-old woman walking away from the camera along a country path, seen from a three-quarter back angle, face turned partly to the side. She wears a yellow raincoat, dark jeans and brown boots. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "A5-LOOK-UP",
+     "pass": "2674",
+     "seed": 2026122605,
+     "outfit": "powder blue sweater",
+     "prompt": "A close-up portrait of the same 25-year-old woman in a three-quarter view, chin slightly raised, looking up at a skylight, peaceful expression, lips closed. She wears a powder blue sweater. Bright white room. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "A6-WINDOW-READ",
+     "pass": "2701",
+     "seed": 2026122606,
+     "outfit": "white chunky knit",
+     "prompt": "A photograph of the same 25-year-old woman sitting sideways on a window seat with her knees drawn up, reading a book on her lap, seen from the side, relaxed. She wears a white chunky knit sweater and blue jeans. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  },
+  {
+   "shots": [
+    {
+     "id": "B1-RUG-SEATED",
+     "pass": "2702",
+     "seed": 2026122607,
+     "outfit": "black long-sleeved t-shirt",
+     "prompt": "A full-body photograph of the same 25-year-old woman sitting cross-legged on a living room rug, body turned to a three-quarter angle, looking at the camera with a slight smile. She wears a black long-sleeved t-shirt and grey joggers. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "B2-STEPS-SEATED",
+     "pass": "2701",
+     "seed": 2026122608,
+     "outfit": "denim overalls",
+     "prompt": "A full-body photograph of the same 25-year-old woman sitting on wide stone steps in a city, elbows on her knees, body at a three-quarter angle, looking to the side, relaxed. She wears blue denim overalls over a white t-shirt and white sneakers. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "B3-TERRACE-SEATED",
+     "pass": "2774",
+     "seed": 2026122609,
+     "outfit": "orange sweater",
+     "prompt": "A medium-distance photograph of the same 25-year-old woman sitting at an outdoor café table with a cup in front of her, seen from a three-quarter angle, looking away along the street, soft closed-mouth smile. She wears an orange knit sweater and navy trousers. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "B4-STAIRS",
+     "pass": "2771",
+     "seed": 2026122610,
+     "outfit": "pinstripe shirt and black skirt",
+     "prompt": "A full-body photograph of the same 25-year-old woman walking up a bright indoor staircase, seen from the side, one hand on the handrail, looking ahead. She wears a white pinstripe shirt, a black midi skirt and flat black shoes. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "B5-PARK-WALK",
+     "pass": "2674",
+     "seed": 2026122611,
+     "outfit": "corduroy jacket",
+     "prompt": "A full-body photograph of the same 25-year-old woman walking through an autumn park in mid-stride, seen from a three-quarter angle, looking to the side with a soft closed-mouth smile. She wears a tan corduroy jacket, a black top and black jeans. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "B6-JOGGING",
+     "pass": "2657",
+     "seed": 2026122612,
+     "outfit": "blue running jacket",
+     "prompt": "A full-body photograph of the same 25-year-old woman jogging on a park path in mid-stride, seen from a three-quarter angle, focused calm expression, lips closed. She wears a light blue running jacket, black running trousers and grey running shoes. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  },
+  {
+   "shots": [
+    {
+     "id": "C1-YOGA-LUNGE",
+     "pass": "2771",
+     "seed": 2026122613,
+     "outfit": "plum sports top",
+     "prompt": "A full-body photograph of the same 25-year-old woman holding a yoga lunge on a mat in a bright studio, seen from the side, looking ahead, calm. She wears a plum long-sleeved sports top and black leggings. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "C2-COOKING",
+     "pass": "2702",
+     "seed": 2026122614,
+     "outfit": "red apron",
+     "prompt": "A waist-up photograph of the same 25-year-old woman chopping vegetables on a wooden board in a kitchen, seen from a three-quarter angle, looking down at her hands, relaxed. She wears a red apron over a white t-shirt. Soft, even window light on her face. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "C3-BRIDGE-LEAN",
+     "pass": "2674",
+     "seed": 2026122615,
+     "outfit": "red and black checked jacket",
+     "prompt": "A medium-distance photograph of the same 25-year-old woman leaning with her forearms on a wooden bridge railing, seen from a three-quarter angle, looking at the camera with a soft closed-mouth smile. She wears a red and black checked wool jacket and dark jeans. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    },
+    {
+     "id": "C4-HIKING",
+     "pass": "2701",
+     "seed": 2026122616,
+     "outfit": "turquoise fleece",
+     "prompt": "A medium-distance photograph of the same 25-year-old woman hiking on a hillside trail with a small backpack, body at a three-quarter angle, looking out over the valley, calm. She wears a turquoise fleece jacket and grey hiking trousers. Fully overcast day, soft flat light, grey sky. Same face, hairstyle, clear even skin tone and body proportions as the reference."
+    }
+   ]
+  }
+ ]
+}

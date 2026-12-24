@@ -14,14 +14,14 @@ st = json.load(open("configs/dataset_status.json"))["pass"]; PASS = []
 for x in st: m = list(R.glob(x["file"])); assert len(m) == 1, (x, m); PASS += m
 G = [p for d in R.iterdir() if d != O for p in (d / "images").glob("*.png")]; guard = {str(p): sha(p) for p in G}; assert all(str(p) in guard for p in PASS)
 used = set()
-for d in ("batch1", "soft_set1", "soft_set2"): used |= {x for x in __import__("re").findall(r'"(?:noise_)?seed": (\d+)', "".join(q.read_text() for q in (R / d).rglob("*.json")))}
+for d in [x.name for x in R.iterdir() if x.is_dir() and x != O]: used |= {x for x in __import__("re").findall(r'"(?:noise_)?seed": (\d+)', "".join(q.read_text() for q in (R / d).rglob("*.json")))}
 want_seeds = [s["seed"] for j in cfg["jobs"] for s in j["shots"]]; assert len(set(want_seeds)) == len(want_seeds) and not {str(x) for x in want_seeds} & used, "seed already used"
 S = json.load(open(R / "batch1/run/prompt_sent_by_editor.json"))["prompt"]; info = P.get(B + "/object_info"); res, jobs = [], []
 allsaves = {v["inputs"]["images"][0].split(":")[0]: k for k, v in S.items() if v["class_type"] == "SaveImage"}
 ref_text = next(t for t in json.load(open("configs/closeup_diagnostic.json"))["tests"] if t["id"] == "D4")["set"]["2772"]["string"]
 def noise(g, i): x = [k for k, v in g.items() if k.startswith(i + ":") and v["class_type"] == "RandomNoise"]; assert len(x) == 1, (i, x); return x[0]
 for job in cfg["jobs"]:
-    name = {s["pass"]: s["id"] for s in job["shots"]}; assert len(name) == 6; name["2651"] = "REF"; saves = {i: allsaves[i] for i in name}; keep, todo = set(), list(saves.values())
+    name = {s["pass"]: s["id"] for s in job["shots"]}; assert 1 <= len(name) == len(job["shots"]) <= 6; name["2651"] = "REF"; saves = {i: allsaves[i] for i in name}; keep, todo = set(), list(saves.values())
     while todo:
         k = todo.pop()
         if k not in keep: keep.add(k); todo += [x[0] for x in S[k]["inputs"].values() if isinstance(x, list) and len(x) == 2 and str(x[0]) in S]
