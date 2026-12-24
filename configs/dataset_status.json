@@ -106,11 +106,6 @@
    "outfit": "gingham shirt"
   },
   {
-   "file": "soft_set3/images/W1-CAFE-SMILE.png",
-   "label": "W1 CAFE SMILE",
-   "outfit": "coral t-shirt"
-  },
-  {
    "file": "soft_set3/images/W2-STUDIO-SMILE.png",
    "label": "W2 STUDIO SMILE",
    "outfit": "purple sweater"
@@ -163,6 +158,10 @@
   {
    "file": "soft_set3/images/C2-FLOWERS-CANDID.png",
    "label": "C2: face and hair drift from C5"
+  },
+  {
+   "file": "soft_set3/images/W1-CAFE-SMILE.png",
+   "label": "W1: yellow streaks near eyes, like W2"
   }
  ]
 }

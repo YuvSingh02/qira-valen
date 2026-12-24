@@ -20,4 +20,4 @@ Images, evidence and later weights: private HF `yuvraj1205/qira-valen-private`. 
 
 ## Latest state (2026-12-24, after soft-light set 3)
 
-24 PASS images, listed in `configs/dataset_status.json`. Target 40-50. Next batch needs owner approval. No captioning or training is authorised.
+23 PASS images, listed in `configs/dataset_status.json`. Target 40-50. Next batch needs owner approval. No captioning or training is authorised.
