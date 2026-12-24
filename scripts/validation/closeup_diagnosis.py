@@ -15,8 +15,11 @@ def chain(k, d=0):
 for k in ("535", "537", "562", "664", "824", "827", "2903", "2708"): chain(k)
 print("IdentityGuidance latent comes from:", S[S["824"]["inputs"]["identity_latent"][0]]["inputs"]["pixels"], "| CLOSE-FRONT uses model:", S["2651:639"]["inputs"]["model"])
 print("scheduler", S["2651:642"]["inputs"], "refs:", [S[k]["inputs"].get("pixels") for k in S if k.startswith("2651:") and S[k]["class_type"] == "VAEEncode"])
-j = {"535": S["535"], "537": S["537"], "562": S["562"], "a": {"class_type": "SaveImage", "inputs": {"images": ["537", 0], "filename_prefix": "qira/diag/crop"}}, "b": {"class_type": "SaveImage", "inputs": {"images": ["562", 0], "filename_prefix": "qira/diag/face512"}}}
-h = P.run("http://127.0.0.1:8388", j); g = lambda k: C / "output" / h["outputs"][k]["images"][0]["subfolder"] / h["outputs"][k]["images"][0]["filename"]
+keep, todo = {}, ["562"]
+while todo:
+    k = todo.pop(); keep[k] = S[k]; todo += [b[0] for b in S[k]["inputs"].values() if isinstance(b, list) and b[0] in S and b[0] not in keep]
+j = {**keep, "a": {"class_type": "SaveImage", "inputs": {"images": ["537", 0], "filename_prefix": "qira/diag/crop"}}, "b": {"class_type": "SaveImage", "inputs": {"images": ["562", 0], "filename_prefix": "qira/diag/face512"}}}
+h = P.run("http://127.0.0.1:8388", j); print(sorted(keep), h["status"].get("status_str"), [k for k in h["outputs"]]); g = lambda k: C / "output" / h["outputs"][k]["images"][0]["subfolder"] / h["outputs"][k]["images"][0]["filename"]
 crop, f512 = Image.open(g("a")).convert("RGB"), Image.open(g("b")).convert("RGB"); shutil.copy(g("a"), O / "input_face_crop_native.png"); shutil.copy(g("b"), O / "input_face_512.png")
 m = Image.open(M).convert("RGB"); print("master", m.size, "| face crop native", crop.size, "-> 512, enlargement x", round(512 / crop.width, 2))
 def eyes(p): return None
