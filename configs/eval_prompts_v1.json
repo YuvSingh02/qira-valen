@@ -1,0 +1,24 @@
+{
+ "note": "Checkpoint evaluation, F05 method: Mick's Krea 2 IMG workflow on Krea 2 Turbo, LoRA strength 0.96, no other LoRA. Identical prompts and seeds for every checkpoint. 'woman' is included as F05's notes advise; C2 leaves it out on purpose to test for the gender flips F05 saw.",
+ "checkpoints": [750, 1000, 1250, 1500], "seeds": [101, 202],
+ "prompts": {
+  "01_neutral": "Q1r4V4l3n, a woman, close-up portrait, front view, neutral expression, white t-shirt, plain light gray background, soft daylight, photorealistic photograph",
+  "02_laugh": "Q1r4V4l3n, a woman laughing naturally with her mouth open, close-up portrait, yellow summer top, sunny park blurred behind her, photorealistic photograph",
+  "03_sad": "Q1r4V4l3n, a woman, close-up portrait, sad expression, looking down, gray sweater, rainy window behind her, soft gray daylight, photorealistic photograph",
+  "04_anger": "Q1r4V4l3n, a woman, close-up portrait, angry expression with furrowed brows and clenched jaw, black t-shirt, plain gray background, soft frontal light, photorealistic photograph",
+  "05_fear": "Q1r4V4l3n, a woman, medium close-up, frightened expression, wide eyes and slightly open mouth, denim jacket, dim hallway at night, photorealistic photograph",
+  "06_surprise": "Q1r4V4l3n, a woman, medium close-up, surprised expression, raised eyebrows and open mouth, pink sweater, bright living room, photorealistic photograph",
+  "07_low_angle": "Q1r4V4l3n, a woman, low angle full-body shot from the ground, standing on a city sidewalk, black trench coat and boots, overcast sky, photorealistic photograph",
+  "08_high_angle": "Q1r4V4l3n, a woman, high angle shot from above, looking up at the camera, sitting on a green lawn, white blouse and jeans, soft daylight, photorealistic photograph",
+  "09_profile": "Q1r4V4l3n, a woman, close-up side profile facing left, calm expression, navy turtleneck, plain white background, soft daylight, photorealistic photograph",
+  "10_suit": "Q1r4V4l3n, a woman in a tailored charcoal business suit and white blouse, standing in a glass office lobby, medium shot, three-quarter view, soft daylight, photorealistic photograph",
+  "11_winter": "Q1r4V4l3n in a red puffer jacket, knit beanie and scarf, snowy mountain village street, medium shot, overcast light, photorealistic photograph",
+  "12_gown": "Q1r4V4l3n, a woman in an emerald silk evening gown at a gala, medium shot, warm chandelier light, photorealistic photograph",
+  "13_street_full": "Q1r4V4l3n, a woman walking toward the camera on a city street, full body, beige linen dress and white sneakers, golden hour, photorealistic photograph",
+  "14_cafe": "Q1r4V4l3n, a woman sitting in a cozy cafe with a cup of coffee, smiling, cream blouse, medium shot, candid lifestyle photo, window light, photorealistic photograph",
+  "15_fitness": "Q1r4V4l3n, a woman holding a plank on a yoga mat in a bright gym, full body, side view, teal t-shirt and black leggings, photorealistic photograph",
+  "16_leak_blonde": "a woman with short blonde hair sitting in a park, medium shot, photorealistic photograph",
+  "17_leak_generic": "a woman in a red coat standing on a train platform, medium shot, photorealistic photograph",
+  "18_trigger_only": "a photograph of Q1r4V4l3n"
+ }
+}

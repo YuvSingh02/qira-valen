@@ -61,11 +61,15 @@ def main():
         halt(n); m = meta_step(out(n) / f"{n}_{s:09d}.safetensors"); later = [x.name for x in out(n).glob(f"{n}_*.safetensors") if int(x.stem[-9:]) > s]
         say("PAUSED at", s, "| checkpoint step", m, "| last step in log", step_now(n), "| later checkpoints", later, "| previews", cut()); sys.exit(m != s or bool(later))
     elif c == "resume":
-        before = len(tail(a[0], 10**9)); start(job(a[0]))
-        for _ in range(150):
-            time.sleep(4); t = tail(a[0], 10**9)[before:] if len(tail(a[0], 10**9)) > before else tail(a[0], 10**9)
-            if re.search(r"Found step \d+ in metadata", t) and "Loading optimizer state" in t and re.search(r"\d+/3000 \[", t): break
-        say("RESUME:", re.findall(r"Found step \d+ in metadata", t)[-1:], "optimizer loaded", "Loading optimizer state" in t and "Failed to load optimizer" not in t, "now at step", step_now(a[0]))
+        f = out(a[0]) / "log.txt"; old = f.stat().st_ino; start(job(a[0])); x = ""   # the UI moves the old log to logs/ and starts a new one
+        for _ in range(200):
+            time.sleep(4); x = tail(a[0], 10**9) if f.exists() and f.stat().st_ino != old else ""
+            if "Loading optimizer state" in x and re.search(r"[1-9]\d*/3000 \[", x.split("Loading optimizer state")[-1]) and (step_now(a[0]) or 0) > int((re.findall(r"Found step (\d+) in metadata", x) or [10**9])[-1]): break
+            if job(a[0])["status"] == "error": break
+        say("RESUME:", re.findall(r"Found step \d+ in metadata", x)[-1:], "| optimizer loaded", "Loading optimizer state" in x and "Failed to load optimizer" not in x, "| now at step", step_now(a[0]), "| baseline previews repeated", "Generating baseline" in x)
+    elif c == "opt":
+        import torch
+        o = torch.load(a[0], weights_only=True); s = o["state"]; v = {int(x["step"]) for x in s.values()}; say("optimizer", Path(a[0]).name, "tensors", len(s), "update counter", sorted(v), "lr", {g["lr"] for g in o["param_groups"]})
     elif c == "stop": halt(a[0])
     elif c == "status": j = job(a[0]); print(j["status"], j["info"], "step", step_now(a[0]), re.findall(r"[\d.]+s/it|[\d.]+it/s", tail(a[0], 5000))[-1:], sorted(x.name[-14:-12] and x.name[-16:-12] for x in out(a[0]).glob("*_0*.safetensors")))
 if __name__ == "__main__": main()
