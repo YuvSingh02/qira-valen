@@ -105,3 +105,5 @@ Status 2026-12-26 (identity audit): 10 A, 21 B, 8 C of 39. Dataset files unchang
 Status 2026-12-26 (final candidates): 37 images in `dataset/final_v2_candidates`, not captioned, not trained. Next: owner's review, then captions that name hairstyle and fringe.
 
 Status 2026-12-26 (captions): `qira_v2/dataset/training_v2` (NOT the top-level `dataset/training_v2`, which is V1) has 36 verified pairs; config `configs/qira_v2_krea2_lora.yaml`. Next: owner approves training and a rented GPU with 32 GB or more. This 16 GB card cannot run it.
+
+Status 2026-12-26 (recovery audit): everything needed is backed up and tested, see `docs/audit/recovery_audit.md`. Instance 67897633 may be destroyed by the owner.
