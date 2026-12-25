@@ -85,3 +85,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: hairstyle references refined (docs/audit/v2_hairstyle_references.md). Waiting for approval; no dataset or training started.
 - 2026-12-25: V2 dataset plan written (docs/audit/v2_dataset_plan.md). Gate: owner approval of the plan.
 - 2026-12-25: facial references round 1, 15 candidates (docs/audit/v2_face_references_round1.md). Gate: owner's choice; right profile needs a second round.
+- 2026-12-25: profile round 2, 6 candidates (docs/audit/v2_face_references_profiles.md). Smile and three-quarter Candidate 2 approved. Gate: owner's choice of profiles.
