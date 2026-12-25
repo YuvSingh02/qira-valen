@@ -19,7 +19,7 @@ def lut(src, w, x, lo, hi):
         k = (l >= p) & (l < q)
         if k.sum() > 60: mid.append((p + q) / 2); m = v[k].mean(0); col.append(m / max(m @ [.299, .587, .114], 1))
     t = lum(x); return t[..., None] * np.stack([np.interp(t, mid, np.array(col)[:, i]) for i in range(3)], -1)
-CHEST = [(566, 505), (562, 520), (548, 543), (537, 560), (529, 575), (510, 602), (495, 619), (477, 639), (465, 657), (454, 670), (441, 685), (431, 701)]
+CHEST = [(566, 505), (562, 520), (548, 543), (537, 560), (529, 575), (510, 602), (495, 619), (477, 639), (465, 657), (454, 670), (441, 685), (430, 702), (422, 721), (419, 740)]
 def side():
     I, Q, T = (rgb(O / f"{n}.png") for n in ("sidehead_I", "sidehead_Q", "sidetop_L"))
     a = over(I, M.head_mask() * (1 - poly([(400, 440), (575, 440), (600, 540), (560, 760), (400, 760)], 5)), Q)
@@ -27,12 +27,12 @@ def side():
     L0 = lum(a).astype(np.float32); th = cv2.morphologyEx(L0, cv2.MORPH_TOPHAT, np.ones((11, 11))); seam = (th > 5) & binary_erosion(suit_of(a), iterations=7) & (X > 421) & (X < 475) & (Y > 672) & (Y < 806) & (np.abs(X - (430 + .0040 * (Y - 735) ** 2)) < 13); z = binary_dilation(seam, iterations=3) & binary_erosion(suit_of(a), iterations=4)
     a = cv2.inpaint(u8(a), u8(z * 255.), 7, cv2.INPAINT_TELEA).astype(float); f = suit_of(a); sm = nblur(a, f.astype(float), 7); w = gaussian_filter((binary_dilation(z, iterations=7) & binary_erosion(f, iterations=4)).astype(float), 3); a = over(a, w * .8, sm)
     st = gaussian_filter((suit_of(T) & (X < 540) & (Y > 640) & (Y < 712) & (X > 440)).astype(float), 1.2) * ss((716 - Y) / 24) * ss((538 - X) / 22); a = over(a, st, lut(a, f & (Y > 700), T * .8, 30, 190))
-    gapz = poly([(452, 668), (470, 655), (490, 648), (505, 640), (520, 636), (520, 650), (500, 664), (480, 676), (460, 690)], 1) * (1 - st) * binary_dilation((lum(a) < 135) | (a[..., 2] > a[..., 0] - 6), iterations=3); skin = np.array([213., 185., 169.]); a = over(a, np.clip(gaussian_filter(gapz, 2), 0, 1), skin); top = poly([(456, 672), (442, 684), (430, 701), (422, 718), (448, 726), (470, 712), (476, 690)], 1.5) * (lum(a) > 118) * (1 - gaussian_filter((a[..., 0] > a[..., 2] + 14).astype(float), 1) * (X > 460)); return over(a, gaussian_filter(top, 1), np.array([66., 86., 176.]))
+    gapz = poly([(452, 668), (470, 655), (490, 648), (505, 640), (520, 636), (520, 650), (500, 664), (480, 676), (460, 690)], 1) * (1 - st) * binary_dilation((lum(a) < 135) | (a[..., 2] > a[..., 0] - 6), iterations=3); skin = np.array([213., 185., 169.]); a = over(a, np.clip(gaussian_filter(gapz, 2), 0, 1), skin); top = poly([(456, 671), (441, 684), (430, 700), (421, 720), (418, 741), (432, 748), (452, 730), (470, 712), (476, 690)], 1.2) * (lum(a) > 118) * (1 - gaussian_filter((a[..., 0] > a[..., 2] + 14).astype(float), 1) * (X > 460)); return over(a, gaussian_filter(top, 1), np.array([66., 86., 176.]))
 
 def matte(a, name):
     """cut-out by GrabCut seeded from colour, plus fine hair strands by darkness"""
     s = gaussian_filter(a, (1, 1, 0)); wr = s[..., 0] - s[..., 2]; raw = ((wr > 24) | (wr < -40) | (lum(s) < 82)) & person(a); hull = binary_dilation(person(a), iterations=12); g = np.full((H, W), cv2.GC_BGD, np.uint8); g[hull] = cv2.GC_PR_BGD; g[person(a)] = cv2.GC_PR_FGD; g[person(a) & ~raw & (Y > 640)] = cv2.GC_PR_BGD; g[binary_erosion(raw, iterations=4)] = cv2.GC_FGD
-    if name == "side": out = poly([(400, 480)] + CHEST[1:] + [(424, 716), (400, 716)], .1) > .5; g[out] = cv2.GC_BGD; ins = poly(CHEST + [(520, 690), (600, 640), (600, 505)], .1) > .5; g[ins & ~out] = cv2.GC_FGD
+    if name == "side": out = poly([(400, 480)] + CHEST[1:] + [(400, 740)], .1) > .5; g[out] = cv2.GC_BGD; ins = poly(CHEST + [(520, 690), (600, 640), (600, 505)], .1) > .5; g[ins & ~out] = cv2.GC_FGD
     if name == "front": g[(K > .9) & person(c)] = cv2.GC_FGD
     cv2.setRNGSeed(1); cv2.grabCut(u8(a), g, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK); m = (g & 1).astype(bool); l, n = label(m); k = np.bincount(l.ravel()); k[0] = 0; m = l == k.argmax(); l, n = label(~m); k = np.bincount(l.ravel()); m |= np.isin(l, np.where(k < 170)[0]) & ~m
     if name == "three_quarter": m &= ~((X < 376) & (Y > 915) & (Y < 1012) & (X < 376 - (Y - 960) * .12))
