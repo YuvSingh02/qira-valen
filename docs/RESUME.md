@@ -80,3 +80,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: Klein 4B test done (docs/audit/klein4b_test.md): compatible, result not master quality. Waiting for user review.
 - 2026-12-25: V2 body references made (docs/audit/v2_body_references.md). Waiting for user approval.
 - 2026-12-25: V2 master references (front, three-quarter, side, back) done, docs/audit/v2_masters.md. **Gate: owner's final approval before any dataset or training.**
+- 2026-12-25: V1-guided face candidates for side and three-quarter, docs/audit/v2_face_candidates.md. Waiting for owner's choice and licence decision.
