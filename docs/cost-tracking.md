@@ -42,3 +42,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-25: V2 dataset, first 40: 66 attempts, 68.6 min generation, about USD 0.26; 73.7 min start to end, about USD 0.28 (review time after it not included).
 
 - 2026-12-26: ten dataset corrections: 31 attempts, 24.5 min generation, about USD 0.09 (idle time not included).
+
+- 2026-12-26: identity audit: no generation; the GPU instance stayed rented at about USD 0.23/h meanwhile.

@@ -91,3 +91,5 @@
 - 2026-12-25: V2 dataset, provisional 40 images collected (24 Klein 9B, 16 Klein 4B), see `docs/audit/v2_dataset_first40.md`. Waiting for the owner's review. No training.
 
 - 2026-12-26: ten corrections done, nine accepted by the assistant, 047 open; see `docs/audit/v2_dataset_fix10.md`. Waiting for the owner's approval. No training.
+
+- 2026-12-26: strict identity audit of 39 images: 10 A, 21 B (9 lean keep, 12 lean drop), 8 C; see `docs/audit/v2_identity_audit.md`. V1 remains the stronger identity set. Waiting for the owner's decision. No generation, no training.
