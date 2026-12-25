@@ -57,3 +57,5 @@
 - 2026-12-25: Phase 9D revision 2: 5 images (04, 06, 08, 11, 12) with new body, clothing and framing text. Only 12 still fails on framing. `docs/audit/phase9d_v2_audit.md`. **Gate: owner review.**
 
 - 2026-12-25: body wording test (3 images): prompt wording barely changes the body. `docs/audit/body_wording_test.md`. **Gate: owner decides on a new master body.**
+
+- 2026-12-25: body benchmark (12 images): higher character strength brings back about half of C5's shape; Elusarca does not slim her. `docs/audit/body_benchmark.md`. **Gate: owner review.**

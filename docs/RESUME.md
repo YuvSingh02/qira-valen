@@ -63,3 +63,7 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 ## Latest state (2026-12-25, Phase 9D revision 2: 5 images, waiting for the owner)
 
 - 04, 06, 08, 11, 12 rerun at checkpoint 1500: `docs/audit/phase9d_v2_audit.md`. The other 8 prompts in `configs/phase9d_v2_prompts.json` are prepared, not run. Instance 67897633 is still running; training stays paused at 1500.
+
+## Latest state (2026-12-25, body benchmark done, waiting for the owner)
+
+- `docs/audit/body_benchmark.md`: 1.00 is closest to C5 but still slimmer and slightly older-looking than 0.80. Klein 9B is not downloaded, the dataset is unchanged, training stays paused at 1500. Instance 67897633 is still running.
