@@ -87,3 +87,5 @@
 - 2026-12-25: Klein 9B in Mick's CCC 4.01 runs on the 16 GB card; nine test images made, see `docs/audit/v2_klein9b_test.md`. Waiting for the owner. No training.
 
 - 2026-12-25: 9B expression test done (046, 049, 026). Recommendation: 9B-led mixed workflow. Waiting for the owner's workflow and licence decision before dataset generation.
+
+- 2026-12-25: V2 dataset, provisional 40 images collected (24 Klein 9B, 16 Klein 4B), see `docs/audit/v2_dataset_first40.md`. Waiting for the owner's review. No training.

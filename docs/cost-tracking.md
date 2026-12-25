@@ -38,3 +38,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-25: Klein 9B test, nine images on RTX 5070 Ti: 17.4 min generation, about USD 0.07; 25 min with setup, about USD 0.10 (idle time not included).
 
 - 2026-12-25: Klein 9B expression test, three images: 156 s, about USD 0.01 (idle time not included).
+
+- 2026-12-25: V2 dataset, first 40: 66 attempts, 68.6 min generation, about USD 0.26; 73.7 min start to end, about USD 0.28 (review time after it not included).
