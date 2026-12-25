@@ -51,3 +51,30 @@ if __name__ == "__main__" and cmd in ("init", "gen"):
         for c in (1, 2): [S.paste(T(Image.open(O / f"{v}_{q}.png").convert("RGB")), (i * 485, (c - 1) * 527)) for i, q in enumerate((f"init{c}", f"c{c}a", f"c{c}b", f"c{c}c"))]
         S.save(O / f"{v}_round.jpg", quality=90)
     print("FACES_DONE")
+
+HAIRP = ("Make the first image one seamless real photograph. Keep her face exactly as it is. Redraw only the hair around the face so it is natural and continuous: long, thick, dark brown hair in loose tousled natural waves with fine individual strands and soft curtain bangs, the same hair as in the second image, falling smoothly to the chest and shoulders without any cut line, patch or halo. Clean plain light grey wall behind her. Royal blue bikini straps.") + M.PHOTO
+def calm(a, z):
+    """soften small dark freckles by 65 percent; pores and shading stay"""
+    L = gaussian_filter(lum(a), .8).astype(np.float32); b = cv2.morphologyEx(L, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); return a * (1 + (.65 * np.clip(b - 1.5, 0, 40) * z / np.maximum(L, 60))[..., None])
+if __name__ == "__main__" and cmd == "round2":
+    for v in ("side", "three_quarter"):
+        s0 = SET[v]; B, P, C = init(v); pt = lambda q: [((x - s0["at"][0]) * s0["k"] + s0["to"][0], (y - s0["at"][1]) * s0["k"] + s0["to"][1]) for x, y in q]; fz = poly(pt(s0["face"]), .1) > .5
+        cheeks = [(300, 285), (640, 285), (640, 390), (520, 390), (560, 330), (545, 280)] if v == "side" else [(505, 262), (548, 262), (556, 292), (540, 312), (560, 330), (600, 318), (588, 268), (650, 262), (690, 290), (650, 350), (600, 392), (560, 392), (512, 330)]
+        z = gaussian_filter((poly(cheeks, 3) * fz), 3)
+        if v == "three_quarter": z = np.maximum(z, gaussian_filter(poly([(535, 160), (590, 160), (610, 208), (530, 208)], 2) * fz, 3))
+        notsuit = ~binary_dilation((B[..., 2] - B[..., 0] > 30), iterations=2)
+        for c in (1, 2):
+            f = calm(rgb(O / f"{v}_c{c}b.png"), z); g0, m0 = C[c]; core = cv2.erode(fz.astype(np.uint8), np.ones((9, 9))) > 0
+            if v == "three_quarter": core &= ~(poly([(480, 60), (700, 60), (700, 172), (480, 172)], .1) > .5)                        # fringe root may be redrawn
+            g = over(f, 1 - np.clip(gaussian_filter(fz.astype(float), 3), 0, 1), f)
+            if c == 1: e = binary_dilation(fz, iterations=30) & ~core & (person(f) | binary_dilation(person(f), iterations=5)); e &= ~((Y > 400) & (lum(gaussian_filter(B, (2, 2, 0))) > 105))
+            else: e = (m0 > .5) & ~core; e |= binary_dilation(m0 > .5, iterations=8) & ~core & (Y < 700)
+            e &= notsuit | (Y < 430)
+            if v == "side": e &= ~((X < 560) & (Y > 205))
+            e = gaussian_filter(e.astype(float), 3) * (1 - gaussian_filter(core.astype(float), 2) * core)
+            for i, (sd, t) in enumerate(((2613111, .90), (2613112, .94), (2613113, .96), (2613114, .975))):
+                p = O / f"{v}_r{c}{'abcd'[i]}.png"; M.crop_gen(p, g, g, e, M.HEAD_BOX, [O / f"{v}_v1ref.png"], HAIRP, sd, t, M.HEAD_SIZE); r = rgb(p); d = edt(~person(r)); r = over(r, ss((d - 16) / 26) * (Y < 700), P); r[754:] = B[754:]; png(r, p)
+        bx = (400, 40, 890, 740); T = lambda im: im.crop(bx).resize((470, 671), Image.LANCZOS); S = Image.new("RGB", (4 * 475, 2 * 676))
+        for c in (1, 2): [S.paste(T(Image.open(O / f"{v}_r{c}{q}.png")), (i * 475, (c - 1) * 676)) for i, q in enumerate("abcd")]
+        S.save(O / f"{v}_round2.jpg", quality=88)
+    print("ROUND2_DONE")
