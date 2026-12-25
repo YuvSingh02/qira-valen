@@ -101,3 +101,5 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 Status 2026-12-26 (identity audit): 10 A, 21 B, 8 C of 39. Dataset files unchanged. Next: owner decides on the B images and on the reference plan before any new generation.
 
 Status 2026-12-26 (final candidates): 37 images in `dataset/final_v2_candidates`, not captioned, not trained. Next: owner's review, then captions that name hairstyle and fringe.
+
+Status 2026-12-26 (captions): `dataset/training_v2` has 36 verified pairs; config `configs/qira_v2_krea2_lora.yaml`. Next: owner approves training and a rented GPU with 32 GB or more. This 16 GB card cannot run it.

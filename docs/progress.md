@@ -95,3 +95,5 @@
 - 2026-12-26: strict identity audit of 39 images: 10 A, 21 B (9 lean keep, 12 lean drop), 8 C; see `docs/audit/v2_identity_audit.md`. V1 remains the stronger identity set. Waiting for the owner's decision. No generation, no training.
 
 - 2026-12-26: final V2 candidates prepared: 37 images, see `docs/audit/v2_final_candidates.md`. Waiting for the owner's final review before captions and training.
+
+- 2026-12-26: V2 dataset final: 36 images (052 excluded by the owner), captioned with Mick's tagger, all captions corrected, 36 pairs verified. See `docs/audit/v2_training_readiness.md`. Training not started.
