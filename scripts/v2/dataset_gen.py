@@ -43,7 +43,8 @@ R = {
  "060": ("W", "L", "C", "Head-and-shoulders photo of {w} from behind, glancing down over her shoulder, shy look.", "White knit scarf, grey wool coat. City street, overcast daylight.")}
 OVER = {2: {
  "001": ("W", "H", "B", "Keep the figure, hip width, pose and framing of the first image exactly, down to both knees: {w}, facing the camera, calm neutral face.", "Plain black bikini. Light grey studio backdrop, soft window daylight."),
- "003": ("W", "PR", "B", "Side view photo from head to below the knees: {w} walks along the water, strict right profile, nose pointing to the right edge, only one eye visible, soft smile.", "Plain emerald green bikini. Beach, golden hour.")}}                                                       # attempt -> row -> changed fields (same tuple), decided after review
+ "003": ("W", "PR", "B", "Side view photo from head to below the knees: {w} walks along the water, strict right profile, nose pointing to the right edge, only one eye visible, soft smile.", "Plain emerald green bikini. Beach, golden hour.")},
+ 3: {"001": ("W", "H", "B", "New smartphone photo of {w} from head to below the knees, same figure and hip width as the first image, standing relaxed with her weight on one leg, facing the camera, calm neutral face, visible skin pores.", "Plain black bikini. Plain light grey studio wall, soft window daylight from the left.")}}                                                       # attempt -> row -> changed fields (same tuple), decided after review
 def spec(row, n):
     v = R[row]
     for k in sorted(OVER):
