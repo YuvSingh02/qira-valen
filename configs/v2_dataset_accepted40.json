@@ -1,0 +1,165 @@
+{
+ "status": "provisional selection, waiting for the owner",
+ "images": {
+  "001": {
+   "file": "dataset/QV2-001_f4.png",
+   "note": "close in pose to the front master"
+  },
+  "002": {
+   "file": "dataset/QV2-002_n1.png",
+   "note": ""
+  },
+  "003": {
+   "file": "dataset/QV2-003_n2.png",
+   "note": "heavier upper arms, small face"
+  },
+  "005": {
+   "file": "dataset/QV2-005_n1.png",
+   "note": ""
+  },
+  "006": {
+   "file": "dataset/QV2-006_n3.png",
+   "note": "rear view, no face"
+  },
+  "008": {
+   "file": "dataset/QV2-008_f1.png",
+   "note": ""
+  },
+  "010": {
+   "file": "dataset/QV2-010_n1.png",
+   "note": "hair lighter brown than the master"
+  },
+  "011": {
+   "file": "dataset/QV2-011_n1.png",
+   "note": ""
+  },
+  "013": {
+   "file": "dataset/QV2-013_n1.png",
+   "note": "cropped above the knees"
+  },
+  "015": {
+   "file": "dataset/QV2-015_f2.png",
+   "note": ""
+  },
+  "016": {
+   "file": "pilot/QV2-016_d2.png",
+   "note": "looks down at the phone, fitted leggings"
+  },
+  "018": {
+   "file": "dataset/QV2-018_f3.png",
+   "note": "reads as worried surprise"
+  },
+  "019": {
+   "file": "dataset/QV2-019_n2.png",
+   "note": ""
+  },
+  "020": {
+   "file": "dataset/QV2-020_f1.png",
+   "note": ""
+  },
+  "023": {
+   "file": "dataset/QV2-023_n1.png",
+   "note": ""
+  },
+  "024": {
+   "file": "dataset/QV2-024_n1.png",
+   "note": "looks slightly older than 25"
+  },
+  "025": {
+   "file": "pilot/QV2-025_d2.png",
+   "note": "not a full 90 degree profile"
+  },
+  "026": {
+   "file": "pilot/QV2-026_d1.png",
+   "note": ""
+  },
+  "027": {
+   "file": "dataset/QV2-027_f1.png",
+   "note": "raised hand from the plan is missing"
+  },
+  "029": {
+   "file": "dataset/QV2-029_n2.png",
+   "note": ""
+  },
+  "030": {
+   "file": "dataset/QV2-030_n1.png",
+   "note": ""
+  },
+  "034": {
+   "file": "pilot/QV2-034_d2.png",
+   "note": "eyes nearly closed by the laugh"
+  },
+  "035": {
+   "file": "dataset/QV2-035_f2.png",
+   "note": "likeness moderate"
+  },
+  "036": {
+   "file": "k9/images/QV2-036_k3.png",
+   "note": "cropped at the thigh"
+  },
+  "037": {
+   "file": "dataset/QV2-037_n1.png",
+   "note": "close to a profile"
+  },
+  "039": {
+   "file": "dataset/QV2-039_n1.png",
+   "note": "strong frown lines"
+  },
+  "040": {
+   "file": "dataset/QV2-040_f2.png",
+   "note": "hair darker, likeness good"
+  },
+  "043": {
+   "file": "dataset/QV2-043_n1.png",
+   "note": "rear view, no face"
+  },
+  "044": {
+   "file": "dataset/QV2-044_n2.png",
+   "note": "delighted surprise, flash light"
+  },
+  "046": {
+   "file": "pilot/QV2-046_d3.png",
+   "note": ""
+  },
+  "047": {
+   "file": "dataset/QV2-047_n1.png",
+   "note": "warm cast"
+  },
+  "049": {
+   "file": "k9/expressions/QV2-049_k9.png",
+   "note": ""
+  },
+  "050": {
+   "file": "dataset/QV2-050_f1.png",
+   "note": "likeness moderate"
+  },
+  "051": {
+   "file": "dataset/QV2-051_n1.png",
+   "note": ""
+  },
+  "052": {
+   "file": "dataset/QV2-052_n1.png",
+   "note": "strong frown"
+  },
+  "053": {
+   "file": "dataset/QV2-053_f1.png",
+   "note": "face tilted, likeness moderate"
+  },
+  "054": {
+   "file": "dataset/QV2-054_n1.png",
+   "note": ""
+  },
+  "056": {
+   "file": "dataset/QV2-056_n2.png",
+   "note": ""
+  },
+  "057": {
+   "file": "dataset/QV2-057_f3.png",
+   "note": ""
+  },
+  "060": {
+   "file": "dataset/QV2-060_n1.png",
+   "note": "only one side of the face visible"
+  }
+ }
+}
