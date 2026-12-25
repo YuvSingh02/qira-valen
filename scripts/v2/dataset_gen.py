@@ -8,7 +8,7 @@ O = T.Q / "dataset"; O.mkdir(parents=True, exist_ok=True); H = lambda k: T.O / f
 HAIR = {"W": T.WAVY, "S": T.STRAIGHT, "P": T.TAIL, "B": T.BUN, "T": T.WET}; ANG = {"L": T.L34, "R": T.R34, "PL": T.LP, "PR": T.RP, "SM": T.SMILE}
 HT = {"W": "Loose wavy dark hair, curtain bangs.", "S": "Long straight dark hair, middle part, no bangs.", "P": "Dark hair in a high ponytail, bare forehead.", "B": "Dark hair in a messy bun, bare forehead.", "T": "Wet dark hair slicked back, bare forehead."}
 WHO = "the same 25-year-old woman"; FACE = " She looks 25: fresh young face, clear natural skin, green-hazel eyes. Same face as the reference. Realistic smartphone photo, neutral colours."; BODY = " Same body as the reference: full bust, narrow waist, very wide rounded hips, full thighs."
-TALL, PORT = (960, 1344), (1024, 1280)
+TALL, PORT = (960, 1344), (1024, 1280); SIZE = {}
 # row: (hair, slot picture: H = head of the hairstyle reference or an angle, kind: B body / R rear / C close-up, text before the hair, text after the hair)
 R = {
  "002": ("P", "PL", "B", "Side view photo from head to below the knees: {w} stands in strict left profile, nose pointing to the left edge, arms relaxed, serious calm look.", "Plain burgundy bikini. Beige studio backdrop, soft side light."),
@@ -79,12 +79,12 @@ def nine(row, n, f):
     S["2653"] = put("2653", slot); S["535"] = put("535", body)
     if k == "R": S["562"]["inputs"]["image"] = ["9001", 0]; S["9001"] = put("9001", head)        # no face to crop in a rear view
     p = K.prune(S, save); p["547"]["inputs"]["string"] = ""; p[K.text_node(p, PASS)]["inputs"]["string"] = text(row, n); p[K.noise(p, PASS)]["inputs"]["noise_seed"] = seed(row, n, 9)
-    W, Hh = PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL; e = [v for q, v in p.items() if q.startswith(PASS + ":") and v["class_type"] == "EmptyFlux2LatentImage"]; e[0]["inputs"].update(width=W, height=Hh)
+    W, Hh = SIZE.get(row) or (PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL); e = [v for q, v in p.items() if q.startswith(PASS + ":") and v["class_type"] == "EmptyFlux2LatentImage"]; e[0]["inputs"].update(width=W, height=Hh)
     import run_ccc_pilot as P
     h = P.run(K.B, p); assert h["status"]["status_str"] == "success", str(h["status"])[-900:]; q = h["outputs"][save]["images"][0]; shutil.copy(K.C / "output" / q["subfolder"] / q["filename"], f); json.dump(p, open(f.with_suffix(".json"), "w")); return PASS, [body, head, slot] if k == "R" else [body, slot]
 def four(row, n, f):
     import body3 as b
-    k = spec(row, n)[2]; body, head, slot = inputs(row, n); r = [head] + ([slot] if slot != head else []); r = ([body] if k != "C" and "bikini" in spec(row, n)[4] else []) + r; W, Hh = PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL
+    k = spec(row, n)[2]; body, head, slot = inputs(row, n); r = [head] + ([slot] if slot != head else []); r = ([body] if k != "C" and "bikini" in spec(row, n)[4] else []) + r; W, Hh = SIZE.get(row) or (PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL)
     b.gen(f, text(row, n), r, seed(row, n, 4), w=W, h=Hh); return "direct", r
 if __name__ == "__main__":
     if sys.argv[1] == "list":
