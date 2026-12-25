@@ -44,3 +44,11 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - Evaluation: `bash scripts/evaluation/run_eval.sh` (checkpoints 750, 1000, 1250, 1500).
 - Results: `docs/training_log.md`, `docs/audit/eval1_1500_audit.md`. Best so far: 1500. **Next gate: the owner decides on a small prompt/strength test, or on continuing to 3000.**
 - Age and strength test done: use checkpoint 1500 at **0.80** with "25-year-old woman" (`docs/audit/eval2_age_strength_audit.md`). Training still paused at 1500.
+
+## Latest state (2026-12-25, everything backed up, GPU instance stopped by the owner's order)
+
+- Private HF holds all work: six resume states `training/Q1r4V4l3n_krea2_v1/step_0250` to `step_1500` (LoRA, optimizer, config, log, SHA256SUMS), `evaluation/eval1`, `evaluation/eval2_age_strength`, and leftovers in `final_backup/instance_67773031` (resume test, logs, AI Toolkit database, previews). `scripts/backup/find_unbacked.py` compared 2,862 working files by content hash: only ComfyUI-Manager's public download cache is not in the repo.
+- Models are not backed up. They are public or gated downloads, pinned and hash-checked by the setup scripts.
+- Vast.ai instance 67773031 is **stopped, not destroyed**. Its disk is kept and billed at USD 1.60 per day (figure shown by Vast.ai). A stopped instance can only restart when its GPU is free, so be ready to rebuild from the backup on another machine.
+- After a restart: the tunnel address changes; start ComfyUI or `aitk.py ui` again. Do not resume training past 1500 without the owner's approval.
+- Next decision: checkpoint 1500 at strength 0.80 with "25-year-old woman" is the current best.

@@ -28,3 +28,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-24: LoRA training to step 1500: 1.47 h, about USD 1.08. Evaluation (144 images + sheets): 0.75 h, about USD 0.55. Setup, downloads and resume test: about 0.4 h, USD 0.30. Whole project so far about USD 5.1 (estimate from 16:49 UTC at USD 0.734/h, storage and bandwidth not included).
 
 - 2026-12-25: 24-image age and strength test: about 7.3 min, about USD 0.09 (idle time not included).
+
+- 2026-12-25: GPU stopped about 03:05 UTC. Rental 16:49 to 03:05 UTC, about 10.3 h, about USD 7.50 (estimate at USD 0.734/h). Storage while stopped: USD 1.60 per day.

@@ -49,3 +49,5 @@
 - 2026-12-24: **LoRA training paused at step 1500** as instructed (`docs/training_log.md`). Checkpoints 750-1500 evaluated: 1500 is best (identity 8.5, realism 7.5, usability 7.5). Main faults: ageing in serious close-ups and leak without the trigger (`docs/audit/eval1_1500_audit.md`). **Gate: owner review.**
 
 - 2026-12-25: 24-image age and strength test at checkpoint 1500: best is **0.80 with "25-year-old woman"**. Age improves but still reads about 28-32; the leak without the trigger is unchanged (`docs/audit/eval2_age_strength_audit.md`). Training stays paused at 1500. **Gate: owner review.**
+
+- 2026-12-25: all work backed up and verified. Vast.ai instance 67773031 stopped (not destroyed); storage is still billed.

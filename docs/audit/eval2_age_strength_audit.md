@@ -1,6 +1,6 @@
 # Age and strength test at checkpoint 1500 (24 images)
 
-Strengths 0.80, 0.90, 0.96 x seeds 101 and 202 x 4 prompts. "a 25-year-old woman" replaces "a woman" in the three Qira prompts; the blonde control prompt is unchanged. Sent jobs prove strength, seed, prompt and LoRA for all 24, and every other setting is identical to evaluation 1. No other LoRA added. Private backup pending; the files are on the GPU box in `/workspace/qira-run/eval2`.
+Strengths 0.80, 0.90, 0.96 x seeds 101 and 202 x 4 prompts. "a 25-year-old woman" replaces "a woman" in the three Qira prompts; the blonde control prompt is unchanged. Sent jobs prove strength, seed, prompt and LoRA for all 24, and every other setting is identical to evaluation 1. No other LoRA added. Private HF `evaluation/eval2_age_strength/` (111 files, verified).
 
 Scores are one reviewer's visual judgement (Claude), two seeds per prompt.
 
