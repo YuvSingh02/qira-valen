@@ -51,3 +51,5 @@
 - 2026-12-25: 24-image age and strength test at checkpoint 1500: best is **0.80 with "25-year-old woman"**. Age improves but still reads about 28-32; the leak without the trigger is unchanged (`docs/audit/eval2_age_strength_audit.md`). Training stays paused at 1500. **Gate: owner review.**
 
 - 2026-12-25: all work backed up and verified. Vast.ai instance 67773031 stopped (not destroyed); storage is still billed.
+
+- 2026-12-25: **Phase 9D recreated with Qira**: 39 of 39 images, no retries, sent jobs equal F05's except LoRA, strength, prompt and name. 1500 narrowly best; pose and camera misses are the same at all checkpoints. `docs/audit/phase9d_recreation_audit.md`. **Gate: owner review.**
