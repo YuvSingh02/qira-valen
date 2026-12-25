@@ -88,7 +88,7 @@ def faces(boxes):
     from scipy.ndimage import gaussian_filter
     for k, (x0, y0, x1, y1) in json.load(open(boxes)).items():
         i = k.split("_")[0]; im = Image.open(O / f"{k}.png").convert("RGB"); T = O / "tmp"; T.mkdir(exist_ok=True); g = T / f"{k}_crop.png"; im.crop((x0, y0, x1, y1)).resize(SZ, Image.LANCZOS).save(g)
-        b.gen(T / f"{k}_face.png", "Make the first image a sharp real photograph. Keep the head angle, pose, expression, hair and light exactly." + ID + END, [g, *refs(i)[:2]], 2617000 + int(i[-3:]), start=.60, init=g, w=SZ[0], h=SZ[1])
+        b.gen(T / f"{k}_face.png", "Redraw the first image as a sharp real photograph. Same head angle, hairstyle, light and background. Her face is exactly the woman in the other images: green-hazel eyes, same brows, nose, lips and jaw." + ID + END, [g, *refs(i)[:2]], 2617000 + int(i[-3:]), start=.82, init=g, w=SZ[0], h=SZ[1])
         a = np.asarray(im).astype(float); r = np.asarray(Image.open(T / f"{k}_face.png").convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float); m = np.zeros(a.shape[:2]); q = max(6, (x1 - x0) // 10); m[y0 + q:y1 - q, x0 + q:x1 - q] = 1; m = gaussian_filter(m, q / 2.5)[..., None]; c = a.copy(); c[y0:y1, x0:x1] = r; Image.fromarray(np.clip(a * (1 - m) + c * m, 0, 255).astype(np.uint8)).save(O / f"{k}_f.png"); print("FACE", k)
 if __name__ == "__main__":
     c = sys.argv[1]; O.mkdir(parents=True, exist_ok=True)
