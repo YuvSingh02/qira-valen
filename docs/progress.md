@@ -81,3 +81,5 @@
 - 2026-12-25: facial references round 1, 15 candidates (docs/audit/v2_face_references_round1.md). Gate: owner's choice; right profile needs a second round.
 - 2026-12-25: profile round 2, 6 candidates (docs/audit/v2_face_references_profiles.md). Smile and three-quarter Candidate 2 approved. Gate: owner's choice of profiles.
 - 2026-12-25: facial references chosen by the owner; pilot scripts ready (docs/audit/v2_pilot.md), 0 of 60 generated because the GPU instance was not reachable.
+
+- 2026-12-25: V2 pilot finished (32 of 60 generations). Recommendation: direct Klein 4B, CCC 4.01 as fallback. Waiting for the owner's approval; see `docs/audit/v2_pilot.md`. No training.
