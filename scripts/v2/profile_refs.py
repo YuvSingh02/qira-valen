@@ -45,7 +45,7 @@ PROMPT = ("Turn the first image into a real photograph: a strict side view of a 
           "She is the woman of the second and third images: same green-hazel eye, natural brow, lips, cheek, ear and skin tone. She is 25 years old, fresh soft cheeks, smooth under-eye, even skin with fine natural pores, no moles. Calm closed mouth with a very slight smile. "
           "Dark brown hair in loose tousled waves; soft curtain bangs parted in the middle and swept back from the forehead along the temple, not a straight fringe. Head and shoulders, plain light grey wall, soft even daylight, royal blue strap. Photorealistic photograph, 85mm lens, true-to-life colour, no make-up change.")
 HAIR = " The dark haze in the first image is only a placeholder: draw real hair there, long, thick and tousled with volume, exactly the hair of the second image, thousands of fine strands, loose irregular waves falling past the shoulder, soft wispy curtain bangs, a few flyaways. Clear skin in the same warm tone as the second image."
-ROUNDS = {1: dict(start=.965, add=""), 2: dict(start=.975, add=HAIR, soft=True)}
+ROUNDS = {1: dict(start=.965, add=""), 2: dict(start=.975, add=HAIR, soft=True), 3: dict(start=dict(left=.967, right=.972), add=HAIR + " Hair reaches the upper chest. Strictly side-on, as in the first image: nothing of the far side of the face shows, no lashes beyond the bridge of the nose. Clear cheeks and nose without freckles.", soft=True)}
 def main():
     cmd = sys.argv[1]; F, RF, O = (Path(p) for p in sys.argv[-3:]); O.mkdir(parents=True, exist_ok=True); g = guide(); GP = dict(left=O / "guide_left.png", right=O / "guide_right.png"); g.save(GP["left"]); g.transpose(Image.FLIP_LEFT_RIGHT).save(GP["right"])
     GS = dict(left=O / "guide_soft_left.png", right=O / "guide_soft_right.png"); q = soft_hair(g); q.save(GS["left"]); q.transpose(Image.FLIP_LEFT_RIGHT).save(GS["right"])
@@ -56,6 +56,6 @@ def main():
         name = f"{s}profile_{n + 3}"; ps += [GP[s], O / f"{name}.png"]
         if name in L: print("skip", name); continue
         assert len(L) < 6 and sum(x.startswith(s) for x in L) < 3, "generation limit reached"
-        L.append(name); led.write_text(json.dumps(L)); refs = [GP[s], RF / f"{s}34_2.png", RF / "ref_face.png"]; b.gen(O / f"{name}.png", PROMPT.format(s) + r["add"], refs, 2615000 + n * 10 + i, start=r["start"], init=GP[s], w=W, h=H)
+        L.append(name); led.write_text(json.dumps(L)); refs = [GP[s], RF / f"{s}34_2.png", RF / "ref_face.png"]; b.gen(O / f"{name}.png", PROMPT.format(s) + r["add"], refs, 2615000 + n * 10 + i, start=r["start"][s] if isinstance(r["start"], dict) else r["start"], init=GP[s], w=W, h=H)
     S = Image.new("RGB", (4 * 644, 800)); [S.paste(Image.open(p).convert("RGB").resize((640, 800), Image.LANCZOS), (i * 644, 0)) for i, p in enumerate(ps)]; S.save(O / f"round{n}.jpg", quality=91); print("ROUND_DONE", n, "used", len(L), "of 6")
 if __name__ == "__main__": main()
