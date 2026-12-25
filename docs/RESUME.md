@@ -59,3 +59,7 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - To repeat on a new box: `setup_qira_krea.sh`, then `scripts/phase9d/chain.sh` (fetches and verifies inputs, runs, proves, builds sheets). It stops if results already exist.
 - Backup: private HF `evaluation/phase9d_recreation/`, 249 files re-downloaded and sha256-verified, 0 bad. The sheets contain private references: never publish them.
 - Instance 67897633 is running and billed until the owner stops it. Training is still paused at 1500. **Next gate: owner review.**
+
+## Latest state (2026-12-25, Phase 9D revision 2: 5 images, waiting for the owner)
+
+- 04, 06, 08, 11, 12 rerun at checkpoint 1500: `docs/audit/phase9d_v2_audit.md`. The other 8 prompts in `configs/phase9d_v2_prompts.json` are prepared, not run. Instance 67897633 is still running; training stays paused at 1500.

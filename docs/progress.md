@@ -53,3 +53,5 @@
 - 2026-12-25: all work backed up and verified. Vast.ai instance 67773031 stopped (not destroyed); storage is still billed.
 
 - 2026-12-25: **Phase 9D recreated with Qira**: 39 of 39 images, no retries, sent jobs equal F05's except LoRA, strength, prompt and name. 1500 narrowly best; pose and camera misses are the same at all checkpoints. `docs/audit/phase9d_recreation_audit.md`. **Gate: owner review.**
+
+- 2026-12-25: Phase 9D revision 2: 5 images (04, 06, 08, 11, 12) with new body, clothing and framing text. Only 12 still fails on framing. `docs/audit/phase9d_v2_audit.md`. **Gate: owner review.**
