@@ -31,13 +31,12 @@ def destrand(a):
     """remove stray dark hair bits in front of the chest (side view)"""
     import cv2; d = (lum(gaussian_filter(a, (1, 1, 0))) < 148) & (a[..., 0] > a[..., 2] - 4) & (Y > 520) & (Y < 662) & (X > 470) & (X < 566) & (X < 482 + (662 - Y) * .72); d = binary_dilation(d, iterations=5)
     return cv2.inpaint(np.clip(a, 0, 255).astype(np.uint8), (d * 255).astype(np.uint8), 7, cv2.INPAINT_TELEA).astype(float)
-def hair_patch(a, c, pts, right=True, amt=.85):
-    """lay the twin's own wavy hair texture (Krea pixels) over a hair region, row by row"""
+def hair_patch(a, c, pts, right=True, amt=.9, z=1.3, ys=250):
+    """lay a clean lock of the twin's own waves (Krea pixels, one smooth scaled piece) over a hair region"""
     from scipy.ndimage import map_coordinates
-    m = poly(pts, 7); inside = m > .5; hl = lum(gaussian_filter(c, (.8, .8, 0))); sx, sy = X.copy(), Y.copy(); ys = np.where(inside.any(1))[0]; y0, y1 = ys[0], ys[-1]
-    for y in ys:
-        xs = np.where(inside[y])[0]; l, r = xs[0], xs[-1]; q = 120 + (y - y0) / (y1 - y0) * (600 - 120); row = np.where(hl[int(q)] < 80)[0]; row = row[(row > 640) & (row < 850)] if right else row[(row > 395) & (row < 560)]; row = row if len(row) > 8 else np.array([655, 780] if right else [420, 540]); sx[y] = np.clip(row[0] + 4 + (X[y] - l) / max(r - l, 1) * (row[-1] - row[0] - 8), 0, W - 1); sy[y] = q
-    t = np.stack([map_coordinates(c[..., k], [sy, sx], order=1) for k in range(3)], -1); return over(a, m * amt * np.clip((118 - lum(t)) / 40, 0, 1), t)
+    m = poly(pts, 12); inside = m > .5; rows = inside.any(1); xc = np.array([X[y][inside[y]].mean() if rows[y] else np.nan for y in range(H)]); xc = np.interp(np.arange(H), np.where(rows)[0], xc[rows]); xc = gaussian_filter(xc, 25)[:, None]
+    sc = 748. if right else 478.; sx = sc + np.clip((X - xc) / z, -52, 52); sy = np.clip(315 + (Y - ys) / z, 315, 632); t = np.stack([map_coordinates(c[..., k], [sy, sx], order=1) for k in range(3)], -1); lt = gaussian_filter(lum(t), .8)
+    old = lum(gaussian_filter(a, (2, 2, 0))); return over(a, m * amt * np.clip((105 - lt) / 35, 0, 1) * np.clip((130 - old) / 40, 0, 1), t)
 def make_plate(F, c):
     """one shared background: the twin's own window, pillar and wall, with the person removed by smooth interpolation"""
     pm = binary_dilation(person(F), iterations=22); top = F.copy(); t = (ss((60 - Y) / 20) * (X < 392))[..., None]; top = top * (1 - t) + F[60:90].mean(0)[None] * t
@@ -143,3 +142,22 @@ if __name__ == "__main__":
         for i, p in enumerate(("g_side_hair", "g_34_hair")): sh.paste(Image.open(O / f"{p}.png").crop(hb).resize((415, 597), Image.LANCZOS), (1680, i * 603))
         for i, n in enumerate("FGHIJ"): sh.paste(Image.open(O / f"sidetop_{n}.png").crop((376, 588, 648, 860)).resize((415, 415), Image.LANCZOS), (i * 420, 1210))
         sh.save(O / "round3.jpg", quality=90); print("ROUND3_DONE")
+    if st == "round4":
+        A = I; S = rgb(O / "side_base.png"); c, K = b.canvas(np.asarray(Image.open(A / "twin.png").convert("RGB"))); hb = (400, 40, 896, 754)
+        g = hair_patch(destrand(rgb(O / "sidehead_I.png")), c, [(640, 262), (820, 250), (842, 400), (850, 560), (856, 700), (780, 700), (735, 610), (690, 480), (650, 380)]); png(g, O / "g_side_hair.png"); m = head_mask()
+        wav = HEAD_SIDE.replace("Long, thick, dark brown hair in loose natural waves with volume,", "Long, thick, dark brown hair with tousled, textured loose waves and natural volume, exactly the hair of the second image,")
+        for n, sd, t in (("N", 2613001, .90), ("O", 2613002, .94), ("P", 2613003, .96), ("Q", 2613004, .97)): crop_gen(O / f"sidehead_{n}.png", S, g, m, HEAD_BOX, [O / "ref_head.png"], wav, sd, t, HEAD_SIZE)
+        Q = rgb(O / "tqhead_C2.png"); g3 = hair_patch(Q, c, [(690, 290), (800, 280), (815, 420), (825, 650), (775, 664), (725, 580), (706, 430)]); g3 = hair_patch(g3, c, [(462, 290), (508, 280), (520, 400), (520, 540), (470, 640), (432, 620), (455, 440)], False, ys=270); png(g3, O / "g_34_hair.png")
+        hm = np.maximum(poly([(655, 270), (800, 180), (850, 300), (855, 700), (730, 700), (690, 560), (672, 440)], 9), poly([(470, 240), (508, 240), (528, 340), (532, 460), (545, 540), (470, 670), (412, 640), (430, 420)], 9)); wv = HEAD_34.replace("long thick dark brown loose waves.", "long thick dark brown hair with tousled, textured loose waves and natural volume, exactly the hair of the second image.")
+        for n, sd, t in (("4", 2613011, .90), ("5", 2613012, .94), ("6", 2613013, .96)): crop_gen(O / f"tqhair_{n}.png", Q, g3, hm, HEAD_BOX, [O / "ref_head.png"], wv, sd, t, HEAD_SIZE)
+        import cv2; T = rgb(O / "sidetop_I.png"); blue = (T[..., 2] - T[..., 0] > 22) & (X > 484) & (X < 520) & (Y > 640) & (Y < 672) & (X < 484 + (672 - Y) * 1.6); T = cv2.inpaint(T.astype(np.uint8), (binary_dilation(blue, iterations=4) * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float)
+        F = rgb(A / "front_K.png"); fs = F[660:780, 480:740]; q = fs[(fs[..., 2] - fs[..., 0]) > 70].mean(0); q /= q @ [.299, .587, .114]; ins = binary_erosion(binary_closing(person(S), iterations=16), iterations=2); cup = gaussian_filter((((T[..., 2] - T[..., 0]) > 30) & ins & (X < 592) & (X > 410) & (Y > 600) & (Y < 830)).astype(float), 1); T = over(T, cup * .8, lum(T)[..., None] * q); png(T, O / "g_side_top.png")
+        cm = poly([(418, 720), (430, 676), (448, 652), (474, 630), (500, 622), (522, 612), (545, 600), (586, 690), (588, 824), (520, 828), (468, 824), (430, 795), (418, 745)], 2) * gaussian_filter(ins.astype(float), 1)
+        for n, sd, t in (("K", 2613021, .80), ("L", 2613022, .88), ("M", 2613023, .92), ("N", 2613024, .95)): crop_gen(O / f"sidetop_{n}.png", S, T, cm, (376, 588, 648, 860), [O / "ref_top.png"], TOP_SIDE, sd, t, (1024, 1024))
+        sh = Image.new("RGB", (2100, 1650))
+        for i, n in enumerate("NOPQ"): sh.paste(Image.open(O / f"sidehead_{n}.png").crop(hb).resize((415, 597), Image.LANCZOS), (i * 420, 0))
+        for i, n in enumerate("456"): sh.paste(Image.open(O / f"tqhair_{n}.png").crop(hb).resize((415, 597), Image.LANCZOS), (i * 420, 603))
+        sh.paste(Image.open(O / "tqhead_C2.png").crop(hb).resize((415, 597), Image.LANCZOS), (1260, 603))
+        for i, p in enumerate(("g_side_hair", "g_34_hair")): sh.paste(Image.open(O / f"{p}.png").crop(hb).resize((415, 597), Image.LANCZOS), (1680, i * 603))
+        for i, n in enumerate("KLMN"): sh.paste(Image.open(O / f"sidetop_{n}.png").crop((376, 588, 648, 860)).resize((415, 415), Image.LANCZOS), (i * 420, 1210))
+        sh.save(O / "round4.jpg", quality=90); print("ROUND4_DONE")
