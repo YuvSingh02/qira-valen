@@ -24,8 +24,8 @@ def repair(a, name):
     p = person(a); s = suit_of(a); hair = gaussian_filter(lum(a), 1) < 78; free = (1 - K) if name == "front" else np.ones((H, W)); body = p & ~s & ~hair & (Y > (470 if name != "front" else 480)); ns = ~binary_dilation(s, iterations=3)
     L = np.maximum(lum(a), 1)[..., None]; ch = a / L; wr = a[..., 0] - a[..., 2]; good = (body & (wr > 38) & ns).astype(float); ref = nblur(ch, good, 38); d = (ref[..., 0] - ref[..., 2]) - (ch[..., 0] - ch[..., 2])
     k = gaussian_filter((np.clip((d - .10) / .14, 0, 1) * (body & ~binary_dilation(s, iterations=1))), 1.6) * free; R[name] = {"blue_tint_pixels": int((k > .3).sum())}; a = a * (1 - k[..., None]) + L * ref * k[..., None]
-    t = u8(lum(a)); bh = cv2.morphologyEx(t, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))).astype(float); hands = (Y > 1085) & (Y < 1330) & ((np.abs(X - 612) > 262) if name != "side" else (X > 470) & (X < 610))
-    okz = binary_erosion(body & ~binary_dilation(s, iterations=6), iterations=9) & ~hands & (free > .99); l, n = label(binary_dilation((bh > 9) & okz, iterations=1)); z = np.zeros((H, W), bool); cnt = 0
+    t = u8(gaussian_filter(lum(a), 1.6)); bh = cv2.morphologyEx(t, cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))).astype(float); hands = (Y > 1085) & (Y < 1330) & ((np.abs(X - 612) > 262) if name != "side" else (X > 470) & (X < 610))
+    okz = binary_erosion(body & ~binary_dilation(s, iterations=6), iterations=9) & ~hands & (free > .99); l, n = label(binary_dilation((bh > 8) & okz, iterations=1)); z = np.zeros((H, W), bool); cnt = 0
     for i, sl in enumerate(__import__("scipy.ndimage", fromlist=["x"]).find_objects(l), 1):
         h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start; q = (l[sl] == i)
         if q.sum() <= 170 and max(h, w) <= 26: z[sl] |= q; cnt += 1
@@ -53,7 +53,7 @@ sk = binary_erosion(person(c) & ~suit_of(c) & (lum(c) > 110) & (Y > 60) & (Y < 1
 V = {"front": F, "three_quarter": rgb(O / "tqhead_C2.png"), "side": side(), "back": rgb(A / "back_C.png")}; ref = None
 for n, a in V.items():
     b0 = person(a); a = repair(a, n); a = a if n == "front" else tone(a, ref, n); ref = a if n == "front" else ref; a = compose(grain(a, n, target), n); V[n] = u8(a); f = D / f"QIRA_V2_master_{n}.png"; Image.fromarray(V[n]).save(f); b1 = person(V[n].astype(float)); R[n].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest(), silhouette_change_pct=round(100 * (b0 ^ b1).sum() / b0.sum(), 2))
-fc = np.rint(c).astype(int); kk = K > .999; R["front"].update(head_hair_max_diff_vs_twin=int(np.abs(V["front"].astype(int) - fc)[kk].max()), face_box_max_diff=int(np.abs(V["front"].astype(int) - fc)[190:400, 520:690].max()))
+fc = np.rint(c).astype(int); kk = (K > .999) & person(c); R["front"].update(head_hair_max_diff_vs_twin=int(np.abs(V["front"].astype(int) - fc)[kk].max()), face_box_max_diff=int(np.abs(V["front"].astype(int) - fc)[190:400, 520:690].max()))
 def width(a, y): r = person(a.astype(float))[y - 1:y + 2].all(0); l, n = label(r); i = l[612] if l[612] else l[np.where(r)[0][0]]; x = np.where(l == i)[0]; return int(x[-1] - x[0])
 R["widths_before_after"] = {n: {k: [width(rgb(p), y), width(V[v], y)] for k, y in (("bust", 735), ("waist", 895), ("thigh", 1420))} for n, p, v in (("front", A / "front_K.png", "front"), ("side", A / "side_C.png", "side"), ("back", A / "back_C.png", "back"))}
 (D / "report.json").write_text(json.dumps(R, indent=1)); c5 = Image.open(sys.argv[3]).convert("RGB"); ft = ImageFont.load_default(size=44)
