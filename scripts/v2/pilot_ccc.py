@@ -19,7 +19,7 @@ def text_node(p, i):
 def noise(p, i): x = [k for k, v in p.items() if k.startswith(i + ":") and v["class_type"] == "RandomNoise"]; assert len(x) == 1, (i, x); return x[0]
 def build(S, scene, seed):
     i = PASS[scene]; p = prune(S, saves(S)[i]); img = f"qira_v2/ccc_{scene}.png"; shutil.copy(INPUT[scene], C / "input" / img); L = [k for k, v in p.items() if v["class_type"] == "LoadImage"]; assert L == ["535"], L
-    p["535"]["inputs"]["image"] = img; p["547"]["inputs"]["string"] = ""; p[text_node(p, "2651")]["inputs"]["string"] = D4; p[text_node(p, i)]["inputs"]["string"] = T.S[scene][1].replace("as in the reference images", "as in the reference") + T.END; p[noise(p, i)]["inputs"]["noise_seed"] = seed
+    p["535"]["inputs"]["image"] = img; p["547"]["inputs"]["string"] = ""; p[text_node(p, "2651")]["inputs"]["string"] = D4; p[text_node(p, i)]["inputs"]["string"] = T.S[scene][1] + T.END; p[noise(p, i)]["inputs"]["noise_seed"] = seed
     st = [k for k, v in p.items() if isinstance(v["inputs"].get("steps"), int)]; assert st, "no step setting found"
     for k in st: p[k]["inputs"]["steps"] = 4
     names = [v["inputs"][q] for v in p.values() for q in ("unet_name", "clip_name", "lora_name") if q in v["inputs"]]; assert not any("9b" in str(n).lower() for n in names), names; return p, st, names

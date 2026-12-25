@@ -9,20 +9,20 @@ body = lambda v: M / f"QIRA_V2_master_{v}.png"; hair = lambda n: HR / f"QIRA_V2_
 WAVY, STRAIGHT, TAIL, BUN, WET = (hair(n) for n in ("1_original_wavy", "2_straight_middle_part", "3_high_ponytail", "4_messy_bun", "5_wet_slicked_back"))
 SMILE, L34, R34, LP, RP = FR / "smile_2.png", FR / "left34_2.png", FR / "right34_2.png", FR / "leftprofile_1.png", FR / "rightprofile_2.png"        # owner's primary photographic references
 GEOMETRY_ONLY = {"left": PRF / "leftprofile_4.png", "right": PRF / "rightprofile_5.png"}                                                            # looked at when judging nose and jaw; never a model input
-ID = " The same woman as in the reference images: same eyes, nose, lips, jaw and natural brows, 25 years old, real skin with fine pores. "; END = " Photorealistic smartphone photograph, true-to-life colour, no text or logos."
-FIG = "Same natural figure as in the reference: full bust, defined waist, rounded hips. "
+ID = " Same 25-year-old woman as in the references, identical face, real skin texture."; END = " Photorealistic smartphone photo."
+FIG = " Same body proportions as in the reference."
 # id: (references with their role in order, prompt). Head crops are cut from the hairstyle references so that all inputs show the face large.
 S = {
- "QV2-002": ([(TAIL, "head"), (LP, "all"), (body("side"), "all")], "Full-body photo from the side, true left profile, nose pointing to the left. Her hair is in a high ponytail, forehead bare. She stands relaxed with her arms at her sides, serious and confident, in a plain burgundy bikini. Plain beige photo studio, soft light from one side." + ID + FIG),
- "QV2-005": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Full-body photo, her body and head turned three-quarters to the right, nose pointing to the right. Long straight hair with a middle part, no bangs. She stands with hands on hips and a neutral face, in a plain navy bikini, on a sandy beach under an overcast sky." + ID + FIG),
- "QV2-008": ([(WET, "head"), (body("front"), "all")], "Full-body photo from the front. Her wet hair is slicked back, forehead bare. She stands beside a swimming pool in a plain olive bikini, one hand smoothing her wet hair, serious and confident, golden late sunlight." + ID + FIG),
- "QV2-016": ([(BUN, "head"), (body("front"), "all")], "Mirror selfie, knees up. Her hair is in a messy bun, forehead bare. She holds a black smartphone beside her face with one hand, face fully visible, neutral look at the phone screen, in sage green leggings and a matching crop top. Gym with cool ceiling light." + ID + FIG),
- "QV2-025": ([(BUN, "head"), (RP, "all")], "Close-up portrait from the side, her nose pointing to the right. Her hair is in a messy bun, forehead bare, ear visible. She looks thoughtfully out of a window, in a charcoal turtleneck. Living room, soft side light with natural shadow on the cheek." + ID),
- "QV2-026": ([(WAVY, "head"), (L34, "all")], "Close-up portrait. She looks up with raised chin and a surprised face: raised brows, wide eyes, lips slightly open. Loose wavy hair with curtain bangs, cream fitted knit. City street at night, warm shop lights on her face, blurred lights behind." + ID),
- "QV2-034": ([(BUN, "head"), (SMILE, "all"), (body("front"), "all")], "Full-body photo from slightly above. She sits cross-legged on a blanket in a park, laughing openly with visible natural teeth, hands resting on her knees. Messy bun, forehead bare, light blue jeans, plain red t-shirt, bare feet. Dappled shade under trees." + ID),
- "QV2-036": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Photo from the knees up, her head turned three-quarters to the right. Long straight hair with a middle part, no bangs. She leans against a brick wall, serious and confident, in a black leather jacket, white top and dark jeans. City street at night, street-lamp light." + ID),
- "QV2-046": ([(WAVY, "head"), (SMILE, "all"), (body("front"), "all")], "Waist-up photo from the front. She laughs openly at a restaurant table, natural teeth, both hands open in the middle of a gesture. Loose wavy hair with curtain bangs, blue wrap dress. Warm evening light, blurred tables behind." + ID),
- "QV2-049": ([(WAVY, "head")], "Close-up portrait from the front with direct smartphone flash. She winks: one eye closed, the other open, playful closed smile, chin slightly lowered. Loose wavy hair with curtain bangs, dark purple dress. Dark bar at night behind her." + ID)}
+ "QV2-002": ([(TAIL, "head"), (LP, "all"), (body("side"), "all")], "Full-body left profile photo, nose pointing left. High ponytail, bare forehead, serious look. She stands relaxed, arms down, plain burgundy bikini. Beige photo studio, soft side light." + ID + FIG),
+ "QV2-005": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Full-body photo, turned three-quarters to the right. Long straight hair, middle part, no bangs, neutral face. Hands on hips, plain navy bikini. Sandy beach, overcast sky." + ID + FIG),
+ "QV2-008": ([(WET, "head"), (body("front"), "all")], "Full-body front photo. Wet slicked-back hair, bare forehead, serious look. One hand smooths her hair, plain olive bikini. Beside a swimming pool, golden late sun." + ID + FIG),
+ "QV2-016": ([(BUN, "head"), (body("front"), "all")], "Mirror selfie, knees up. Messy bun, bare forehead, neutral look at her phone. One hand holds a black smartphone beside her face. Sage green leggings and crop top. Gym, cool ceiling light." + ID + FIG),
+ "QV2-025": ([(BUN, "head"), (RP, "all")], "Close-up right profile, nose pointing right. Messy bun, bare forehead, thoughtful look out of a window. Charcoal turtleneck. Living room, soft side light." + ID),
+ "QV2-026": ([(WAVY, "head"), (L34, "all")], "Close-up portrait. Surprised face looking up: raised brows, wide eyes, lips slightly open. Loose wavy hair, curtain bangs, cream knit. City street at night, warm shop lights." + ID),
+ "QV2-034": ([(BUN, "head"), (SMILE, "all"), (body("front"), "all")], "Full-body photo from slightly above. She sits cross-legged on a park blanket, laughing, teeth visible, hands on her knees. Messy bun, bare forehead, light jeans, red t-shirt. Tree shade." + ID),
+ "QV2-036": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Knees-up photo, head turned three-quarters to the right. Long straight hair, middle part, no bangs, serious look. She leans on a brick wall, black leather jacket, dark jeans. City street at night." + ID),
+ "QV2-046": ([(WAVY, "head"), (SMILE, "all"), (body("front"), "all")], "Waist-up front photo. She laughs openly at a restaurant table, teeth visible, both hands open in a gesture. Loose wavy hair, curtain bangs, blue wrap dress. Warm evening light." + ID),
+ "QV2-049": ([(WAVY, "head")], "Close-up front portrait, direct phone flash. Playful wink: one eye closed, one open, closed smile. Loose wavy hair, curtain bangs, dark purple dress. Dark bar at night." + ID)}
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def refs(i):
     from PIL import Image
@@ -42,11 +42,14 @@ def check():
     assert sha(body("front")).startswith("f85f5e7d803e73fb") and sha(WAVY) == sha(body("front")); bad = [str(p) for i in S for p, _ in S[i][0] if not p.exists()] + [str(p) for p in GEOMETRY_ONLY.values() if not p.exists()]; assert not bad, bad
     for i in S: print(i, len(S[i][1].split()), "words", [p.stem for p, _ in S[i][0]])
     print("CHECK_OK", len(S), "scenes, used", len(ledger()), "of 60")
+def done():
+    """scenes with a satisfactory direct result: written by the reviewer after each round, no further attempts"""
+    f = O / "accepted.json"; return json.loads(f.read_text()) if f.exists() else []
 def gen(n, ids):
     import body3 as b
     for i in ids or S:
         k = f"{i}_d{n}"
-        if k in ledger() or (i in CCC_SCENES and n > 3): print("skip", k); continue
+        if k in ledger() or (i in CCC_SCENES and n > 3) or i in done(): print("skip", k); continue
         ledger(k); b.gen(O / f"{k}.png", S[i][1] + END, refs(i), 2616000 + n * 100 + int(i[-3:]), w=SZ[0], h=SZ[1])
     row(n)
 def row(n):
