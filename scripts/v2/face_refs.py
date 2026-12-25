@@ -17,7 +17,14 @@ V = dict(
  leftprofile="The same woman photographed exactly from the side: a true 90 degree profile, her nose pointing to the left edge of the picture. Only one eye is visible. The outline of forehead, nose, lips and chin stands clear against the wall. Calm, closed mouth. ",
  rightprofile="The same woman photographed exactly from the side: a true 90 degree profile, her nose pointing to the right edge of the picture. Only one eye is visible. The outline of forehead, nose, lips and chin stands clear against the wall. Calm, closed mouth. ")
 # per round: seed offset, references used, prompt additions decided after looking at the round before
-ROUNDS = {1: dict(refs=("head",), add={})}
+TONE = "Hair the same warm dark brown as in the images, soft low-contrast light. The second image is a close view of the same face: match it. "
+T34 = "The same woman, head turned only halfway between a front view and a profile, about 40 degrees, nose pointing towards the {0} side of the picture. Both eyes are completely visible, the far eye slightly narrower, and the far cheek is still visible. {1}Calm closed mouth with the same very slight smile. "
+PRO = "Side-on portrait of the same woman, like a coin portrait: the camera is exactly beside her head, a strict 90 degree side view, nose pointing towards the {0} edge of the picture. Only the near eye exists in the picture, seen from the side; the far eye, far eyelashes and far cheek are completely hidden. Clear outline of forehead under the bangs, straight nose of the same length, lips and rounded chin. {1}Calm closed mouth. "
+ROUNDS = {1: dict(refs=("head",), add={}),
+ 2: dict(refs=("head", "face"), add={k: TONE for k in V}, text=dict(
+   smile="The same woman facing the camera, now with a gentle, relaxed open smile, softer than a laugh, that shows her upper teeth: natural real teeth with small individual differences, ordinary size, natural off-white. Forehead relaxed and smooth, eyes open. ",
+   left34=T34.format("left", ""), right34=T34.format("right", "She looks towards the right, away from the window; her right cheek is nearest to the camera. "),
+   leftprofile=PRO.format("left", ""), rightprofile=PRO.format("right", "She faces right, away from the window. ")))}
 def main():
     assert hashlib.sha256(F.read_bytes()).hexdigest().startswith(SHA), "not the approved front master"
     im = Image.open(F).convert("RGB"); R = {"head": O / "ref_head.png", "face": O / "ref_face.png"}; im.crop((413, 50, 813, 550)).resize(SZ, Image.LANCZOS).save(R["head"]); im.crop((501, 120, 725, 400)).resize(SZ, Image.LANCZOS).save(R["face"])
