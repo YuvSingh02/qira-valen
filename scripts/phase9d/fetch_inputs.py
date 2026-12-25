@@ -12,9 +12,9 @@ print("PRIVATE_OK both repos")
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest(); rec = []
 def get(repo, path, dst, want=None, revision=None):
     info = api.get_paths_info(repo, [path], revision=revision, expand=True)[0]; lfs = info.lfs.sha256 if info.lfs else None
-    src = hf_hub_download(repo, path, revision=revision, local_dir=T / repo.split("/")[1]); dst = Path(dst); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src, dst); s = sha(dst)
-    ok = dst.stat().st_size == info.size and (want is None or s == want) and (lfs is None or s == lfs) and bool(want or lfs)
-    rec.append(dict(repo=repo, path=path, sha256=s, checked_against=[k for k, v in (("recorded", want), ("hf_lfs", lfs)) if v], ok=ok)); print("OK " if ok else "BAD", s[:16], path); return dst
+    src = hf_hub_download(repo, path, revision=revision, local_dir=T / repo.split("/")[1]); dst = Path(dst); dst.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(src, dst); s = sha(dst); b = dst.read_bytes(); blob = None if lfs else hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest() == info.blob_id   # small files: git content hash
+    ok = dst.stat().st_size == info.size and (want is None or s == want) and (lfs is None or s == lfs) and blob is not False and bool(want or lfs or blob)
+    rec.append(dict(repo=repo, path=path, sha256=s, checked_against=[k for k, v in (("recorded", want), ("hf_lfs", lfs), ("hf_git_blob", blob)) if v], ok=ok)); print("OK " if ok else "BAD", s[:16], path); return dst
 qf, ff = api.list_repo_files(Q), api.list_repo_files(F)
 for st in (1000, 1250, 1500):                                     # character LoRAs only, never the optimizer states
     p = f"training/Q1r4V4l3n_krea2_v1/step_{st:04d}/"; name = f"Q1r4V4l3n_krea2_v1_{st:09d}.safetensors"; hit = [x for x in qf if x.startswith(p) and x.endswith(name)]; assert len(hit) == 1, (st, hit)
