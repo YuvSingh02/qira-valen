@@ -17,7 +17,7 @@ def files():
     v = Path(snapshot_download("yuvraj1205/qira-valen-private", allow_patterns="dataset/final_v2/images/*", local_dir=O / "v1")); return r | {"v1_" + p.stem[5:]: p for p in sorted((v / "dataset/final_v2/images").glob("*.png"))}
 os.environ.pop("HF_HUB_OFFLINE", None); (O / "faces").mkdir(parents=True, exist_ok=True); net = Pytorch_RetinaFace(); out = {}
 for k, p in files().items():
-    im = Image.open(p).convert("RGB"); a = np.asarray(im)[..., ::-1].astype(np.float32).copy(); d = net.detect_faces(torch.from_numpy(a)); d = d[d[:, 4] > .5]
+    im = Image.open(p).convert("RGB"); a = np.asarray(im)[..., ::-1].astype(np.float32).copy(); d = net.detect_faces(torch.from_numpy(a)); d = d[d[:, 4] > (.9 if (d[:, 4] > .9).any() else .5)]
     if not len(d): out[k] = None; print("NO FACE", k); continue
     b = d[np.argmax((d[:, 2] - d[:, 0]) * (d[:, 3] - d[:, 1]))]; L = b[5:15].reshape(5, 2); e, m = L[:2].mean(0), L[3:].mean(0); w = b[2] - b[0]; ed = np.linalg.norm(L[1] - L[0]); em = np.linalg.norm(m - e); yaw = (L[2, 0] - e[0]) / em
     roll = math.degrees(math.atan2(L[1, 1] - L[0, 1], L[1, 0] - L[0, 0])) if ed > .45 * em else 0; s = D / em; th = math.radians(roll); c, n = math.cos(th) / s, math.sin(th) / s; cx = (b[0] + b[2]) / 2; ax, ay = (e[0] * .5 + cx * .5), e[1]
