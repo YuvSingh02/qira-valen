@@ -6,6 +6,7 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import binary_closing, binary_dilation, binary_erosion, distance_transform_edt as edt, gaussian_filter, label
 import masters as M
+from masters_spots import spots
 from masters import rgb, lum, over, poly, person, png, ss, X, Y, W, H
 A, O = Path(sys.argv[1]), Path(sys.argv[2]); D = O / "final"; D.mkdir(exist_ok=True); u8 = lambda a: np.clip(np.rint(a), 0, 255).astype(np.uint8); R = {}
 nblur = lambda v, w, s: gaussian_filter(v * w[..., None], (s, s, 0)) / np.maximum(gaussian_filter(w, s), 1e-4)[..., None]
@@ -75,7 +76,7 @@ for n, a in V.items():
     b0 = person(a); a = repair(a, n); a = a if n == "front" else tone(a, ref, n); ref = a if n == "front" else ref; hw = gaussian_filter((person(a) & (gaussian_filter(lum(a), 1) < 95) & (Y < 745) & ((a[..., 2] - a[..., 0] < 22) | (Y < 430)) & ~(binary_dilation(suit_of(a), iterations=3) & (Y > 430))).astype(float), 1.2); a = a if n == "front" else over(a, hw * .55, lut(c, person(c) & (lum(c) < 110) & (K > .99), a * .92, 4, 110)); a = compose(grain(a, n, target), n); V[n] = u8(a); 
     if n == "side" and "--blend" in sys.argv:
         q = rgb(O / "blend_5.png"); fr = V["front"].astype(float); w = gaussian_filter((suit_of(q) & (X < 592) & (Y > 500) & (Y < 836)).astype(float), 1); V[n] = u8(over(q, w * .9, lut(fr, suit_of(fr) & (Y > 640) & (Y < 1200), q, 25, 190)))
-    f = D / f"QIRA_V2_master_{n}.png"; Image.fromarray(V[n]).save(f); b1 = person(V[n].astype(float)); R[n].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest(), silhouette_change_pct=round(100 * (b0 ^ b1).sum() / b0.sum(), 2))
+    V[n], R[n]["small_dots_removed"] = spots(V[n].astype(float), n); f = D / f"QIRA_V2_master_{n}.png"; Image.fromarray(V[n]).save(f); b1 = person(V[n].astype(float)); R[n].update(sha256=hashlib.sha256(f.read_bytes()).hexdigest(), silhouette_change_pct=round(100 * (b0 ^ b1).sum() / b0.sum(), 2))
 fc = np.rint(c).astype(int); kk = (K > .999) & person(c); R["front"].update(head_hair_max_diff_vs_twin=int(np.abs(V["front"].astype(int) - fc)[kk].max()), face_box_max_diff=int(np.abs(V["front"].astype(int) - fc)[190:400, 520:690].max()))
 def width(a, y): r = person(a.astype(float))[y - 1:y + 2].all(0); l, n = label(r); i = l[612] if l[612] else l[np.where(r)[0][0]]; x = np.where(l == i)[0]; return int(x[-1] - x[0])
 R["widths_before_after"] = {n: {k: [width(rgb(p), y), width(V[v], y)] for k, y in (("bust", 735), ("waist", 895), ("thigh", 1420))} for n, p, v in (("front", A / "front_K.png", "front"), ("side", A / "side_C.png", "side"), ("back", A / "back_C.png", "back"))}
