@@ -97,7 +97,7 @@ if __name__ == "__main__" and cmd == "final":
     for v, refs in (("side", (("qira_18", 1), ("qira_22", 0))), ("three_quarter", (("qira_08", 1), ("qira_19", 1)))):
         B, P, _ = init(v); out = []
         for c in "12":
-            r = rgb(O / f"{pick[v + c]}.png"); w, u = hairtone(r, B); r = over(r, w * (.8 if v == "three_quarter" else 0), u); r = over(r, ((X < 428) & (Y < 610) & (lum(gaussian_filter(r, (2, 2, 0))) > 105)).astype(float) if v == "three_quarter" else np.zeros((H, W)), P); r[754:] = B[754:]; p = O / f"QIRA_V2_{v}_candidate{c}.png"; png(r, p); q = rgb(p); out.append(p)
+            r = rgb(O / f"{pick[v + c]}.png"); w, u = hairtone(r, B); r = over(r, w * (.8 if v == "three_quarter" else 0), u); r = over(r, ((X < 428) & (Y < 478) & (lum(gaussian_filter(r, (2, 2, 0))) > 105)).astype(float) if v == "three_quarter" else np.zeros((H, W)), P); r[754:] = B[754:]; p = O / f"QIRA_V2_{v}_candidate{c}.png"; png(r, p); q = rgb(p); out.append(p)
             meta[p.name] = dict(source=pick[v + c], sha256=hashlib.sha256(p.read_bytes()).hexdigest(), rows_below_754_max_diff=int(np.abs(q - B)[754:].max()), body_silhouette_diff_px=int((person(q) ^ person(B))[754:].sum()))
         full = [B.astype(np.uint8)] + [np.asarray(Image.open(p)) for p in out]; hb = (400, 50, 880, 626); S = Image.new("RGB", (5 * 610, 770 + 900), (12, 12, 12)); d = ImageDraw.Draw(S)
         for i, (n, fl) in enumerate(refs):
