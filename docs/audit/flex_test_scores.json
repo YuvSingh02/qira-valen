@@ -1,0 +1,7 @@
+{"scale":"0-10, one reviewer's visual judgement (Claude)","order":["identity","expression","hairstyle","age","body","phone_realism","anatomy_background","instagram_use"],
+"01_beach_wink":{"0.80":[7,6,8,9,8,9,8,8],"0.96":[8,3,7,8,8,9,8,7]},
+"02_soho_smirk":{"0.80":[7,2,5,8,8,8,8,7],"0.96":[8,4,4,7,8,8,8,7]},
+"03_restaurant_surprise":{"0.80":[8,1,8,8,7,8,7,6],"0.96":[8,1,8,7,7,8,7,6]},
+"04_morning_shy":{"0.80":[8,2,8,7,7,9,8,6],"0.96":[8,2,5,6,7,9,8,5]},
+"05_pilates_talk":{"0.80":[6,8,9,8,7,9,8,9],"0.96":[7,7,9,7,7,9,8,8]},
+"06_club_eyeroll":{"0.80":[8,2,4,8,8,8,8,6],"0.96":[8,2,3,7,8,8,5,4]}}

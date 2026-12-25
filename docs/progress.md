@@ -63,3 +63,5 @@
 - 2026-12-25: swimwear benchmark (9 images): face consistent, body still narrower than C5, framing stops at mid-thigh. `docs/audit/swim_benchmark.md`. **Gate: owner review.**
 
 - 2026-12-25: Instagram collection V1: 67 photos, 49 ready, 13 review, 5 reject. `docs/audit/insta_v1.md`. **Gate: owner review.**
+
+- 2026-12-25: LoRA flexibility test (12 images): 2 of 12 met the requested expression and hairstyle. `docs/audit/flex_test.md`. **Gate: owner review.**
