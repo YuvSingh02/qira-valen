@@ -161,3 +161,7 @@ if __name__ == "__main__":
         for i, p in enumerate(("g_side_hair", "g_34_hair")): sh.paste(Image.open(O / f"{p}.png").crop(hb).resize((415, 597), Image.LANCZOS), (1680, i * 603))
         for i, n in enumerate("KLMN"): sh.paste(Image.open(O / f"sidetop_{n}.png").crop((376, 588, 648, 860)).resize((415, 415), Image.LANCZOS), (i * 420, 1210))
         sh.save(O / "round4.jpg", quality=90); print("ROUND4_DONE")
+    if st == "blend":                                                             # low-noise pass so the repaired neckline shares one texture
+        S = rgb(O / "final/QIRA_V2_master_side.png"); ins = binary_erosion(person(S) | (S[..., 2] - S[..., 0] > 42), iterations=2); m = poly([(428, 712), (440, 680), (462, 652), (500, 612), (548, 612), (566, 640), (566, 730), (500, 742), (440, 742)], 6) * gaussian_filter(ins.astype(float), 1.5); box = (376, 560, 648, 832); im = []
+        for i, (sd, v) in enumerate(((2613031, .45), (2613032, .60), (2613033, .72))): crop_gen(O / f"blend_{i}.png", S, S, m, box, [O / "ref_top.png"], TOP_SIDE, sd, v, (1024, 1024)); im.append(Image.open(O / f"blend_{i}.png").crop(box).resize((600, 600), Image.LANCZOS))
+        sh = Image.new("RGB", (2400, 600)); [sh.paste(q, (i * 600, 0)) for i, q in enumerate([Image.fromarray(S.astype(np.uint8)).crop(box).resize((600, 600), Image.LANCZOS), *im])]; sh.save(O / "blend.jpg", quality=92); print("BLEND_DONE")
