@@ -23,11 +23,28 @@ S = {
  "QV2-036": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Knees-up photo, head turned three-quarters to the right. Long straight hair, middle part, no bangs, serious look. She leans on a brick wall, black leather jacket, dark jeans. City street at night." + ID),
  "QV2-046": ([(WAVY, "head"), (SMILE, "all"), (body("front"), "all")], "Waist-up front photo. She laughs openly at a restaurant table, teeth visible, both hands open in a gesture. Loose wavy hair, curtain bangs, blue wrap dress. Warm evening light." + ID),
  "QV2-049": ([(WAVY, "head")], "Close-up front portrait, direct phone flash. Playful wink: one eye closed, one open, closed smile. Loose wavy hair, curtain bangs, dark purple dress. Dark bar at night." + ID)}
+CURVE = " Natural curvy figure: full bust, defined waist, rounded hips."; WHOLE = " Whole body in frame from head to bare feet, camera far back."
+# changes decided after looking at the round before; everything else stays as in S. The two comparison scenes keep their wording, only the references change.
+OVER = {2: {
+ "QV2-002": ([(TAIL, "head"), (LP, "all"), (body("side"), "all")], "Full-length left profile photo, nose pointing left." + WHOLE + " High ponytail, bare forehead, serious look. She stands relaxed, arms down, plain burgundy bikini. Beige photo studio, soft side light." + ID + FIG),
+ "QV2-005": ([(STRAIGHT, "head"), (R34, "all"), (body("front"), "all")], "Full-length photo, body turned slightly to the right, both eyes visible." + WHOLE + " Long straight hair, middle part, no bangs, neutral face. Hands on hips, plain navy bikini. Sandy beach, overcast sky." + ID + FIG),
+ "QV2-008": ([(WET, "all"), (WET, "head")], "Same woman, same body, new photo. Wet slicked-back hair, bare forehead, serious look. She has two arms: one hand touches her hair, the other arm hangs down. Plain olive bikini. Beside a swimming pool, golden late sun." + ID + WHOLE),
+ "QV2-016": ([(BUN, "head"), (SMILE, "all")], "Mirror selfie, she stands, knees up. Black smartphone held low at chest height, her whole face visible. Messy bun, bare forehead, neutral closed mouth. Sage green leggings and sage green crop top. Gym, cool ceiling light." + ID + CURVE),
+ "QV2-034": ([(BUN, "head"), (SMILE, "all")], "Full-body photo from slightly above. She sits cross-legged on a park blanket, laughing, teeth visible, one hand on each knee. Messy bun, bare forehead, light jeans, red t-shirt. Tree shade." + ID + CURVE),
+ "QV2-036": ([(STRAIGHT, "head"), (R34, "all")], S["QV2-036"][1]),
+ "QV2-046": ([(WAVY, "head"), (SMILE, "all")], S["QV2-046"][1]),
+ "QV2-049": ([(WAVY, "head")], "Close-up front portrait, direct phone flash. She winks at the camera: her left eye is wide open, only her right eye is shut. Playful closed smile. Loose wavy hair, curtain bangs, dark purple dress. Dark bar at night." + ID)}}
+def scene(i, n):
+    """newest wording and references up to round n"""
+    v = S[i]
+    for k in sorted(OVER):
+        if k <= n and i in OVER[k]: v = OVER[k][i]
+    return v
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def refs(i):
+def refs(i, n=1):
     from PIL import Image
     out = []; (O / "refs").mkdir(parents=True, exist_ok=True)
-    for p, role in S[i][0]:
+    for p, role in scene(i, n)[0]:
         if role == "all": out.append(p); continue
         q = O / "refs" / f"head_{p.stem}.png"
         if not q.exists(): Image.open(p).convert("RGB").crop((433, 10, 793, 460)).resize(SZ, Image.LANCZOS).save(q)
@@ -50,7 +67,7 @@ def gen(n, ids):
     for i in ids or S:
         k = f"{i}_d{n}"
         if k in ledger() or (i in CCC_SCENES and n > 3) or i in done(): print("skip", k); continue
-        ledger(k); b.gen(O / f"{k}.png", S[i][1] + END, refs(i), 2616000 + n * 100 + int(i[-3:]), w=SZ[0], h=SZ[1])
+        ledger(k); b.gen(O / f"{k}.png", scene(i, n)[1] + END, refs(i, n), 2616000 + n * 100 + int(i[-3:]), w=SZ[0], h=SZ[1])
     row(n)
 def row(n):
     from PIL import Image, ImageDraw
