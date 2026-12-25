@@ -28,7 +28,7 @@ R = {
  "043": ("W", "H", "R", "Full-length photo from behind: {w} walks towards tall hotel windows, back to the camera, face not visible.", "Long red evening dress. Bright backlight from the windows."),
  "044": ("S", "R", "B", "Photo from head to knees: {w} turning around in a night bar, head three-quarters to the right, surprised, one hand raised.", "Short black dress. Direct phone flash."),
  "056": ("W", "L", "B", "Waist-up photo of {w} sitting on a sofa, turned three-quarters to the left, soft smile.", "Cream cardigan over a white shirt. Living room, bright window behind her."),
- "020": ("W", "L", "C", "Head-and-shoulders photo of {w}, head turned three-quarters to the left, annoyed frown, holding a takeaway coffee.", "Black sports jacket. Coffee shop, cool light."),
+ "020": ("W", "L", "C", "Head-and-shoulders photo of {w}, head turned three-quarters to the left, annoyed frown, holding a takeaway coffee.", "Plain black sports jacket, no logo. Coffee shop, cool light."),
  "023": ("W", "H", "C", "Close-up front portrait of {w}, calm neutral face.", "White ribbed t-shirt. Bedroom, soft window daylight."),
  "024": ("S", "L", "C", "Close-up portrait of {w}, head turned three-quarters to the left, soft smile, coffee cup near her chin.", "Dusty pink ribbed top. Coffee shop, window daylight."),
  "027": ("P", "R", "C", "Head-and-shoulders photo of {w}, head turned three-quarters to the right, talking, one hand raised.", "Rust long-sleeved top. Restaurant, warm light."),
