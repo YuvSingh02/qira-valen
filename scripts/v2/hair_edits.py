@@ -22,6 +22,17 @@ T = {"E1": "Her dark brown hair is now pulled up into a casual messy bun on top 
      "E6": "Her dark brown hair is now tied back tightly in a high ponytail, the tail falling behind her, ear visible, no hair on her shoulders." + NB,
      "E7": "Her dark brown hair is now soaking wet and combed straight back flat against her head, glossy with comb lines, falling behind her neck, ear visible, bare shoulders with blue bikini straps." + NB,
      "E8": "Her dark brown hair is now wet after swimming: damp, heavy and flat on the head, tucked behind both ears and falling behind her shoulders, with damp separated curtain bangs on the forehead. Bare shoulders with blue bikini straps."}
+WEAR = {"E1": "a dark blue-grey crew-neck sweatshirt with a closed round collar", "E2": "a white shirt under a cream cardigan", "E3": "a lilac crew-neck t-shirt", "E4": "a black and white checked shirt", "E5": "a navy top with white stripes", "E6": "a black sleeveless turtleneck with a high ribbed collar covering her whole neck", "E7": "a royal blue bikini top with shoulder straps", "E8": "a royal blue bikini top with shoulder straps"}
+def edit2(k):
+    """second and last attempt: only the inner face is locked while drawing; temples, cheek edges, neck and hair area are drawn together, so the light fits. Compositing is a separate step (join)."""
+    import body3 as b
+    M = json.loads(Path("configs/v2_hair_edits_masks.json").read_text())[k]; f = O / f"{k}_a2.png"; t = O / "tmp"; r2 = t / f"{f.stem}_r.png"; assert not r2.exists(), (k, "two attempts used"); s = SRC[k](); im = np.asarray(Image.open(s).convert("RGB")).astype(float); h, w = im.shape[:2]
+    co = ras(M["core"], w, h); x0, y0, x1, y1 = M["box"] or (0, 0, w, h); size = (1024, round(1024 * (y1 - y0) / (x1 - x0) / 16) * 16); q = lambda a, p: Image.fromarray(np.clip(a[y0:y1, x0:x1], 0, 255).astype(np.uint8)).resize(size, Image.LANCZOS).save(p)
+    q(im, t / f"{f.stem}_i.png"); q((~co) * 255., t / f"{f.stem}_m.png"); refs = [t / f"{f.stem}_i.png"]
+    if not M["fringe"]: g = t / f"head_{M['style']}.png"; Image.open(next(Q.glob(f"hair_refined/final/*{HR[M['style']]}.png"))).convert("RGB").crop((456, 0, 776, 400)).resize((1024, 1280), Image.LANCZOS).save(g); refs.append(g)
+    tx = KEEP + f"She wears {WEAR[k]}, unchanged. " + T[k] + (" The second image only shows the hairline and hairstyle." if len(refs) > 1 else "") + END; sd = 2650200 + int(k[1:]); tm = time.time(); b.gen(r2, tx, refs, sd, 1.0, t / f"{f.stem}_i.png", t / f"{f.stem}_m.png", *size)
+    with open(O / "provenance.jsonl", "a") as g: g.write(json.dumps(dict(id=f.stem, source=s.name, source_sha256=sha(s), style=M["style"], fringe=M["fringe"], attempt=2, model="FLUX.2 klein 4B", steps=4, start=1.0, seed=sd, prompt=tx, seconds=round(time.time() - tm, 1), stage="drawn, not yet joined", raw_sha256=sha(r2))) + "\n")
+    print("DRAWN", f.stem, round(time.time() - tm, 1), flush=True)
 HR = {"bun": "4_messy_bun", "straight": "2_straight_middle_part", "ponytail": "3_high_ponytail", "wet": "5_wet_slicked_back"}
 def ras(cs, w, h): m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.array(c, np.int32) for c in cs], 1); return m > 0
 def edit(k, start=1.0):
@@ -51,5 +62,6 @@ if __name__ == "__main__":
         D = Q / "dataset/final_repairs"; D.mkdir(exist_ok=True); R = {}
         for n, sp in REP.items(): p = A2 / f"{n}.png"; a = np.asarray(Image.open(p).convert("RGB")); r, z = repair(a, sp); f = D / f"{n}_r.png"; Image.fromarray(r).save(f); R[n] = dict(source_sha256=sha(p), sha256=sha(f), changed_px=int((np.abs(r.astype(int) - a).max(-1) > 0).sum()), outside_changed_px=int((np.abs(r.astype(int) - a).max(-1)[~z] > 0).sum()))
         (D / "repairs.json").write_text(json.dumps(R, indent=1)); print("REPAIRS", R); sys.exit()
+    if sys.argv[1] == "second": [edit2(k) for k in sys.argv[2:]]; print("SECOND_DONE"); sys.exit()
     for a in sys.argv[1:]: k, *s = a.split(":"); edit(k, float(s[0]) if s else 1.0)
     print("EDITS_DONE", flush=True)
