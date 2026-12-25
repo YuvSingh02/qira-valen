@@ -1,0 +1,51 @@
+{
+ "status": "corrected selection, waiting for the owner",
+ "replaced": {
+  "003": {
+   "file": "QV2-003_a3_4bh_r.png",
+   "note": "head 4B on 9B body; two small spots of the bikini fabric smoothed by hand-written pixel repair"
+  },
+  "008": {
+   "file": "QV2-008_a2_4bh.png",
+   "note": "head 4B on 9B body"
+  },
+  "011": {
+   "file": "QV2-011_a4_4b.png",
+   "note": "phone under her hand not asked for; skin rather pale"
+  },
+  "015": {
+   "file": "QV2-015_a1_9b.png",
+   "note": ""
+  },
+  "019": {
+   "file": "QV2-019_a2_9b.png",
+   "note": ""
+  },
+  "035": {
+   "file": "QV2-035_a4_4bh.png",
+   "note": "head 4B on 9B body"
+  },
+  "036": {
+   "file": "QV2-036_a4_4b.png",
+   "note": "eyes look brown in the low light"
+  },
+  "047": {
+   "file": "QV2-047_a3_4b.png",
+   "note": "partly solved: light and age better, likeness only moderate"
+  },
+  "053": {
+   "file": "QV2-053_a3_4b.png",
+   "note": "cheek no longer on the pillow, head lies back"
+  },
+  "057": {
+   "file": "QV2-057_a3_4b.png",
+   "note": "skin still fairly even"
+  }
+ },
+ "relabel": {
+  "018": {
+   "expression": "worried",
+   "before": "surprised"
+  }
+ }
+}
