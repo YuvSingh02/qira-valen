@@ -82,3 +82,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: V2 master references (front, three-quarter, side, back) done, docs/audit/v2_masters.md. **Gate: owner's final approval before any dataset or training.**
 - 2026-12-25: V1-guided face candidates for side and three-quarter, docs/audit/v2_face_candidates.md. Waiting for owner's choice and licence decision.
 - 2026-12-25: hairstyle and identity test done, docs/audit/v2_hairstyle_test.md. Side and three-quarter Candidate 2 provisionally selected. Gate: owner's approval.
+- 2026-12-25: hairstyle references refined (docs/audit/v2_hairstyle_references.md). Waiting for approval; no dataset or training started.
