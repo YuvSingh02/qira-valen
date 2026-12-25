@@ -42,15 +42,15 @@ def head_pass(base, box, slots, extra, seed, out):
     import numpy as np, body3 as b
     from PIL import Image
     from scipy.ndimage import gaussian_filter
-    im = Image.open(base).convert("RGB"); x0, y0, x1, y1 = box; c = O / "tmp"; c.mkdir(exist_ok=True); g = c / f"{out.stem}_crop.png"; im.crop(box).resize((1024, 1280), Image.LANCZOS).save(g); t = HEAD.format(x=extra)
+    im = Image.open(base).convert("RGB"); x0, y0, x1, y1 = box; c = O / "tmp"; c.mkdir(exist_ok=True); g = c / f"{out.stem}_crop.png"; im.crop(box).resize((1024, 1280), Image.LANCZOS).save(g); t = extra if extra.startswith("Same photo") else HEAD.format(x=extra)
     b.gen(c / f"{out.stem}_head.png", t, [g, *slots], seed, w=1024, h=1280); a = np.asarray(im).astype(float); n = np.asarray(Image.open(c / f"{out.stem}_head.png").convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float)
     q = max(8, (x1 - x0) // 9); m = np.zeros(a.shape[:2]); m[y0 + q:y1 - q, x0 + q:x1 - q] = 1; m = gaussian_filter(m, q / 2.6); m[:y0] = 0; m[y1:] = 0; m[:, :x0] = 0; m[:, x1:] = 0; r = a.copy(); r[y0:y1, x0:x1] = n; Image.fromarray(np.clip(np.rint(a * (1 - m[..., None]) + r * m[..., None]), 0, 255).astype(np.uint8)).save(out); return t, [g, *slots]
 sys.path.insert(0, "/workspace/acfs/scripts/generation")
 for a in sys.argv[1:]:
     if a.startswith("H:"):                 # H:ROW:BASEFILE:x0,y0,x1,y1:HAIR[+ANGLE][:extra words]
         _, row, base, box, sl, *ex = a.split(":"); n = len(past(row)) + 1; assert n <= 4, (row, "four attempts used"); f = O / f"QV2-{row}_a{n}_4bh.png"; t = time.time(); bp = T.Q / "dataset" / base; sd = 2640000 + n * 1000 + int(row); h, *g = sl.split("+")
-        tx, rf = head_pass(bp, tuple(map(int, box.split(","))), ([G.ANG[h]] if h in G.ANG else [G.H(G.HAIR[h].stem)]) + [G.ANG[x] for x in g], ex[0] if ex else "", sd, f)
-        rec = dict(id=f.stem, row=f"QV2-{row}", attempt=n, model="FLUX.2 klein 4B", workflow="head drawn anew on " + base, steps=4, seed=sd, prompt=tx, box=box, base={base: T.sha(bp)}, inputs={p.name: T.sha(p) for p in rf}, sha256=T.sha(f), seconds=round(time.time() - t, 1), licence="see base image; head from Apache 2.0 model", made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        tx, rf = head_pass(bp, tuple(map(int, box.split(","))), [] if h == "none" else ([G.ANG[h]] if h in G.ANG else [G.H(G.HAIR[h].stem)]) + [G.ANG[x] for x in g], ex[0] if ex else "", sd, f)
+        rec = dict(id=f.stem, row=f"QV2-{row}", attempt=n, model="FLUX.2 klein 4B", workflow=("region" if h == "none" else "head") + " drawn anew on " + base, steps=4, seed=sd, prompt=tx, box=box, base={base: T.sha(bp)}, inputs={p.name: T.sha(p) for p in rf}, sha256=T.sha(f), seconds=round(time.time() - t, 1), licence="see base image; head from Apache 2.0 model", made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         with open(log, "a") as g_: g_.write(json.dumps(rec) + "\n")
         print("MADE", f.stem, rec["seconds"], flush=True); continue
     m, row = (4, a[2:]) if a.startswith("4:") else (9, a); n = len(past(row)) + 1; assert n <= 4, (row, "four attempts used"); v = next(A[k][row] for k in sorted(A, reverse=True) if k <= n and row in A[k])
