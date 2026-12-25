@@ -43,3 +43,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - Not saved by AI Toolkit: random-number state and image order. A resumed run is a true continuation, but not bit-identical to an uninterrupted one. The learning rate is constant, so no scheduler state is lost.
 - Evaluation: `bash scripts/evaluation/run_eval.sh` (checkpoints 750, 1000, 1250, 1500).
 - Results: `docs/training_log.md`, `docs/audit/eval1_1500_audit.md`. Best so far: 1500. **Next gate: the owner decides on a small prompt/strength test, or on continuing to 3000.**
+- Age and strength test done: use checkpoint 1500 at **0.80** with "25-year-old woman" (`docs/audit/eval2_age_strength_audit.md`). Training still paused at 1500.
