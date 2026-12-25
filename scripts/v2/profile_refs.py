@@ -34,8 +34,8 @@ def guide():
     P([(560, 1085), (600, 1070), (640, 1290), (596, 1290)], (34, 58, 160)); a = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.LANCZOS)).astype(float); xx = np.arange(W)[None, :, None]; a += 10 * (1 - xx / W) + gaussian_filter(R.normal(0, 1, (H, W)), 1)[..., None] * 6; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def soft_hair(im):
     """same face outline; hair and strap become a soft, uneven dark haze so that real hair is drawn"""
-    a = np.asarray(im).astype(float); f = Image.new("L", (W * K, H * K), 0); ImageDraw.Draw(f).polygon(curve(FRONT) + curve(JAW, 80) + [(560 * K, 640 * K), (452 * K, 470 * K), (400 * K, 330 * K), (356 * K, 250 * K)], fill=255); f = np.asarray(f.resize((W, H), Image.LANCZOS)) / 255.
-    R = np.random.default_rng(11); yy, xx = np.mgrid[0:H, 0:W].astype(float); n1, n2 = (gaussian_filter(R.normal(0, 1, (H, W)), 28) for _ in "ab"); dx, dy = 34 * n1 / n1.std(), 26 * n2 / n2.std(); far = np.clip((xx - 480) / 200, 0, 1) * np.clip((yy - 60) / 200, .25, 1)
+    a = np.asarray(im).astype(float); f = Image.new("L", (W * K, H * K), 0); ImageDraw.Draw(f).polygon([p for p in curve(FRONT) if p[1] > 392 * K] + curve(JAW, 80) + [(530 * K, 660 * K), (405 * K, 478 * K), (352 * K, 424 * K), (312 * K, 392 * K)], fill=255); f = np.asarray(f.resize((W, H), Image.LANCZOS)) / 255.
+    R = np.random.default_rng(11); yy, xx = np.mgrid[0:H, 0:W].astype(float); n1, n2 = (gaussian_filter(R.normal(0, 1, (H, W)), 28) for _ in "ab"); dx, dy = 13 * n1 / n1.std(), 8 * n2 / n2.std(); far = np.clip((xx - 480) / 200, 0, 1) * np.clip((yy - 60) / 200, .25, 1)
     from scipy.ndimage import map_coordinates
     b = np.stack([map_coordinates(gaussian_filter(a[..., c], 9), [yy + dy * far, xx + dx * far], order=1, mode="nearest") for c in range(3)], -1); w = gaussian_filter(R.normal(0, 1, (H, W)), (34, 9)); dark = gaussian_filter((b @ [.3, .59, .11] < 95).astype(float), 5); b = b * (1 + .22 * dark * w / w.std())[..., None]
     f = gaussian_filter(f, 1.2)[..., None]; return Image.fromarray(np.clip(a * f + b * (1 - f), 0, 255).astype(np.uint8))
