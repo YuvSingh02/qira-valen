@@ -1,0 +1,889 @@
+{
+ "collection": "instagram_collection_v1",
+ "checkpoint": 1500,
+ "elusarca": 0.6,
+ "steps": 8,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "grain": 0.02,
+ "width": 1024,
+ "height": 1280,
+ "budget": 67,
+ "posts": [
+  {
+   "slug": "01_miami_beach",
+   "title": "Miami Beach morning",
+   "continuity": {
+    "location": "South Beach, Miami: pale sand, turquoise ocean, pastel pink-and-yellow lifeguard tower to the north",
+    "time": "about 9 am",
+    "weather": "clear, light sea breeze",
+    "light": "low warm sun from the ocean side",
+    "footwear": "barefoot",
+    "jewellery": "thin gold necklace, small gold hoops",
+    "accessories": "black-framed sunglasses (04, 06), pale striped towel (04)",
+    "hair": "loose waves, dry 01-06, damp in 07",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings"
+   },
+   "count": 7
+  },
+  {
+   "slug": "02_nyc_coffee",
+   "title": "New York coffee date",
+   "continuity": {
+    "location": "SoHo café, Manhattan: cream walls, exposed brick, wooden tables, large street window",
+    "time": "late morning",
+    "weather": "mild, bright overcast",
+    "light": "soft daylight from the street window",
+    "footwear": "white sneakers",
+    "jewellery": "thin gold chain, small gold hoops, one thin gold ring",
+    "accessories": "brown leather shoulder bag",
+    "hair": "loose dry waves",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a fitted ivory ribbed long-sleeve top, straight-leg blue jeans, white sneakers, a brown leather shoulder bag, a thin gold chain and small gold hoop earrings"
+   },
+   "count": 6
+  },
+  {
+   "slug": "03_hotel",
+   "title": "Luxury hotel mirror selfies",
+   "continuity": {
+    "location": "Modern Miami hotel suite: beige furniture, floor-to-ceiling windows over the city, white bedding, large frameless wall mirror",
+    "time": "dusk, before an evening out",
+    "weather": "clear",
+    "light": "blue dusk from the windows plus warm bedside lamps",
+    "footwear": "black pointed heels",
+    "jewellery": "small gold earrings",
+    "accessories": "small black leather handbag with gold chain",
+    "phone": "a black phone with a plain back",
+    "hair": "loose dry waves",
+    "makeup": "soft evening makeup",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a fitted black sleeveless evening mini dress, small gold earrings, black pointed heels and a small black leather handbag with a gold chain"
+   },
+   "count": 5
+  },
+  {
+   "slug": "04_poolside",
+   "title": "Luxury poolside afternoon",
+   "continuity": {
+    "location": "Palm-lined resort pool: pale stone deck, cream umbrellas, white sun loungers, chrome handrail",
+    "time": "about 3 pm",
+    "weather": "hot, clear",
+    "light": "high afternoon sun from the left",
+    "footwear": "barefoot",
+    "jewellery": "small gold earrings",
+    "accessories": "tortoiseshell sunglasses (01, 02, 07), white towel (07)",
+    "hair": "loose; dry 01-03, dry above water 04, damp 05, wet 06, damp 07",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings"
+   },
+   "count": 7
+  },
+  {
+   "slug": "05_fitness",
+   "title": "Fitness and Pilates",
+   "continuity": {
+    "location": "Boutique studio: oak floor, wall of mirrors, white walls, tall windows, Pilates reformers",
+    "time": "morning",
+    "weather": "n/a",
+    "light": "daylight from tall windows on the left",
+    "footwear": "white training shoes (socks on the reformer allowed: none used)",
+    "jewellery": "none",
+    "accessories": "matte white water bottle, black gym bag",
+    "phone": "a black phone with a plain back",
+    "hair": "loose ponytail, curtain bangs free",
+    "makeup": "minimal",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free"
+   },
+   "count": 6
+  },
+  {
+   "slug": "06_sunset_beach",
+   "title": "Golden hour beach",
+   "continuity": {
+    "location": "California coast: pale sand, distant cliffs on the right, calm ocean",
+    "time": "last 30 minutes before sunset",
+    "weather": "clear, soft haze",
+    "light": "low warm sun over the ocean from the left",
+    "footwear": "barefoot",
+    "jewellery": "delicate gold necklace",
+    "accessories": "none",
+    "hair": "loose, dry, windblown",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a matching opaque white two-piece bikini with a supportive top and classic-cut bottoms and a delicate gold necklace"
+   },
+   "count": 6
+  },
+  {
+   "slug": "07_street_fashion",
+   "title": "Downtown street fashion",
+   "continuity": {
+    "location": "Lower Manhattan side street: stone buildings, parked cars, light pedestrian traffic",
+    "time": "early afternoon",
+    "weather": "cool, sunny with thin cloud",
+    "light": "soft sun between buildings from the right",
+    "footwear": "black leather ankle boots",
+    "jewellery": "small gold hoops",
+    "accessories": "black-framed sunglasses",
+    "hair": "loose dry waves",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses"
+   },
+   "count": 6
+  },
+  {
+   "slug": "08_dinner",
+   "title": "Dinner date",
+   "continuity": {
+    "location": "Upscale restaurant: warm table lamps, dark wooden tables, dark green banquette, dark stone entrance",
+    "time": "evening, about 8 pm",
+    "weather": "clear night",
+    "light": "warm lamps inside, street lights outside, phone flash in 01 and 05",
+    "footwear": "black heels",
+    "jewellery": "delicate gold necklace, small gold drop earrings, one thin gold ring",
+    "accessories": "small black clutch outside",
+    "hair": "loose dry waves",
+    "makeup": "subtle evening makeup",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "an elegant fitted wine-red midi dress with thin straps, a delicate gold necklace, small gold drop earrings and black heels"
+   },
+   "count": 5
+  },
+  {
+   "slug": "09_sunday",
+   "title": "Cozy Sunday at home",
+   "continuity": {
+    "location": "Bright contemporary apartment: white walls, oak floor, linen sofa, cream curtains, small white kitchen",
+    "time": "Sunday morning, about 9:30",
+    "weather": "soft sun",
+    "light": "soft daylight from the left-hand windows",
+    "footwear": "barefoot",
+    "jewellery": "none",
+    "accessories": "speckled cream coffee mug",
+    "phone": "a black phone with a plain back",
+    "hair": "naturally loose, slightly messy",
+    "makeup": "bare, natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a matching cream ribbed short-sleeve lounge top and comfortable fitted cream lounge shorts, barefoot, no jewellery"
+   },
+   "count": 6
+  },
+  {
+   "slug": "10_aspen",
+   "title": "Aspen winter getaway",
+   "continuity": {
+    "location": "Aspen village, Colorado: snowy street, timber lodges, snow-covered mountains",
+    "time": "midday to early afternoon",
+    "weather": "cold, bright; light snowfall in 06",
+    "light": "soft winter sun, light cloud",
+    "footwear": "brown leather snow boots",
+    "jewellery": "none visible",
+    "accessories": "white knitted beanie",
+    "hair": "loose waves below the beanie",
+    "makeup": "natural",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie"
+   },
+   "count": 7
+  },
+  {
+   "slug": "11_nightclub",
+   "title": "Miami nightclub party",
+   "continuity": {
+    "location": "Upscale Miami nightclub: dark interior, violet and red light, reflective black surfaces, DJ booth",
+    "time": "about midnight to 2 am",
+    "weather": "warm, clear night",
+    "light": "phone flash plus violet and red club light",
+    "footwear": "silver heels",
+    "jewellery": "silver hoop earrings",
+    "accessories": "small black handbag",
+    "phone": "a black phone with a plain back",
+    "hair": "loose waves, slightly looser as the night goes on",
+    "makeup": "evening makeup",
+    "nails": "short nails in sheer nude polish",
+    "outfit": "a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag"
+   },
+   "count": 6
+  }
+ ],
+ "images": [
+  {
+   "id": "P01_01",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 1,
+   "seed": 120101,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing barefoot on wet sand near the shoreline at South Beach, Miami. Her whole figure is in the frame from the top of her head down to her bare feet, with sky above her and sand below her. She stands in a relaxed three-quarter pose with her weight on one leg, one hand loosely touching her hair, looking at the camera with a subtle closed-mouth smile. She wears a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings. Turquoise ocean and small breaking waves behind her, a pastel pink-and-yellow lifeguard tower farther along the pale sand. Clear early morning sun from the side, soft long shadows. Taken by a friend about four metres away at chest height, framed slightly off-centre. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_02",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 2,
+   "seed": 120102,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph taken from several metres away at South Beach, Miami. Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, is walking through ankle-deep water along the shore, mid-step, looking down at the small waves around her feet with a faint private smile, arms loose, hair moving in the breeze. Her whole figure from head to feet is visible, placed left of centre, with open turquoise ocean and wet reflective sand around her. She wears a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings. A pastel pink-and-yellow lifeguard tower and a few distant beachgoers are in the background. Clear morning sunlight, splashes around her ankles. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_03",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 3,
+   "seed": 120103,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A casual handheld beach selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, her extended arm just entering the edge of the frame, no phone visible. She is smiling widely with her teeth showing, eyes slightly narrowed by the sun, a few strands of windblown hair across her cheek. Head and shoulders fill most of the frame, slightly tilted. She wears a cobalt-blue bikini top, a thin gold necklace and small gold hoop earrings, natural makeup. Turquoise ocean, pale sand and a clear blue morning sky behind her, the horizon a little crooked. Bright natural sunlight on one side of her face. Casual photo taken with a recent flagship phone, front camera at arm's length, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_04",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 4,
+   "seed": 120104,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "An unposed smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting on a pale striped beach towel on South Beach sand, legs stretched to one side with knees bent, leaning on one straight arm. She holds black-framed sunglasses loosely in her other hand and looks away toward the ocean with a calm, thoughtful expression, lips closed. Her whole seated figure including legs and feet is in the frame. She wears a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings. Pale footprinted sand, turquoise water and a pastel pink-and-yellow lifeguard tower in the distance. Clear morning sun from the ocean side, a crisp shadow on the towel. The friend taking the photo is crouching two metres away. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_05",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 5,
+   "seed": 120105,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A wide environmental beach photograph at South Beach, Miami. A broad sweep of pale sand, turquoise ocean and a big clear morning sky fill the frame, with a pastel pink-and-yellow lifeguard tower on the left. In the middle distance Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, is seen from behind walking barefoot toward the water, about half the height of the picture, her whole figure and her long shadow visible, one arm lifted to hold back her windblown hair. She wears a matching cobalt-blue two-piece bikini with classic-cut bottoms. A few tiny distant swimmers. Low morning sun from the right. Casual photo taken with a recent flagship phone, 0.5x ultrawide camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_06",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 6,
+   "seed": 120106,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid side-profile smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, framed from the top of her head to her thighs on South Beach. She stands seen from the side, facing left, both hands raised to adjust black-framed sunglasses on her face, chin slightly lifted, lips relaxed, hair blown back by the ocean breeze. She wears a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings. Turquoise sea and pale sand behind her, slightly soft. Natural morning sunlight on her face and shoulder. Shot from a few steps away at eye level, slightly off-centre. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P01_07",
+   "post": 1,
+   "slug": "01_miami_beach",
+   "shot": 7,
+   "seed": 120107,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A spontaneous smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, walking up out of the shallow ocean toward the camera at South Beach, laughing openly with her eyes nearly closed. Her dark hair is damp and clings in wet strands to her neck and shoulders, water droplets sit on her shoulders and arms and her skin is wet. She pushes her wet hair back with one hand. She wears a matching cobalt-blue two-piece bikini with a supportive top and classic-cut bottoms, a thin gold necklace and small gold hoop earrings, the fabric darkened by water. Framed from the top of her head to her knees, turquoise waves behind her and a pastel pink-and-yellow lifeguard tower far off. Bright morning sun. Slight handheld tilt. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_01",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 1,
+   "seed": 120201,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A smartphone portrait of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, sitting at a wooden table beside the large street window of a SoHo café, holding a glass of iced latte near her chin with both hands. She looks at the camera with a soft closed-mouth smile. She wears a fitted ivory ribbed long-sleeve top, a thin gold chain and small gold hoop earrings. Cream wall and exposed brick behind her, blurred parked cars and pedestrians through the glass. Soft bright daylight from the window lights one side of her face. Taken from across the table at eye level, slightly off-centre. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_02",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 2,
+   "seed": 120202,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length street photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing on the sidewalk outside a small SoHo café with a cream-painted front and a large window. Her whole outfit is in the frame from the top of her head to her white sneakers on the pavement. She stands relaxed, one hand on the strap of her bag, weight on one leg, looking slightly past the camera with a neutral easy expression. She wears a fitted ivory ribbed long-sleeve top, straight-leg blue jeans, white sneakers, a brown leather shoulder bag, a thin gold chain and small gold hoop earrings. Cast-iron building fronts, a bicycle and a parked car down the street. Bright soft overcast daylight. A friend took it from about four metres away, a little low. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_03",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 3,
+   "seed": 120203,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, seated at a small wooden café table, caught mid-laugh with her head tipped slightly back, eyes crinkled and teeth showing, one hand resting on the table beside an iced latte. She wears a fitted ivory ribbed long-sleeve top, straight-leg blue jeans, white sneakers, a brown leather shoulder bag, a thin gold chain and small gold hoop earrings, the bag hanging on the chair. Exposed brick and cream walls behind her, another customer out of focus at the edge of the frame. Daylight from the street window on the left. Taken by a friend across the table at chest height, the frame slightly tilted, waist up. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_04",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 4,
+   "seed": 120204,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A quiet candid photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, seated in profile at a wooden table in a SoHo café and looking out through the large street window, her chin resting lightly on her hand, lips closed, thoughtful. She wears a fitted ivory ribbed long-sleeve top, a thin gold chain and small gold hoop earrings. An iced latte stands on the table. The window glass shows a faint soft reflection of her face, with the street and a parked car outside. Soft daylight falls across her face and the exposed brick stays dim behind her. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_05",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 5,
+   "seed": 120205,
+   "strength": 0.96,
+   "character": false,
+   "prompt": "An overhead smartphone photograph looking straight down at a round wooden café table. A glass of iced latte, a flaky croissant on a small cream plate with crumbs, a pair of tortoiseshell sunglasses and a folded paper napkin. One woman's hand with short nails in sheer nude polish and one thin gold ring reaches in from the bottom edge and holds the glass, the cuff of an ivory ribbed sleeve visible. No face in the picture. Soft window daylight from the left, gentle shadows, visible wood grain and small scratches. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P02_06",
+   "post": 2,
+   "slug": "02_nyc_coffee",
+   "shot": 6,
+   "seed": 120206,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid street photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, walking away from a cream-fronted café on a SoHo sidewalk and turning her head and shoulders back toward the camera mid-step with a natural toothy smile. Her whole figure from head to white sneakers is visible, right of centre. She wears a fitted ivory ribbed long-sleeve top, straight-leg blue jeans, white sneakers, a brown leather shoulder bag, a thin gold chain and small gold hoop earrings. Cast-iron buildings, a fire escape and a couple of distant pedestrians. Bright soft overcast daylight, hair swinging with the turn. Taken at chest height from about four metres. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P03_01",
+   "post": 3,
+   "slug": "03_hotel",
+   "shot": 1,
+   "seed": 120301,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length mirror selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing in front of a large frameless wall mirror in a modern Miami hotel suite. The reflection shows her whole outfit from the top of her head to her black heels on the pale carpet. She holds a black phone with a plain back in her right hand at chest height, her face fully visible above it, looking at the phone screen with a neutral confident expression. She wears a fitted black sleeveless evening mini dress, small gold earrings, black pointed heels and a small black leather handbag with a gold chain, the bag in her left hand. Behind her a bed with white bedding, a beige armchair and floor-to-ceiling windows with blue dusk over the city. Warm lamp light. Casual photo taken with a recent flagship phone, main rear camera through the mirror, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P03_02",
+   "post": 3,
+   "slug": "03_hotel",
+   "shot": 2,
+   "seed": 120302,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "An angled mirror selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, in a modern Miami hotel suite, framed from the top of her head to her knees, the large wall mirror seen slightly from the side. Her body is turned three-quarters, one hip relaxed, free hand touching her hair. She holds a black phone with a plain back beside her cheek without covering her face and gives a relaxed soft smile at the reflection. She wears a fitted black sleeveless evening mini dress, small gold earrings, black pointed heels and a small black leather handbag with a gold chain, the bag hanging on her forearm. White bedding, beige armchair and dusk city windows behind her. Warm bedside lamps. Casual photo taken with a recent flagship phone, main rear camera through the mirror, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P03_03",
+   "post": 3,
+   "slug": "03_hotel",
+   "shot": 3,
+   "seed": 120303,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, seated on the edge of a hotel bed with white bedding, bending slightly to adjust the strap area of one black heel with both hands, legs together and turned to the side. She looks down at the shoe, lips relaxed, hair falling forward over one shoulder. Her whole seated figure and both heels are in the frame. She wears a fitted black sleeveless evening mini dress, small gold earrings, black pointed heels and a small black leather handbag with a gold chain, the bag lying beside her on the bed. Beige armchair and floor-to-ceiling windows with a blue dusk city view. Warm lamp light from the right. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P03_04",
+   "post": 3,
+   "slug": "03_hotel",
+   "shot": 4,
+   "seed": 120304,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing beside the floor-to-ceiling window of a Miami hotel suite, seen from the side in three-quarter view, one hand resting on the glass, looking out over the city with a thoughtful expression. Framed from head to heels with the room around her. She wears a fitted black sleeveless evening mini dress, small gold earrings, black pointed heels and a small black leather handbag with a gold chain. Blue dusk sky, lit towers and a strip of bay outside, a faint reflection of her and a lamp in the glass. A beige armchair in the foreground corner. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P03_05",
+   "post": 3,
+   "slug": "03_hotel",
+   "shot": 5,
+   "seed": 120305,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A candid close-up of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, in the entrance of a hotel suite just before leaving, a small black leather handbag with a gold chain over her shoulder. She has turned to the friend with the phone and gives a playful half-smile with one eyebrow slightly raised. She wears a fitted black sleeveless evening dress and small gold earrings, soft evening makeup. Beige wall and a warm lamp glow behind her, blue dusk window far back. Head and shoulders, slightly off-centre, eye level. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_01",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 1,
+   "seed": 120401,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing barefoot on the pale stone deck beside a resort swimming pool. Her whole figure is in the frame from the top of her head to her feet, with space above and below. She stands relaxed with one knee softly bent, tortoiseshell sunglasses pushed up on her head, a hand resting on her hip, looking at the camera with an easy closed-mouth smile. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings. Turquoise water, tall palms, cream umbrellas and white sun loungers behind her. Clear afternoon sun from the left. Taken by a friend about four metres away, slightly off-centre. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_02",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 2,
+   "seed": 120402,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting on the pale stone edge of a resort pool with her lower legs in the turquoise water, hands resting on the edge beside her, leaning back a little. She wears tortoiseshell sunglasses and looks away across the pool with a relaxed smile, dry hair over her shoulders. Her whole seated figure is visible with ripples around her calves. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings. Palms, cream umbrellas and white loungers behind. Bright afternoon sun, caustic light patterns on the pool floor. Taken from the side at sitting height. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_03",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 3,
+   "seed": 120403,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph taken from the pool deck, looking down at the stone steps of a resort swimming pool. Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, is descending the steps into turquoise water that reaches her knees, one hand holding the chrome handrail, looking down at her footing with a small concentrated smile, dry hair falling forward. Her whole figure is visible from above at a moderate angle. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings. Clear water with ripples and refracted steps, pale stone edge, the corner of a cream umbrella. Bright afternoon sun, crisp shadow on the steps. Casual photo taken with a recent flagship phone, 0.5x ultrawide camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_04",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 4,
+   "seed": 120404,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing waist-deep in a turquoise resort pool, hands trailing on the surface, facing the camera with a calm direct look and lips softly closed. The waterline sits at her waist, with ripples around her and her lower body softly refracted under the surface. The ends of her hair are wet, the rest is dry. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings. Palms, cream umbrellas and white loungers along the pale stone deck behind. Afternoon sun with bright reflections on the water. Taken from the pool edge, a little above eye level, off-centre. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_05",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 5,
+   "seed": 120405,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A casual selfie in a resort swimming pool of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, her arm reaching to the edge of the frame, no phone visible. Her dark hair is damp and slicked back from her forehead with a few wet strands on her cheeks, water droplets on her face and shoulders. She smiles with her teeth showing, one eye slightly squinting in the sun. Head and shoulders above turquoise water, burgundy bikini straps, small gold earrings. Palms and a cream umbrella behind. Bright afternoon sun, slightly tilted frame. Casual photo taken with a recent flagship phone, front camera at arm's length, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_06",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 6,
+   "seed": 120406,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, climbing out of a resort pool up the stone steps, one hand on the chrome handrail, one foot already on the pale deck. Her hair is soaking wet and hangs in dark strands down her back and shoulders, water runs down her arms and legs and drips onto the stone. She looks to the side, laughing lightly. Her complete figure from head to feet is in the frame. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings, the fabric wet and darker. Turquoise water, palms, cream umbrellas and white loungers behind. Afternoon sun from the left. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P04_07",
+   "post": 4,
+   "slug": "04_poolside",
+   "shot": 7,
+   "seed": 120407,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A relaxed smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, lying back on a white sun lounger under the edge of a cream umbrella after a swim, one knee raised, one arm resting above her head, eyes closed in the warm light with a peaceful expression. Her damp dark hair spreads on the lounger. Tortoiseshell sunglasses and a crumpled white towel lie beside her. Her whole figure is in the frame, seen from the side at standing height. She wears a matching burgundy two-piece bikini with a supportive top and classic-cut bottoms and small gold earrings. Pale stone deck and turquoise pool behind, palms. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_01",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 1,
+   "seed": 120501,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length gym mirror selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing in front of the wall mirror of a boutique fitness studio with an oak floor. The reflection shows her from the top of her head to her white training shoes. She holds a black phone with a plain back at chest height in one hand, her face fully visible, with a small confident closed-mouth smile, the other arm relaxed. She wears a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free. Tall windows with daylight on the left, two Pilates reformers and rolled mats behind her. Casual photo taken with a recent flagship phone, main rear camera through the mirror, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_02",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 2,
+   "seed": 120502,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A natural smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, warming up on a grey mat on the oak floor of a bright fitness studio. She sits with one leg extended and the other folded in, reaching both hands toward her extended foot in a simple hamstring stretch, looking down at her foot, breathing out calmly. Her whole body is in the frame, seen from the side. She wears a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free. Large mirrors and tall windows behind her, soft daylight. Taken from low sitting height. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_03",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 3,
+   "seed": 120503,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing in side view in a bright fitness studio, holding a matte white water bottle at waist height, looking ahead with a relaxed neutral expression. Her whole figure from ponytail to white training shoes is in the frame. She wears a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free. Oak floor, white wall, a large mirror and a Pilates reformer behind her. Even daylight from tall windows. Taken at chest height from about four metres, slightly off-centre. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_04",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 4,
+   "seed": 120504,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting upright on the padded carriage of a Pilates reformer between exercises, both feet on the oak floor, forearms resting on her thighs, turned toward someone off camera with an amused smile. Her whole seated figure is visible with the reformer's wooden frame, springs and straps. She wears a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free. Mirrors and tall windows behind. Soft daylight from the left. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_05",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 5,
+   "seed": 120505,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A candid post-workout smartphone portrait of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, in a bright fitness studio, hair tied in a loose ponytail with a few damp strands at her temples. Her cheeks are slightly flushed with a light sheen of sweat on her forehead and collarbones. She looks at the camera, a little out of breath, with a tired happy smile. She wears a charcoal-grey fitted sports top. Head and shoulders, oak floor and mirrors out of focus behind her, daylight from the left. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P05_06",
+   "post": 5,
+   "slug": "05_fitness",
+   "shot": 6,
+   "seed": 120506,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, leaving a boutique fitness studio through a glass door, mid-step, a black gym bag over one shoulder, glancing back at the camera with a quick grin. Her whole figure from ponytail to white training shoes is visible. She wears a matching charcoal-grey fitted sports top and high-waisted leggings with white training shoes, her hair tied in a loose ponytail with her curtain bangs free. Oak floor and daylight behind her, plain white entrance wall. Taken from about three metres at chest height, slightly tilted. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_01",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 1,
+   "seed": 120601,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length golden-hour smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing barefoot on wet sand near the shoreline on the California coast. Her whole figure is in the frame from the top of her head to her feet, with space above and below. She stands in a relaxed three-quarter pose, arms loose, looking at the camera with a soft smile. She wears a matching opaque white two-piece bikini with a supportive top and classic-cut bottoms and a delicate gold necklace. Low warm sun from the left lights her side, the calm ocean glows and distant cliffs stand on the right in light haze. Long soft shadow on the sand. Taken from about four metres at chest height. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_02",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 2,
+   "seed": 120602,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A wide California coastline at sunset: a broad pale beach, softly lit ocean, thin waves, distant hazy cliffs on the right and a large pale orange sky. In the left part of the frame, about half the height of the picture, Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, stands barefoot facing the setting sun, seen from the side and slightly behind, arms relaxed, her whole figure and long shadow visible. She wears a matching opaque white two-piece bikini. Natural warm evening light with a slightly bright sky near the sun. Casual photo taken with a recent flagship phone, 0.5x ultrawide camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_03",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 3,
+   "seed": 120603,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid side-view smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, walking along the shoreline of a California beach at sunset, mid-stride at the water's edge, looking ahead with a faint smile, hair lifted by the wind. Her whole figure from head to bare feet is in the frame, with room in front of her. She wears a matching opaque white two-piece bikini with a supportive top and classic-cut bottoms and a delicate gold necklace. Glowing ocean behind her, thin foam, distant cliffs, warm low light and wet sand reflections. Slight handheld blur in the moving foot. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_04",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 4,
+   "seed": 120604,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A wide environmental sunset photograph on a California beach. Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, stands several metres away with her back to the camera, facing the ocean, and turns her head to look back over her shoulder with a gentle closed-mouth smile. Her complete figure from head to bare feet is small in the scene, a little more than half the picture height. She wears a matching opaque white two-piece bikini with a supportive top and classic-cut bottoms and a delicate gold necklace. Softly glowing water, pale sand, cliffs on the right and warm rim light in her hair. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_05",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 5,
+   "seed": 120605,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A quiet smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting on pale sand with her knees drawn up and her arms loosely around them, watching the sunset with a peaceful thoughtful expression. She is seen from the side, whole seated figure visible, placed right of centre with open beach and glowing ocean on the left. She wears a matching opaque white two-piece bikini with a supportive top and classic-cut bottoms and a delicate gold necklace. Distant cliffs, warm low sun on her face, footprints in the sand. Taken from sitting height nearby. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P06_06",
+   "post": 6,
+   "slug": "06_sunset_beach",
+   "shot": 6,
+   "seed": 120606,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A close handheld selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, on a California beach in the last warm sunlight, her arm at the edge of the frame, no phone visible. Loose hair blows across part of her forehead. Her eyes are gently closed toward the sun and she has a calm, happy closed-mouth smile. White bikini straps and a delicate gold necklace. The glowing ocean and hazy cliffs are behind her, the horizon slightly tilted. Warm natural light on her face without orange skin. Casual photo taken with a recent flagship phone, front camera at arm's length, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_01",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 1,
+   "seed": 120701,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length street-style smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing on a Manhattan sidewalk beside a pale stone building. Her whole outfit is in the frame from the top of her head to her black ankle boots, with pavement below. She stands confidently with one hand in her jeans pocket and faces the camera with a composed neutral expression, her sunglasses pushed up on her head. She wears a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses. Parked cars and a few pedestrians down the street. Soft sun from the right. Taken from about four metres, slightly low. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_02",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 2,
+   "seed": 120702,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, crossing a Manhattan pedestrian crossing in mid-stride, looking to the side at the traffic with parted lips, hair swinging. Her whole figure from head to ankle boots is visible, left of centre. She wears a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses, sunglasses on. White painted crossing stripes, a stopped yellow taxi, stone buildings and other pedestrians in the background. Soft afternoon daylight, slight motion blur in passers-by. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_03",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 3,
+   "seed": 120703,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, on a Manhattan sidewalk, seen from behind at three-quarter angle and looking back over one shoulder toward the camera with a playful soft smile. Framed from the top of her head to her knees. She wears a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses, the sunglasses in her hand. Stone facades and a row of parked cars recede behind her. Soft sun on her hair from the right. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_04",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 4,
+   "seed": 120704,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, seated at a small round metal table outside a Manhattan café, legs crossed, one hand around a white coffee cup, looking down at the cup with a quiet smile. Her whole seated figure including black ankle boots is visible. She wears a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses, sunglasses folded on the table. Plain café window, stone wall, potted plant and a passing pedestrian. Soft daylight. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_05",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 5,
+   "seed": 120705,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A close smartphone portrait of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, on a Manhattan street, lowering black-framed sunglasses slightly with one hand so that her green-hazel eyes look over the top of them at the camera, lips closed with a hint of amusement. She wears a cropped brown leather jacket over a white fitted top and small gold hoop earrings. Stone buildings and parked cars soft behind her. Gentle sun from the right. Head and shoulders, a little off-centre. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P07_06",
+   "post": 7,
+   "slug": "07_street_fashion",
+   "shot": 6,
+   "seed": 120706,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, beside a plain shop window on a Manhattan street, caught laughing with her mouth open and one hand lifted near her chest, looking at someone beside the camera. Framed from the top of her head to mid-thigh. She wears a cropped brown leather jacket over a white fitted top, dark denim jeans, black leather ankle boots and black-framed sunglasses, sunglasses pushed up on her head. Soft street reflections in the glass, a stone doorway, parked cars. Afternoon daylight, slightly tilted frame. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P08_01",
+   "post": 8,
+   "slug": "08_dinner",
+   "shot": 1,
+   "seed": 120801,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A direct-flash smartphone portrait of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, seated at a dark wooden dinner table in a dim restaurant. The phone flash is the main light: bright on her face and shoulders, a hard small shadow behind her and a dark room beyond. She looks into the lens with a soft closed-mouth smile, chin resting on the back of her hand. She wears an elegant wine-red dress with thin straps, a delicate gold necklace and small gold drop earrings. A wine glass, a small warm lamp and a dark green banquette. Taken from across the table. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P08_02",
+   "post": 8,
+   "slug": "08_dinner",
+   "shot": 2,
+   "seed": 120802,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length evening smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing outside the dark stone entrance of an upscale restaurant. Her whole figure is in the frame from the top of her head to her black heels on the pavement. She holds a small black clutch with both hands in front of her and looks slightly to the side with a relaxed neutral expression. She wears an elegant fitted wine-red midi dress with thin straps, a delicate gold necklace, small gold drop earrings and black heels. Warm light from the doorway and a wall lamp, small potted trees, dark street beyond. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P08_03",
+   "post": 8,
+   "slug": "08_dinner",
+   "shot": 3,
+   "seed": 120803,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, seated at a dark wooden restaurant table, laughing with her teeth showing and looking toward someone sitting across the table outside the frame, one hand touching her necklace. Waist up. She wears an elegant fitted wine-red dress with thin straps, a delicate gold necklace and small gold drop earrings. Wine glasses, plates, a small warm lamp and a dark green banquette, blurred diners far behind. Soft warm lamp light, slight noise in the shadows. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P08_04",
+   "post": 8,
+   "slug": "08_dinner",
+   "shot": 4,
+   "seed": 120804,
+   "strength": 0.96,
+   "character": false,
+   "prompt": "A smartphone photograph of a dinner table seen from the diner's seat, looking down at a gentle angle. A plate of seared salmon with greens, a small bread plate, silver cutlery, a linen napkin and a small warm table lamp on dark wood. A woman's hand with short nails in sheer nude polish and one thin gold ring holds the stem of a glass of red wine on the right. No face in the picture. Warm low restaurant light, soft shadows, slight noise. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P08_05",
+   "post": 8,
+   "slug": "08_dinner",
+   "shot": 5,
+   "seed": 120805,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A nighttime direct-flash smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, on a quiet city sidewalk after dinner, framed from the top of her head to her knees. The flash lights her brightly against a dark street with small blurred lights. She turns toward the camera mid-step with a playful grin, hair moving, a small black clutch in one hand. She wears an elegant fitted wine-red midi dress with thin straps, a delicate gold necklace, small gold drop earrings and black heels. Dark stone wall, a parked car with flash glints on its paint. Slightly tilted, spontaneous framing. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_01",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 1,
+   "seed": 120901,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A sleepy morning selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, beside a bedroom window, her arm at the edge of the frame, no phone visible. Her loose hair is slightly messy and she looks at the lens with a drowsy small smile, lips closed. She wears a cream ribbed short-sleeve lounge top. Rumpled white bedding and a cream curtain behind her. Soft daylight from the left on her bare, natural face. Head and shoulders, slightly tilted. Casual photo taken with a recent flagship phone, front camera at arm's length, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_02",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 2,
+   "seed": 120902,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, making coffee at the counter of a small white apartment kitchen, pouring from a glass coffee pot into a speckled cream mug, looking down at the cup with a relaxed neutral expression. Framed from the top of her head to mid-thigh, seen from a three-quarter side view. She wears a matching cream ribbed short-sleeve lounge top and comfortable fitted cream lounge shorts, barefoot, no jewellery. A few everyday things on the counter: a bowl of lemons, a folded dish towel, a wooden board. Soft morning daylight from the left. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_03",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 3,
+   "seed": 120903,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting cross-legged on a linen sofa in a bright apartment, hands loosely around a speckled cream mug in her lap, looking at the camera with a warm soft smile. Her whole seated figure is visible. She wears a matching cream ribbed short-sleeve lounge top and comfortable fitted cream lounge shorts, barefoot, no jewellery. A crumpled beige throw, two cushions, an oak side table with a small stack of plain books and a plant. Soft morning daylight from the left window. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_04",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 4,
+   "seed": 120904,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A quiet candid photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, sitting on the floor against a cushion beside a tall apartment window, reading a hardcover book with a plain cover held open on her raised knees, eyes lowered to the page, lips relaxed. Her whole figure including bare feet is in the frame. She wears a matching cream ribbed short-sleeve lounge top and comfortable fitted cream lounge shorts, barefoot, no jewellery. Cream curtains, oak floor, a speckled cream mug beside her. Soft daylight falls across the pages and her hair. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_05",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 5,
+   "seed": 120905,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A casual full-length mirror photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, in her apartment hallway, standing barefoot in front of a tall wooden-framed mirror. The reflection shows her from the top of her head to her bare feet on the oak floor. She holds a black phone with a plain back at chest height, face fully visible, head slightly tilted, with a playful sideways smile. She wears a matching cream ribbed short-sleeve lounge top and comfortable fitted cream lounge shorts, barefoot, no jewellery. White wall, a coat on a hook, a laundry basket and a doorway with daylight behind her. Casual photo taken with a recent flagship phone, main rear camera through the mirror, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P09_06",
+   "post": 9,
+   "slug": "09_sunday",
+   "shot": 6,
+   "seed": 120906,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, leaning against a white kitchen counter, holding a speckled cream coffee mug near her shoulder and laughing freely with her eyes almost closed and teeth showing. Framed waist up. She wears a matching cream ribbed short-sleeve lounge top and lounge shorts. Morning daylight from the left, a bowl of lemons and a plant behind her, slightly tilted frame. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_01",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 1,
+   "seed": 121001,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length winter smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing on a snowy street in Aspen village. Her whole outfit is in the frame from the top of her white beanie to her brown snow boots in the snow. She stands relaxed with her hands in her coat pockets, looking at the camera with a soft closed-mouth smile. She wears a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie. Timber lodges with snow on the roofs and a snow-covered mountain behind. Bright soft winter daylight. Taken from about four metres at chest height, slightly off-centre. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_02",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 2,
+   "seed": 121002,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, walking along a snow-packed street in Aspen village, mid-step, looking off to the side at the lodges with a curious open expression, coat moving. Her whole figure from beanie to boots is visible, left of centre. She wears a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie. Timber shopfronts with warm windows, snowbanks, two distant pedestrians and mountains at the end of the street. Soft winter light. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_03",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 3,
+   "seed": 121003,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, outside a timber mountain café in Aspen, holding a white paper cup of hot chocolate with both bare hands near her chin, a little steam rising, eyes lowered to the cup, smiling faintly. Framed waist up. She wears a cream fitted turtleneck, an open beige wool winter coat and a white knitted beanie. Snow on a wooden railing, warm window light behind her, soft daylight on her face. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_04",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 4,
+   "seed": 121004,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A close winter smartphone portrait of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, in Aspen, her cheeks and the tip of her nose naturally flushed from the cold. She looks directly at the camera with a calm neutral expression, lips slightly parted. Loose dark waves fall below a white knitted beanie onto a cream turtleneck and beige wool coat collar. Snowy timber lodges soft behind her. Even bright winter daylight. Head and shoulders. Casual photo taken with a recent flagship phone, 2x camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_05",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 5,
+   "seed": 121005,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, standing at the wooden railing of a lodge balcony in Aspen, seen from behind at three-quarter angle, hands on the snowy rail, looking toward the snow-covered mountains, her face partly in profile and peaceful. Framed from head to boots with the wide view beyond. She wears a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie. Snowy pine forest and bright peaks, soft winter sun. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_06",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 6,
+   "seed": 121006,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, on a snowy Aspen street as light snow falls, laughing with her teeth showing and one bare hand held out to catch flakes, looking up. Framed from the top of her beanie to mid-thigh. She wears a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie. Small snowflakes on her beanie, coat and hair, some blurred flakes close to the lens. Timber lodges with warm windows behind. Soft overcast winter light. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P10_07",
+   "post": 10,
+   "slug": "10_aspen",
+   "shot": 7,
+   "seed": 121007,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A wide winter landscape near Aspen: high snow-covered mountains, dark pine forest, a broad untouched snowfield and a big pale blue sky. In the lower right part of the frame, about one third of the picture height, Q1r4V4l3n, a 25-year-old American woman with long wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy hourglass figure, stands in the snow facing the camera with her arms slightly open and a happy smile, her whole figure visible. She wears a cream fitted turtleneck, black thermal leggings, an open beige wool winter coat, brown leather snow boots and a white knitted beanie. Clear cold light, soft blue shadows on the snow. Casual photo taken with a recent flagship phone, 0.5x ultrawide camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_01",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 1,
+   "seed": 121101,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A full-length direct-flash smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, at the entrance of an upscale Miami nightclub at night. Her whole figure is in the frame from the top of her head to her silver heels on the dark pavement. The flash lights her brightly against a dark doorway with a violet glow. She stands with one hand on her hip and the handbag in the other, looking at the camera with a confident closed-mouth smile. She wears a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag. A velvet rope and a few blurred people farther back. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_02",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 2,
+   "seed": 121102,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A nightclub bathroom mirror selfie of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, standing in front of a large full-height mirror. The reflection shows her complete outfit from the top of her head to her silver heels on dark tiles. She holds a black phone with a plain back at chest height, her face fully visible, lips slightly pursed in a playful expression. She wears a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag, the bag on her shoulder. Black marble walls, a sink edge and a strip of violet and red light. Casual photo taken with a recent flagship phone, main rear camera through the mirror, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_03",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 3,
+   "seed": 121103,
+   "strength": 0.8,
+   "character": true,
+   "prompt": "A spontaneous direct-flash smartphone close-up of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs and a naturally curvy figure, in a dark nightclub, laughing hard with her eyes nearly closed and teeth showing, hair falling across one cheek. The flash is the main light: bright skin highlights, a dark background with violet and red spots. She wears a fitted black satin dress with thin straps and silver hoop earrings. Blurred dancers far behind. Slightly tilted, close framing. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_04",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 4,
+   "seed": 121104,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, dancing in an upscale Miami nightclub, caught mid-movement with one arm raised and her hair swinging, eyes lowered and a carefree smile. Framed from the top of her head to her knees. She wears a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag. She is lit by phone flash and sharp, while the crowd and the DJ booth far behind her are dark, out of focus and streaked by slight motion blur in violet and red light. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_05",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 5,
+   "seed": 121105,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, seated in a dark leather lounge booth in a Miami nightclub, holding a short glass with ice and lime, legs crossed, looking away to the side with a relaxed neutral expression. Her whole seated figure with silver heels is visible. She wears a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag, the bag beside her. Low reflective black table, violet and red light on one side of her face, a blurred crowd and DJ booth in the distance. Slight noise in the shadows. Casual photo taken with a recent flagship phone, main rear camera, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  },
+  {
+   "id": "P11_06",
+   "post": 11,
+   "slug": "11_nightclub",
+   "shot": 6,
+   "seed": 121106,
+   "strength": 0.96,
+   "character": true,
+   "prompt": "A late-night candid smartphone photograph of Q1r4V4l3n, a 25-year-old American woman with green-hazel eyes, naturally wavy dark chocolate brown hair, soft curtain bangs, a naturally curvy hourglass figure, full rounded bust, defined slim waist, wide rounded hips and proportionately balanced thighs, outside a Miami venue, walking slowly and looking back toward the camera with a tired happy smile, hair a little messy, her handbag strap in one hand. Framed from the top of her head to her knees. She wears a fitted black satin party dress with thin straps, silver hoop earrings, silver heels and a small black handbag. Direct flash on her, with blurred city lights, palm silhouettes and wet dark pavement behind. Slightly off-centre. Casual photo taken with a recent flagship phone, main rear camera with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
+  }
+ ]
+}
