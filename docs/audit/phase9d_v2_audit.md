@@ -10,7 +10,7 @@ One reviewer's visual judgement (Claude), one seed per reference. Judged against
 | 06 | pose 0.40 | PASS | PASS | PASS | PASS | PASS | PASS | Feet together, hand on hip, pool at upper left; she looks aside rather than down; legs foreshortened |
 | 08 | pose 0.40 | PASS | PASS | PASS | PASS | REVIEW | PASS | Hips visible and eye contact restored; camera tilt only slight, not about 15 degrees |
 | 11 | pose 0.40 | PASS | REVIEW | PASS | PASS | PASS | PASS | Barrier, car and pillar now match; body is no fuller than before |
-| 12 | text | PASS | PASS | PASS | REVIEW | FAIL | PASS | Wider with much more sky, hips partly visible, but she is still about twice the reference size; three-quarter face, not profile |
+| 12 | text | PASS | PASS | PASS | REVIEW | FAIL | PASS | Only slightly wider: hips partly visible, sun and lake placed better, but her head is about twice the reference size and she fills about 74 % of the frame height (reference 51 %, before 77 %); three-quarter face, not profile |
 
 - **Agreed changes:** 04 regular-cut grey bikini bottoms, both feet down; 06, 08, 12 regular-cut bottoms; 11 arm relaxed.
 - **04 was also run text-only** (not in the owner's list): its skeleton contains the lifted leg that was dropped.
