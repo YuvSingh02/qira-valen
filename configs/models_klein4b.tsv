@@ -1,0 +1,4 @@
+# hf_repo	path_in_repo	models_subdir	expected_bytes   (all Apache 2.0)
+black-forest-labs/FLUX.2-klein-4B	flux-2-klein-4b.safetensors	diffusion_models	7751105712
+Comfy-Org/flux2-klein-4B	split_files/text_encoders/qwen_3_4b.safetensors	text_encoders	8044982048
+Comfy-Org/flux2-klein-4B	split_files/vae/flux2-vae.safetensors	vae	336211292
