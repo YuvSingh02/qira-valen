@@ -77,3 +77,4 @@
 - 2026-12-25: V1-guided face candidates for side and three-quarter, docs/audit/v2_face_candidates.md. Waiting for owner's choice and licence decision.
 - 2026-12-25: hairstyle and identity test done, docs/audit/v2_hairstyle_test.md. Side and three-quarter Candidate 2 provisionally selected. Gate: owner's approval.
 - 2026-12-25: hairstyle references refined (docs/audit/v2_hairstyle_references.md). Waiting for approval; no dataset or training started.
+- 2026-12-25: V2 dataset plan written (docs/audit/v2_dataset_plan.md). Gate: owner approval of the plan.
