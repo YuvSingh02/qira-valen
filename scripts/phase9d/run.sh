@@ -12,6 +12,13 @@ cp -r "$I/loras/." "$C/models/loras/"; mkdir -p "$C/input/acfs"; cp "$I"/skeleto
 "$PY" scripts/phase9d/prep.py build "$A" "$I/krea2_controlnet_pose.json" "$W/wf" | tee -a "$L/run.log"
 COMFY=$C PORT=8388 LOG=$L bash "$A/scripts/setup/start_comfyui.sh"; CL=$(ls -t "$L"/comfy_start_*.log | head -1)
 curl -s 127.0.0.1:8388/object_info | "$PY" -c "import json,sys;d=json.load(sys.stdin);m=[k for k in ('Krea2OstrisEditModelPatch','TextEncodeKrea2OstrisEdit','FluxKontextMultiReferenceLatentMethod','AutoCropFaces','ImageAddNoise') if k not in d];n=[x for x in d['LoraLoaderModelOnly']['input']['required']['lora_name'][0]];print('missing nodes',m,'| loras',n);sys.exit(bool(m))" | tee -a "$L/run.log"
+# Same editor preflight as F05's run_phase9d.sh (queues nothing). On a new install it also takes ComfyUI's one-time welcome pop-up, which otherwise covers the Run button.
+"$PW" "$A/scripts/validation/editor_prompt_check.py" --workflow "$W/wf/qira/P9DQ_01_c1000_s94001.json" --out "$L/preflight_text" | tail -1 | tee -a "$L/run.log" | grep -q EDITOR_PROMPT_OK || { say "STOP: editor text"; exit 1; }
+"$PW" "$A/scripts/validation/editor_prompt_check.py" --workflow "$W/wf/qira/P9DQ_03_c1000_s94003.json" --out "$L/preflight_pose" | tail -1 | tee -a "$L/run.log" || true   # known note: skeleton path not in the combo list
+"$PY" - "$L/preflight_pose/editor_prompt_check.json" <<'P'
+import json, sys
+p = json.load(open(sys.argv[1]))["problems"]; assert all(x[0] == "102" and "not in combo" in x[2] for x in p), p; print("EDITOR_POSE_OK")
+P
 nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,noheader,nounits -l 2 > "$L/vram.csv" & G=$!; trap 'kill $G 2>/dev/null || true' EXIT
 say "generation start"; "$PW" "$A/scripts/eval/run_ui_batch.py" --plan "$W/wf/plan.json" --evidence "$W/run" | tee -a "$L/run.log"; say "generation end"
 grep -iE "lora|patches|Requested to load|loaded (completely|partially)" "$CL" | sort | uniq -c > "$L/lora_log_lines.txt" || true
