@@ -6,10 +6,10 @@ A painted guide body fixes the proportions; the head, hair and neck of the twin 
 import hashlib, json, shutil, sys, time, urllib.request, uuid
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from scipy.interpolate import PchipInterpolator as Pch
 from scipy.ndimage import binary_dilation, gaussian_filter
-TWIN = "3693bcc401a435673d2232750ddf787aa33d5e7b336e4ba0f3ca97a7efc10e4a"; W, H, S, OX, OY, CX = 1216, 1712, .87, 138, 40, 612.
+S_ = .87; TWIN = "3693bcc401a435673d2232750ddf787aa33d5e7b336e4ba0f3ca97a7efc10e4a"; W, H, S, OX, OY, CX = 1216, 1712, .87, 138, 40, 612.
 SUIT = np.array([38., 74., 160.]); ss = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); yy = np.arange(H, dtype=float); Y, X = np.mgrid[0:H, 0:W].astype(float)
 prof = lambda k: Pch(*zip(*k), extrapolate=True)(np.clip(yy, k[0][0], k[-1][0]))[:, None]
 aa = lambda d: np.clip(d + .5, 0, 1)                                       # signed distance (px inside) to soft edge
@@ -140,3 +140,12 @@ if __name__ == "__main__":
             G = O / f"guide_{v}.png"; [gen(O / f"{v}_{n}.png", pr, [G, F], sd, st, G) for n, sd, st in (("A", 2612821, .97), ("B", 2612822, .97), ("C", 2612823, .98), ("D", 2612824, 1.0))]
             sh = Image.new("RGB", (4 * 608, 856)); [sh.paste(Image.open(O / f"{v}_{n}.png").resize((608, 856), Image.LANCZOS), (i * 608, 0)) for i, n in enumerate("ABCD")]; sh.save(O / f"{v}_variants.jpg", quality=90)
         print("VIEWS_DONE")
+    if cmd == "sheet":                                                          # sheet C5.png front side back
+        c5 = Image.open(sys.argv[4]).convert("RGB"); F = ImageFont.load_default(size=44); S = Image.new("RGB", (4 * W + 36, H + 70), (12, 12, 12)); d = ImageDraw.Draw(S)
+        base = Image.new("RGB", (W, H), (12, 12, 12)); base.paste(c5.resize((round(c5.width * S_), round(c5.height * S_)), Image.LANCZOS), (OX, OY)); res = {}
+        for i, (l, im) in enumerate((("ORIGINAL C5 (same scale)", base), *((n, Image.open(O / f"{p}.png").convert("RGB")) for n, p in zip(("FRONT", "SIDE", "BACK"), sys.argv[5:8])))):
+            d.text((i * (W + 12) + 12, 10), l, fill=(255, 210, 0), font=F); S.paste(im, (i * (W + 12), 70))
+        S.save(O / "sheet_C5_front_side_back.jpg", quality=88); fr = np.asarray(Image.open(O / f"{sys.argv[5]}.png").convert("RGB")).astype(int); q = np.rint(c).astype(int); face = np.s_[190:400, 520:690]
+        res = {"face_box_max_diff_vs_twin": int(np.abs(fr - q)[face].max()), "head_hair_max_diff_vs_twin": int(np.abs(fr - q)[K > .999].max()), "selected": sys.argv[5:8]}
+        for p, n in zip(sys.argv[5:8], ("front", "side", "back")): shutil.copy(O / f"{p}.png", O / f"QIRA_V2_candidate_{n}.png")
+        (O / "selection.json").write_text(json.dumps(res, indent=1)); print("SHEET_DONE", res)
