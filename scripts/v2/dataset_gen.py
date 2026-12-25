@@ -11,6 +11,9 @@ WHO = "the same 25-year-old woman"; FACE = " She looks 25: fresh young face, cle
 TALL, PORT = (960, 1344), (1024, 1280)
 # row: (hair, slot picture: H = head of the hairstyle reference or an angle, kind: B body / R rear / C close-up, text before the hair, text after the hair)
 R = {
+ "002": ("P", "PL", "B", "Side view photo from head to below the knees: {w} stands in strict left profile, nose pointing to the left edge, arms relaxed, serious calm look.", "Plain burgundy bikini. Beige studio backdrop, soft side light."),
+ "005": ("S", "R", "B", "Photo from head to below the knees, both knees visible: {w} stands on a sandy beach, body and head turned three-quarters to the right, hands on her hips, calm neutral face.", "Plain navy bikini. Overcast sky."),
+ "008": ("T", "H", "B", "Photo from head to below the knees, both knees visible: {w} stands beside a swimming pool, same wide hips as in the first image, facing the camera, arms relaxed, serious calm look.", "Plain olive bikini. Late golden sun, soft light on her face."),
  "001": ("W", "H", "B", "Photo from head to below the knees, both knees visible: {w}, facing the camera, relaxed, arms at her sides, calm neutral face.", "Plain black bikini. Light grey backdrop, soft window daylight."),
  "003": ("W", "PR", "B", "Photo from head to below the knees, both knees visible: {w} walking along the water, seen in right profile, face pointing right, soft smile.", "Plain emerald green bikini. Beach, golden hour."),
  "006": ("T", "H", "R", "Photo from behind, from head to below the knees: {w} stands with her back to the camera, face not visible, arms relaxed.", "Plain teal bikini, full-coverage bottoms. Beside a swimming pool, tree shade."),
