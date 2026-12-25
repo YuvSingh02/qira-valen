@@ -44,3 +44,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-26: ten dataset corrections: 31 attempts, 24.5 min generation, about USD 0.09 (idle time not included).
 
 - 2026-12-26: identity audit: no generation; the GPU instance stayed rented at about USD 0.23/h meanwhile.
+
+- 2026-12-26: hair-only edits: 15 generations with Klein 4B, about 2.5 min, about USD 0.01 (idle time not included).
