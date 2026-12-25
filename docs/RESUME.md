@@ -57,5 +57,5 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 
 - 39 images (13 private references x checkpoints 1000, 1250, 1500 at 0.80 + Elusarca 0.60) on a new RTX 5070 Ti, instance 67897633. Report: `docs/audit/phase9d_recreation_audit.md`. **1500 is narrowly best; the checkpoints are very close.**
 - To repeat on a new box: `setup_qira_krea.sh`, then `scripts/phase9d/chain.sh` (fetches and verifies inputs, runs, proves, builds sheets). It stops if results already exist.
-- Backup: private HF `evaluation/phase9d_recreation/`. The sheets contain private references: never publish them.
+- Backup: private HF `evaluation/phase9d_recreation/`, 249 files re-downloaded and sha256-verified, 0 bad. The sheets contain private references: never publish them.
 - Instance 67897633 is running and billed until the owner stops it. Training is still paused at 1500. **Next gate: owner review.**
