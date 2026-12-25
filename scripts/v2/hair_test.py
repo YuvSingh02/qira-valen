@@ -10,7 +10,7 @@ import masters as M
 from masters import rgb, lum, over, poly, person, png, ss, X, Y, W, H
 cmd, FP, PP, O = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]); O.mkdir(parents=True, exist_ok=True); F, P = rgb(FP), rgb(PP); BOX, SIZE = (376, 0, 856, 720), (960, 1440)
 # protected inner face: visible skin, brows, eyes, nose, lips, cheeks, jaw, chin of the master
-FACE = [(600, 168), (627, 168), (633, 182), (638, 198), (645, 212), (651, 219), (660, 222), (669, 228), (682, 237), (692, 250), (697, 265), (697, 285), (693, 305), (688, 325), (678, 345), (664, 362), (654, 373), (640, 384), (620, 388), (600, 385), (583, 377), (566, 366), (552, 352), (542, 335), (535, 315), (531, 298), (528, 275), (527, 264), (537, 249), (547, 238), (557, 228), (567, 222), (580, 219), (588, 211), (591, 198), (595, 182)]
+FACE = [(603, 203), (626, 203), (636, 208), (645, 214), (651, 219), (660, 222), (669, 228), (682, 237), (692, 250), (697, 265), (697, 285), (693, 305), (688, 325), (678, 345), (664, 362), (654, 373), (640, 384), (620, 388), (600, 385), (583, 377), (566, 366), (552, 352), (542, 335), (535, 315), (531, 298), (528, 275), (527, 264), (537, 249), (547, 238), (557, 228), (567, 222), (580, 219), (590, 212)]
 PROT = binary_erosion(poly(FACE, .1) > .5, iterations=1)
 HULL = [(640, 50), (560, 50), (478, 92), (430, 158), (404, 228), (394, 300), (380, 380), (378, 456), (392, 520), (384, 570), (396, 614), (440, 634), (502, 634), (546, 592), (566, 560), (578, 480), (588, 430), (592, 394), (604, 389), (636, 389), (648, 392), (646, 425), (650, 500), (660, 545), (690, 590), (714, 626), (760, 634), (802, 650), (816, 604), (838, 592), (846, 520), (855, 484), (855, 330), (836, 220), (780, 118), (700, 62)]
 HAIRLINE = [(613, 141), (646, 146), (670, 160), (683, 182), (687, 206), (693, 226), (697, 246), (697, 268), (640, 262), (580, 262), (528, 268), (529, 246), (533, 226), (539, 206), (543, 182), (556, 160), (580, 146)]
@@ -20,6 +20,7 @@ def nb(v, w, s): return gaussian_filter(v * w[..., None], (s, s, 0)) / np.maximu
 SK = nb(F, wsk, 14); far = gaussian_filter(wsk, 14) < .02; SK = np.where(far[..., None], nb(F, wsk, 45), SK); fc = F[165:205, 598:628].mean((0, 1))
 def wave(seed, sx, sy, a): n = gaussian_filter(np.random.default_rng(seed).normal(0, 1, (H, W)), (sy, sx)); return (1 + a * n / n.std())[..., None]
 HC = np.array([46., 36., 31.])
+BODY = poly([(566, 360), (563, 400), (561, 426), (546, 446), (502, 459), (446, 465), (398, 481), (380, 500), (376, 504), (376, 720), (856, 720), (856, 497), (850, 492), (828, 471), (800, 461), (728, 454), (680, 444), (665, 426), (662, 400), (662, 360)], 1.5)
 def undressed():
     """master with the hair removed by hand-painted guide: wall, neck, shoulders, straps, ears, forehead"""
     h = poly(HULL, 1); g = over(F, h, P); body = poly([(566, 360), (563, 400), (561, 426), (546, 446), (502, 459), (446, 465), (398, 481), (380, 500), (380, 660), (850, 660), (850, 492), (828, 471), (800, 461), (728, 454), (680, 444), (665, 426), (662, 400), (662, 360)], 2); g = over(g, h * body, SK)
@@ -50,6 +51,7 @@ TXT = {2: "Her hair is long, perfectly straight, sleek dark brown, with a clean 
        4: "Her dark brown hair is in a casual messy bun on top of the head, loosely twisted, with a few thin loose strands beside the ears. No bangs. The whole forehead and natural hairline are visible.",
        5: "Her dark brown hair is soaking wet and combed straight back flat against the head, glossy wet strands with comb lines, falling behind the neck. No bangs. The whole forehead and natural hairline are visible, both ears are visible."}
 END = " Natural hairline with fine baby hairs, bare natural skin with real pores, no smoothing, no make-up change." + M.PHOTO
+isk0 = lambda v: gaussian_filter(((v[..., 0] - v[..., 2] > 12) & (lum(v) > 84)).astype(float), 2) > .55
 def membrane(r, m):
     """tone of NEW skin is bent to meet the untouched skin at every shared border (Laplace interpolation); untouched pixels never move"""
     isk = lambda v: (v[..., 0] - v[..., 2] > 12) & (lum(v) > 84) & (v[..., 2] - v[..., 0] < 0); new = binary_erosion((m > .5) & isk(gaussian_filter(r, (1, 1, 0))) & (Y > 120), iterations=1); old = (m <= 0) & isk(gaussian_filter(F, (1, 1, 0))) & (Y < 716) & (X > 372) & (X < 860)
@@ -59,8 +61,9 @@ def membrane(r, m):
     C = np.zeros((H, W, 3)); C[100:720, 372:862] = cv2.resize(c.astype(np.float32), (490, 620), interpolation=cv2.INTER_LINEAR); wt = gaussian_filter(new.astype(float), 1.2) * (m > 0); return r + C * wt[..., None]
 def fin(p, m):
     """skin tone met at the borders, wall = shared plate, invented moles removed, grain matched, untouched pixels written back exactly"""
-    r = membrane(rgb(p), m); wl = nb(P, np.ones((H, W)), 3); L = lum(r); al = np.clip((lum(wl) - L - 10) / 48, 0, 1); per = binary_erosion(person(r), iterations=2); al = np.maximum(al * (edt(~person(r)) < 40), gaussian_filter(per.astype(float), .8)); al = np.where((r[..., 0] - r[..., 2] > 16) & person(r), 1, al); r = over(r, (1 - al) * (m > 0), P)
-    isk = (r[..., 0] - r[..., 2] > 14) & (lum(gaussian_filter(r, (2, 2, 0))) > 95) & (m > .5); zone = binary_erosion(isk, iterations=6); b = cv2.morphologyEx(np.clip(gaussian_filter(lum(r), .8), 0, 255).astype(np.uint8), cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); z = binary_dilation((b > 9) & zone & (Y > 392), iterations=2); r = cv2.inpaint(np.clip(r, 0, 255).astype(np.uint8), (z * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float)
+    r = membrane(rgb(p), m); wl = nb(P, np.ones((H, W)), 3); L = lum(r); al = np.clip((lum(wl) - L - 10) / 48, 0, 1); per = binary_erosion(person(r), iterations=2); al = np.maximum(al * (edt(~person(r)) < 40), gaussian_filter(per.astype(float), .8)); al = np.where((r[..., 0] - r[..., 2] > 16) & person(r), 1, al); al = np.maximum(al, BODY * (Y > 440)); r = over(r, (1 - al) * (m > 0), P)
+    isk = (r[..., 0] - r[..., 2] > 14) & (lum(gaussian_filter(r, (2, 2, 0))) > 95) & (m > .5); zone = binary_erosion(isk, iterations=6); b = cv2.morphologyEx(np.clip(gaussian_filter(lum(r), .8), 0, 255).astype(np.uint8), cv2.MORPH_BLACKHAT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); z = binary_dilation((b > 6.5) & zone & ((Y > 392) | ((Y < 205) & (Y > 150))), iterations=2); r = cv2.inpaint(np.clip(r, 0, 255).astype(np.uint8), (z * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float)
+    seam = (m > 0) & (edt(m > 0) < 5.5) & isk0(r) & isk0(F) ; r[m <= 0] = F[m <= 0]; r = cv2.inpaint(np.clip(r, 0, 255).astype(np.uint8), (seam * 255).astype(np.uint8), 4, cv2.INPAINT_TELEA).astype(float)      # heal the seam on the edited side only
     n = np.random.default_rng(12).normal(0, 1, (H, W)); n = gaussian_filter(n, .55); n -= gaussian_filter(n, 1.2); r = r + (n / n.std() * 1.9 * m * person(r))[..., None]; r[m <= 0] = F[m <= 0]; r[PROT] = F[PROT]; png(r, p.with_name(p.stem + "_f.png")); return r
 def sheet(ps, out): S = Image.new("RGB", (len(ps) * 484, 720)); [S.paste(Image.open(q).convert("RGB").crop(BOX), (i * 484, 0)) for i, q in enumerate(ps)]; S.save(out, quality=90)
 if __name__ == "__main__":
@@ -68,5 +71,5 @@ if __name__ == "__main__":
         for n in (2, 3, 4, 5): g, m = style(n); png(g, O / f"g{n}.png"); png(m * 255., O / f"m{n}.png")
     if cmd == "base":
         g, m = style(3); ps = []
-        for i, (sd, t) in enumerate(((2613211, .975), (2613212, .98), (2613213, .98), (2613214, .985), (2613215, .985))): p = O / f"s3_base{'abcde'[i]}.png"; M.crop_gen(p, F, g, m, BOX, [], BASE + TXT[3] + END, sd, t, SIZE); fin(p, m); ps.append(p.with_name(p.stem + "_f.png"))
+        for i, (sd, t) in enumerate(((2613212, .98), (2613215, .985), (2613221, .98), (2613222, .985), (2613223, .98))): p = O / f"s3_base{'abcde'[i]}.png"; M.crop_gen(p, F, g, m, BOX, [], BASE + TXT[3] + END, sd, t, SIZE); fin(p, m); ps.append(p.with_name(p.stem + "_f.png"))
         sheet(ps, O / "round_base.jpg"); print("BASE_DONE")
