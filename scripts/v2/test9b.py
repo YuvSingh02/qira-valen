@@ -19,6 +19,8 @@ OVER = {2: {
  "005": "The same 25-year-old woman stands on a sandy beach, head-to-knees photo, camera a few steps back. Body and head turned three-quarters to the right, both eyes visible, arms relaxed, calm neutral face. Long straight dark brown hair, middle part, no bangs. Plain blue bikini. Soft overcast light." + YOUNG,
  "008": "The same 25-year-old woman stands beside a swimming pool, head-to-knees photo, facing the camera. Both arms hang relaxed at her sides, calm neutral face. Wet slicked-back dark hair, bare forehead. Plain blue bikini. Soft even daylight on her face, garden behind the pool." + YOUNG,
  "036": "The same 25-year-old woman leans against a brick wall on a city street at night, head-to-knees photo. Head turned three-quarters to the right, both eyes visible, serious look. Long straight dark brown hair, middle part, no bangs. Black leather jacket, black t-shirt, dark jeans. Phone flash, neutral colours." + YOUNG}}                      # round -> scene -> changed text
+SLOT[3] = SLOT[2]
+OVER[3] = {**OVER[2], "036": "The same 25-year-old woman stands on a city street at night, one shoulder against a brick wall. Head-to-knees photo from eye level, natural body proportions. Head turned slightly to the right, both eyes visible, serious look. Long straight dark brown hair, middle part, no bangs. Black leather jacket, black t-shirt, dark jeans. Soft white shop window light on her face." + YOUNG}
 def ledger(k=None):
     f = O / "ledger.json"; L = json.loads(f.read_text()) if f.exists() else []
     if k: assert k not in L and len(L) < 9, "limit of nine reached"; L.append(k); f.write_text(json.dumps(L))
