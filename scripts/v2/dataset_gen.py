@@ -42,6 +42,10 @@ R = {
  "057": ("B", "H", "C", "Close-up front portrait of {w}, soft smile, one hand adjusting her scarf.", "Wool scarf, camel coat. Park, overcast daylight."),
  "060": ("W", "L", "C", "Head-and-shoulders photo of {w} from behind, glancing down over her shoulder, shy look.", "White knit scarf, grey wool coat. City street, overcast daylight.")}
 OVER = {2: {
+ "018": ("B", "R", "U", "Waist-up photo of {w} looking at her smartphone, head turned three-quarters to the right, happily surprised, raised brows, mouth open.", "White zip running jacket, black leggings. City street, direct sun."),
+ "019": ("S", "PL", "U", "Waist-up side photo of {w}, strict left profile, nose pointing to the left edge, stretching one arm across her chest, thoughtful.", "Navy running top, grey joggers. Park, golden hour."),
+ "029": ("B", "SM", "U", "Waist-up front photo of {w} leaning on a kitchen counter, laughing, teeth visible.", "Navy striped long-sleeved top, blue jeans. Daylight and a warm lamp."),
+ "056": ("W", "L", "U", "Waist-up photo of {w} sitting on a sofa, turned three-quarters to the left, soft smile.", "Cream cardigan over a white shirt, beige trousers. Living room, bright window behind her."),
  "006": ("T", "H", "R", "Photo from behind, from head to below the knees: {w} walks along a pool edge, face not visible, arms swinging slightly.", "Her long hair is soaking wet, straight and sleek, sticking to her back. Plain teal swimsuit bottoms with full coverage and teal bikini top. Tree shade."),
  "015": ("W", "L", "B", "Photo from head to knees: {w} leans one shoulder on a mirror wall in a gym, head turned three-quarters to the left, chatting with someone off camera, one hand gesturing.", "Plum leggings, loose plum tank top. Soft daylight and gym lamps."),
  "035": ("P", "H", "B", "Photo from head to knees: {w} stands on a city pavement, facing the camera, hands in her jacket pockets, relaxed neutral face, even light fair skin.", "Tan jacket, white t-shirt, black jeans. Soft bright overcast daylight."),
@@ -56,22 +60,22 @@ def spec(row, n):
     return v
 def text(row, n):
     h, s, k, a, b = spec(row, n); clothed = "bikini" not in b and k == "B"; rear = k == "R" and "not visible" in a
-    return " ".join([a.format(w=WHO), HT[h] if not rear else HT[h].replace(", bare forehead", "").replace(", curtain bangs", ""), b]) + (BODY if k != "C" else "") + (FACE if not rear else " Realistic smartphone photo, natural skin.")
+    return " ".join([a.format(w=WHO), HT[h] if not rear else HT[h].replace(", bare forehead", "").replace(", curtain bangs", ""), b]) + ("" if k == "C" else " Natural curvy figure: full bust, narrow waist, wide hips." if k == "U" else BODY) + (FACE if not rear else " Realistic smartphone photo, natural skin.")
 def inputs(row, n):
     h, s, k, a, b = spec(row, n); body = BACK if k == "R" else HAIR[h]; head = H(HAIR[h].stem); return body, head, head if s == "H" else ANG[s]
 def seed(row, n, m): return (2620000 if m == 9 else 2630000) + n * 1000 + int(row)
 def nine(row, n, f):
-    k = spec(row, n)[2]; PASS = "2702" if k == "C" else "2701"; body, head, slot = inputs(row, n); S = json.load(open(N.J)); S = S.get("prompt", S); save = K.saves(S)[PASS]
+    k = spec(row, n)[2]; PASS = "2702" if k in "CU" else "2701"; body, head, slot = inputs(row, n); S = json.load(open(N.J)); S = S.get("prompt", S); save = K.saves(S)[PASS]
     def put(nid, src): im = f"qira_v2/ds_{row}_{nid}.png"; shutil.copy(src, K.C / "input" / im); return {"class_type": "LoadImage", "inputs": {"image": im}}
     S["2653"] = put("2653", slot); S["535"] = put("535", body)
     if k == "R": S["562"]["inputs"]["image"] = ["9001", 0]; S["9001"] = put("9001", head)        # no face to crop in a rear view
     p = K.prune(S, save); p["547"]["inputs"]["string"] = ""; p[K.text_node(p, PASS)]["inputs"]["string"] = text(row, n); p[K.noise(p, PASS)]["inputs"]["noise_seed"] = seed(row, n, 9)
-    W, Hh = PORT if k == "C" or "Waist" in spec(row, n)[3] else TALL; e = [v for q, v in p.items() if q.startswith(PASS + ":") and v["class_type"] == "EmptyFlux2LatentImage"]; e[0]["inputs"].update(width=W, height=Hh)
+    W, Hh = PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL; e = [v for q, v in p.items() if q.startswith(PASS + ":") and v["class_type"] == "EmptyFlux2LatentImage"]; e[0]["inputs"].update(width=W, height=Hh)
     import run_ccc_pilot as P
     h = P.run(K.B, p); assert h["status"]["status_str"] == "success", str(h["status"])[-900:]; q = h["outputs"][save]["images"][0]; shutil.copy(K.C / "output" / q["subfolder"] / q["filename"], f); json.dump(p, open(f.with_suffix(".json"), "w")); return PASS, [body, head, slot] if k == "R" else [body, slot]
 def four(row, n, f):
     import body3 as b
-    k = spec(row, n)[2]; body, head, slot = inputs(row, n); r = [head] + ([slot] if slot != head else []); r = ([body] if k != "C" and "bikini" in spec(row, n)[4] else []) + r; W, Hh = PORT if k == "C" or "Waist" in spec(row, n)[3] else TALL
+    k = spec(row, n)[2]; body, head, slot = inputs(row, n); r = [head] + ([slot] if slot != head else []); r = ([body] if k != "C" and "bikini" in spec(row, n)[4] else []) + r; W, Hh = PORT if k in "CU" or "Waist" in spec(row, n)[3] else TALL
     b.gen(f, text(row, n), r, seed(row, n, 4), w=W, h=Hh); return "direct", r
 if __name__ == "__main__":
     if sys.argv[1] == "list":
