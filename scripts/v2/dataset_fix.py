@@ -31,6 +31,9 @@ _four = G.four; G.four = lambda r, n, f: _four(r, n, f) if G.spec(r, n)[4] else 
 _text = G.text; G.text = lambda r, n: G.spec(r, n)[3] if not G.spec(r, n)[4] else _text(r, n)
 log = O / "provenance.jsonl"
 def past(row): return [r for r in map(json.loads, log.read_text().splitlines()) if r["row"] == f"QV2-{row}"] if log.exists() else []
+A[4] = {
+ "011": ("T", "H", "B", "Keep the woman in the first image exactly: same face, same wet slicked-back hair, same full figure with wide hips. She now sits on the stone edge of a swimming pool at night, hands resting beside her, legs in front, calm thoughtful look. Plain chocolate brown bikini in the same cut. Soft white light, true fair skin colour, dark garden behind the pool. Smartphone photo from head to knees.", ""),
+ "036": ("S", "H", "B", "Keep the woman in the first image exactly: same face, same long straight dark hair with a middle part. She now leans one shoulder on a brick wall in a city street at night, calm serious look, head turned slightly to the right. Black leather jacket, black t-shirt, dark jeans. Soft shop window light on her face, natural skin texture, lit street behind. Smartphone photo from head to knees.", "")}
 A[3] = {
  "047": ("P", "L", "C", "The woman in the first image, exactly the same face and the same high ponytail with a bare forehead, turned to a three-quarter view as in the second image. Seen from behind, she looks back over her shoulder, relaxed, lips slightly parted. Champagne satin slip dress, hotel doorway. Head-and-shoulders smartphone photo, soft low sun with natural shadows, natural skin texture, neutral true colours.", "")}
 HEAD = "Same photo as the first image: same head position, same hair, same light, same background, same camera distance. Only her face changes: it is exactly the face of the woman in the second image, 25 years old. {x} Sharp smartphone photo, natural skin texture, neutral true skin colour."
@@ -46,7 +49,7 @@ sys.path.insert(0, "/workspace/acfs/scripts/generation")
 for a in sys.argv[1:]:
     if a.startswith("H:"):                 # H:ROW:BASEFILE:x0,y0,x1,y1:HAIR[+ANGLE][:extra words]
         _, row, base, box, sl, *ex = a.split(":"); n = len(past(row)) + 1; assert n <= 4, (row, "four attempts used"); f = O / f"QV2-{row}_a{n}_4bh.png"; t = time.time(); bp = T.Q / "dataset" / base; sd = 2640000 + n * 1000 + int(row); h, *g = sl.split("+")
-        tx, rf = head_pass(bp, tuple(map(int, box.split(","))), [G.H(G.HAIR[h].stem)] + [G.ANG[x] for x in g], ex[0] if ex else "", sd, f)
+        tx, rf = head_pass(bp, tuple(map(int, box.split(","))), ([G.ANG[h]] if h in G.ANG else [G.H(G.HAIR[h].stem)]) + [G.ANG[x] for x in g], ex[0] if ex else "", sd, f)
         rec = dict(id=f.stem, row=f"QV2-{row}", attempt=n, model="FLUX.2 klein 4B", workflow="head drawn anew on " + base, steps=4, seed=sd, prompt=tx, box=box, base={base: T.sha(bp)}, inputs={p.name: T.sha(p) for p in rf}, sha256=T.sha(f), seconds=round(time.time() - t, 1), licence="see base image; head from Apache 2.0 model", made=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         with open(log, "a") as g_: g_.write(json.dumps(rec) + "\n")
         print("MADE", f.stem, rec["seconds"], flush=True); continue
