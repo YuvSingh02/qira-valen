@@ -15,6 +15,12 @@ A = {1: {
  "047": ("P", "L", "C", "Head-and-shoulders photo of {w} from behind, looking back over her shoulder, lips parted as she speaks.", "Champagne satin slip dress. Hotel doorway, low sun with natural shadows, true skin colour."),
  "053": ("T", "H", "C", "Close-up portrait from slightly above: {w} rests her head on a white pillow, shy small smile, eyes looking down.", "White bathrobe. Bedroom, window daylight."),
  "057": ("B", "H", "C", "Close-up front portrait of {w}, soft natural smile, hands not visible.", "Grey wool scarf, camel coat. Park, overcast daylight.")}}
+# from attempt 2: complete texts of their own, anchored on the approved face picture (empty last field = nothing is added)
+A[2] = {
+ "053": ("T", "H", "C", "The woman in the first image, exactly the same face and the same wet slicked-back hair, now rests her cheek on a white pillow, shy small smile, eyes looking down. White bathrobe. Close-up smartphone photo from slightly above, soft window daylight, clear young skin, neutral colours.", ""),
+ "057": ("B", "H", "C", "Keep the woman in the first image exactly: same face, same messy bun, same gentle smile. She now wears a grey wool scarf and a camel coat in a park. Close-up smartphone photo, soft overcast daylight, clear young natural skin, neutral colours.", ""),
+ "047": ("P", "L", "C", "The woman in these images, exactly the same face, dark hair in a high ponytail, seen from behind and looking back over her shoulder, relaxed, lips slightly parted. Champagne satin slip dress, hotel doorway. Head-and-shoulders smartphone photo, soft low sun with natural shadows, clear young skin, neutral true colours.", "")}
+_text = G.text; G.text = lambda r, n: G.spec(r, n)[3] if not G.spec(r, n)[4] else _text(r, n)
 log = O / "provenance.jsonl"
 def past(row): return [r for r in map(json.loads, log.read_text().splitlines()) if r["row"] == f"QV2-{row}"] if log.exists() else []
 sys.path.insert(0, "/workspace/acfs/scripts/generation")
