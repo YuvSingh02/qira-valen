@@ -89,3 +89,5 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: facial references chosen by the owner; pilot scripts ready (docs/audit/v2_pilot.md), 0 of 60 generated because the GPU instance was not reachable.
 
 - 2026-12-25: V2 pilot finished (32 of 60 generations). Recommendation: direct Klein 4B, CCC 4.01 as fallback. Waiting for the owner's approval; see `docs/audit/v2_pilot.md`. No training.
+
+- 2026-12-25: Klein 9B in Mick's CCC 4.01 runs on the 16 GB card; nine test images made, see `docs/audit/v2_klein9b_test.md`. Waiting for the owner. No training.
