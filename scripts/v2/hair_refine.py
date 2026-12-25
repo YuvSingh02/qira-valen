@@ -139,7 +139,7 @@ if __name__ == "__main__" and cmd == "styles":
     g2, h2 = straight_guide(clean); m2 = soft(binary_dilation(h2 > .3, iterations=9), 2); g5, h5, bk = wet_guide(b3, clean); m5 = soft(binary_dilation(h5 > .3, iterations=8), 2) * (1 - soft(binary_erosion(FORE, iterations=5) | PROT, 1.5)); m2 = m2 * (1 - soft(PROT, 1)); m2[PROT] = 0; m5[PROT] = 0
     for n, g, m in ((2, g2, m2), (5, g5, m5)):
         png(g, O / f"g{n}.png"); png(m * 255., O / f"m{n}.png"); ps.append(O / f"g{n}.png")
-        for i, t in enumerate(.984, .986, .985) if n == 2 else (.96, .97, .965):
+        for i, t in enumerate((.984, .986, .985) if n == 2 else (.96, .97, .965)):
             p = O / f"s{n}_{'abc'[i]}.png"; M.crop_gen(p, clean, g, m, BOX, [], T.BASE + STX[n] + T.END, 2613500 + n * 10 + i, t, SIZE); r = T.tint(rgb(p), m); al = matte(r, clean, m)
             if n == 2: al = np.maximum(al, np.minimum(soft(binary_erosion(h2 > .6, iterations=1) & (Y < 335), .8), m)); f = soft(((lum(r) > 112) | ((r[..., 0] - r[..., 2] > 34) & (lum(r) > 66) & (Y > 215) & (Y < 330))) & binary_erosion(h2 > .5, iterations=2) & (np.abs(X - 614) > 6), 1.2); f = np.clip(f * 1.5, 0, 1); r = over(r, f, g2)
             else: core = binary_erosion(bk > .5, iterations=3) & (Y > 300); f = soft(core & (lum(r) > 72), 1.0); r = over(r, np.clip(f * 1.7, 0, 1), g5); al = np.maximum(al, soft(core, 1.2))
