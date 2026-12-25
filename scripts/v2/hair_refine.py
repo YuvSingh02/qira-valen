@@ -109,13 +109,19 @@ def wet_guide(base, clean):
             u = R.random(); x0 = 613 + s * (92 - 34 * u); k = int(u * 9); q = along([(x0 - s * 4, 290), (x0 + s * (3 + k % 3), 370), (x0 + s * (10 - 14 * u + 2 * np.sin(k)), 470)], 40); wet = R.random() < .12; c = np.array([128., 124., 124.]) * R.uniform(.5, 1) if wet else HC * (.5 + .16 * (k % 4)) * R.uniform(.5, 1.5); a0 = R.integers(0, 25) if wet else 0; lk.append((q[a0:a0 + 13] if wet else q, c, .6 if wet else 1.3, .35 if wet else .55))
     h = strands(over(clean, np.ones((H, W)) * 1.0, HC * .5), lk, (480, 270, 746, 480)); g = over(g, bk, h); g = strands(g, ls, (496, 70, 730, 280)); inner = soft(binary_erosion(FORE, iterations=3) | PROT, 1.0); g = over(g, inner, base); g[PROT] = F[PROT]; return g, np.maximum(cp, bk), bk
 PT = poly([(566, 104), (556, 4), (720, 2), (855, 50), (855, 464), (728, 457), (684, 446), (667, 430), (663, 402), (664, 380), (683, 354), (698, 320), (704, 304), (719, 296), (720, 240), (716, 196), (706, 150), (690, 116)], 1.5) * (1 - PROT)
-def no_tail(b3): return over(b3, PT * (1 - T.BODY * (Y > 440)), P)
+def no_tail(b3):
+    """ponytail removed, right ear kept whole, head outline clean"""
+    a = over(b3, PT * (1 - T.BODY * (Y > 440)), P); box = (X > 700) & (X < 734) & (Y > 226) & (Y < 316); sk = binary_closing((b3[..., 0] - b3[..., 2] > 22) & (lum(b3) > 78) & box, iterations=2) & (((X - 708) / 15.5) ** 2 + ((Y - 270) / 38) ** 2 < 1); a = np.where((box & (X > 709))[..., None], P, a); a = over(a, soft(sk, .8), b3)
+    rim = (T.SKULL < .35) & (Y < 236) & (Y > 60) & (X > 640) & (lum(a) < 128); return over(a, np.clip(soft(rim, 1) * 1.6, 0, 1) * (T.SKULL < .4), P)
+def temple_final(a):
+    """even skin with the real grain of the forehead beside it; no generation needed"""
+    g, z = temple_guide(a); hp = a - gaussian_filter(a, (2.2, 2.2, 0)); t = np.roll(hp, -46, 1); return over(a, z, gaussian_filter(g, (.6, .6, 0)) + t * .8), z
 def tailfix(a):
     """skin-coloured gaps between the lower tail strands become dark hair"""
     z = soft((X > 690) & (X < 775) & (Y > 300) & (Y < 458) & (a[..., 0] - a[..., 2] > 26) & (lum(a) > 70) & (edt(~FACE) > 8) & (T.BODY < .4) & ~((X < 722) & (Y < 306)), .8); near = soft(binary_closing((lum(a) < 60) & (X > 690) & (Y > 300), iterations=4), 1); return over(a, np.clip(z * 1.6, 0, 1) * near, HC * 1.25)
 def bunfix(a):
     """dark sliver behind the right jaw becomes wall"""
-    z = soft((X > 684) & (X < 708) & (Y > 306) & (Y < 372) & (edt(~FACE) > 2.5) & (lum(a) < 135) & (Y > 312), 1.0) * ~PROT; return over(a, np.clip(z * 1.8, 0, 1), P)
+    z = soft((X > 684) & (X < 708) & (Y > 303) & (Y < 372) & (edt(~FACE) > 2.0) & ((lum(a) < 135) | (lum(a) > 170)), 1.0) * ~PROT; return over(a, np.clip(z * 1.8, 0, 1), P)
 def matte(r, base, zone):
     """opacity of the new hair over the unchanged skin, wall and straps; solid inside, so no gaps or streaks"""
     L_, B_ = lum(r), lum(base); d = np.clip((B_ - L_ - 14) / 42, 0, 1); blue = np.clip(((base[..., 2] - base[..., 0]) - (r[..., 2] - r[..., 0]) - 30) / 40, 0, 1) * (base[..., 2] - base[..., 0] > 40) * (L_ < 110); d = np.maximum(d, blue); core = binary_closing(d > .55, iterations=4); core = binary_erosion(core, iterations=2); return np.maximum(d, soft(core, .8)) * zone
@@ -129,12 +135,14 @@ if __name__ == "__main__" and cmd == "temple":
     S = Image.new("RGB", (3 * 760, 2 * 652)); [S.paste(Image.open(q).crop(bx).resize((754, 641), Image.LANCZOS), (i % 3 * 760, i // 3 * 652)) for i, q in enumerate(ps)]; S.save(O / "round_temple.jpg", quality=90); print("TEMPLE_DONE")
 
 if __name__ == "__main__" and cmd == "styles":
-    tb, mt = rgb(O / f"temple_{_a[6]}.png"), rgb(O / "m_temple.png")[..., 0] / 255; b3 = shared(3, tb, mt); clean = no_tail(b3); png(clean, O / "clean.png"); png(tailfix(babyhair(b3)), O / "r3.png"); png(bunfix(shared(4, tb, mt)), O / "r4.png"); ps = [O / "r3.png", O / "r4.png"]
+    tb, mt = temple_final(src(3)); b3 = shared(3, tb, mt); clean = no_tail(b3); png(clean, O / "clean.png"); png(tailfix(babyhair(b3)), O / "r3.png"); png(bunfix(shared(4, tb, mt)), O / "r4.png"); ps = [O / "r3.png", O / "r4.png"]
     g2, h2 = straight_guide(clean); m2 = soft(binary_dilation(h2 > .3, iterations=9), 2); g5, h5, bk = wet_guide(b3, clean); m5 = soft(binary_dilation(h5 > .3, iterations=8), 2) * (1 - soft(binary_erosion(FORE, iterations=5) | PROT, 1.5)); m2 = m2 * (1 - soft(PROT, 1)); m2[PROT] = 0; m5[PROT] = 0
     for n, g, m in ((2, g2, m2), (5, g5, m5)):
         png(g, O / f"g{n}.png"); png(m * 255., O / f"m{n}.png"); ps.append(O / f"g{n}.png")
-        for i, t in enumerate((.93, .96, .98)):
+        for i, t in enumerate((.97, .98, .985) if n == 2 else (.96, .97, .98)):
             p = O / f"s{n}_{'abc'[i]}.png"; M.crop_gen(p, clean, g, m, BOX, [], T.BASE + STX[n] + T.END, 2613500 + n * 10 + i, t, SIZE); r = T.tint(rgb(p), m); al = matte(r, clean, m)
+            if n == 2: al = np.maximum(al, np.minimum(soft(binary_erosion(h2 > .6, iterations=1) & (Y < 335), .8), m)); f = soft((lum(r) > 112) & binary_erosion(h2 > .5, iterations=5) & (np.abs(X - 614) > 6), 1.2); r = over(r, f, g2)
+            else: core = binary_erosion(bk > .5, iterations=3) & (Y > 300); f = soft(core & (lum(r) > 72), 1.0); r = over(r, np.clip(f * 1.7, 0, 1), g5); al = np.maximum(al, soft(core, 1.2))
             if n == 5: a = over(clean, np.maximum(al, m * soft(Y < 262, 3) * soft(T.SKULL > .5, 1.5)), r)          # scalp whole; elsewhere only the hair itself
             else: a = over(clean, al, r)
             a = lockback(a, clean, m); png(a, p.with_name(p.stem + "_f.png")); ps.append(p.with_name(p.stem + "_f.png"))
