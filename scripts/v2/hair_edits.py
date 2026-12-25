@@ -37,6 +37,19 @@ def edit(k, start=1.0):
     rec = dict(id=f.stem, source=s.name, source_sha256=sha(s), style=M["style"], fringe=M["fringe"], attempt=n, model="FLUX.2 klein 4B", steps=4, start=start, seed=sd, prompt=tx, seconds=round(time.time() - tm, 1), locked_face_changed_px=int((d[lk] > 0).sum()), outside_edit_changed_px=int((d[~ed] > 0).sum()), edited_pct=round(100 * float(ed.mean()), 1), sha256=sha(f))
     with open(O / "provenance.jsonl", "a") as g: g.write(json.dumps(rec) + "\n")
     print("MADE", rec["id"], rec["seconds"], rec["locked_face_changed_px"], rec["outside_edit_changed_px"], flush=True)
+REP = {"QV2-006": [([(338, 952), (372, 950), (374, 990), (356, 1010), (338, 1010)], (34, 46)), ([(604, 930), (628, 930), (626, 952), (616, 966), (604, 966)], (-32, 22)), ([(598, 1036), (622, 1036), (620, 1080), (598, 1080)], (-34, 10))], "QV2-035": [([(369, 158), (383, 158), (383, 174), (385, 187), (387, 198), (388, 214), (369, 214)], (-14, 0))]}
+def repair(a, spots):
+    """pixel repair without a model: smooth tone from the untouched surroundings, fine texture copied from skin (or sky) next to it"""
+    a = a.astype(float); r = a.copy(); tot = np.zeros(a.shape[:2])
+    for pts, (dx, dy) in spots:
+        m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1); base = cv2.inpaint(np.clip(r, 0, 255).astype(np.uint8), m, 9, cv2.INPAINT_NS).astype(float); g = lambda v, s: gaussian_filter(v, (s, s, 0)); base = np.where(m[..., None] > 0, g(base, 5), r)
+        if dy == 0: row = g(r[:, 358:367].mean(1, keepdims=True), 0) ; base = np.where(m[..., None] > 0, gaussian_filter(row, (4, 0, 0)), r)      # sky: one tone per row, taken from the clear sky on the left
+        hi = r - g(r, 3); hi = np.roll(hi, (-dy, -dx), (0, 1)); al = gaussian_filter(m.astype(float), 1.8) * binary_dilation(m, iterations=3); r = r * (1 - al[..., None]) + (base + np.clip(hi, -9, 9)) * al[..., None]; tot = np.maximum(tot, al)
+    return np.where(tot[..., None] > 0, np.clip(np.rint(r), 0, 255), a).astype(np.uint8), tot > 0
 if __name__ == "__main__":
+    if sys.argv[1:] == ["repair"]:
+        D = Q / "dataset/final_repairs"; D.mkdir(exist_ok=True); R = {}
+        for n, sp in REP.items(): p = A2 / f"{n}.png"; a = np.asarray(Image.open(p).convert("RGB")); r, z = repair(a, sp); f = D / f"{n}_r.png"; Image.fromarray(r).save(f); R[n] = dict(source_sha256=sha(p), sha256=sha(f), changed_px=int((np.abs(r.astype(int) - a).max(-1) > 0).sum()), outside_changed_px=int((np.abs(r.astype(int) - a).max(-1)[~z] > 0).sum()))
+        (D / "repairs.json").write_text(json.dumps(R, indent=1)); print("REPAIRS", R); sys.exit()
     for a in sys.argv[1:]: k, *s = a.split(":"); edit(k, float(s[0]) if s else 1.0)
     print("EDITS_DONE", flush=True)
