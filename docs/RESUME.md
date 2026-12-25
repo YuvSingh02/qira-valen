@@ -95,3 +95,5 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: 9B expression test done (046, 049, 026). Recommendation: 9B-led mixed workflow. Waiting for the owner's workflow and licence decision before dataset generation.
 
 - 2026-12-25: V2 dataset, provisional 40 images collected (24 Klein 9B, 16 Klein 4B), see `docs/audit/v2_dataset_first40.md`. Waiting for the owner's review. No training.
+
+- 2026-12-26: ten corrections done, nine accepted by the assistant, 047 open; see `docs/audit/v2_dataset_fix10.md`. Waiting for the owner's approval. No training.

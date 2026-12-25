@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Corrected 40: the 30 kept images are copied byte for byte from accepted40, ten are replaced, 018 is relabelled. accepted40 itself stays as it was."""
+"""Corrected 40: the 30 kept images are copied byte for byte from accepted40, nine are replaced, 047 stays open, 018 is relabelled. accepted40 itself stays as it was."""
 import json, shutil
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -23,11 +23,12 @@ for row, m in man.items():
         if p.stem.endswith("_r"): r["retouch"] = "two fabric spots evened out, no model used"
         if g.startswith("mixed"): r["licence"] = "FLUX Non-Commercial v2.1 and PolyForm Noncommercial node (body), Apache 2.0 model (head)"
     else: p = OLD / f"QV2-{row}.png"; r = dict(m); assert T.sha(p) == m["sha256"]; kept += 1
+    if row in C["open"]: r["note"] = C["open"][row]["note"]; r["status"] = "open"
     if row in C["relabel"]: r["plan"] = {**r["plan"], "e": "worried"}; r["note"] = "expression relabelled from surprised to worried"
     f = A / f"QV2-{row}.png"; shutil.copy(p, f); assert T.sha(f) == r["sha256"]; out.append(r)
-assert len(out) == 40 and kept == 30 and len({r["sha256"] for r in out}) == 40
+assert len(out) == 40 and kept == 31 and len({r["sha256"] for r in out}) == 40
 json.dump(out, open(A / "manifest.json", "w"), indent=1); (A / "SHA256SUMS").write_text("".join(f"{r['sha256']}  {r['row']}.png\n" for r in out))
-print("KEPT", kept, "REPLACED", len(R), dict(Counter(r["group"] for r in out))); n = defaultdict(list)
+print("KEPT", kept, "of them open", len(C["open"]), "REPLACED", len(R), dict(Counter(r["group"] for r in out))); n = defaultdict(list)
 for r in log: n[r["row"][4:]].append(r["id"][8:])
 for k, v in sorted(n.items()): print(k, len(v), v)
 print("ATTEMPTS", len(log), dict(Counter(r["model"][-6:] for r in log)), "SECONDS", {m: round(sum(r["seconds"] for r in log if m in r["model"]), 1) for m in ("9B", "4B")}, "wall min", round((max(q.stat().st_mtime for q in F.glob("*_a*.png") if not q.stem.endswith("_r")) - int((T.Q / "fix_t0").read_text())) / 60, 1))

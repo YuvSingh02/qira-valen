@@ -1,5 +1,5 @@
 {
- "status": "corrected selection, waiting for the owner",
+ "status": "nine corrected, 047 open, waiting for the owner",
  "replaced": {
   "003": {
    "file": "QV2-003_a3_4bh_r.png",
@@ -29,10 +29,6 @@
    "file": "QV2-036_a4_4b.png",
    "note": "eyes look brown in the low light"
   },
-  "047": {
-   "file": "QV2-047_a3_4b.png",
-   "note": "partly solved: light and age better, likeness only moderate"
-  },
   "053": {
    "file": "QV2-053_a3_4b.png",
    "note": "cheek no longer on the pillow, head lies back"
@@ -46,6 +42,12 @@
   "018": {
    "expression": "worried",
    "before": "surprised"
+  }
+ },
+ "open": {
+  "047": {
+   "best_try": "QV2-047_a3_4b.png",
+   "note": "open: four attempts used, light and age improved but likeness not convincing; original kept in place, must not be used for training as it is"
   }
  }
 }
