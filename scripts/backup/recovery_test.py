@@ -4,7 +4,8 @@
 (4) every pinned code commit can still be fetched, both GitHub repos clone cleanly. Writes qira_v2/audit/recovery/recovery_test.json"""
 import hashlib, json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
-T = Path("/workspace/recovery_drill"); shutil.rmtree(T, ignore_errors=True); T.mkdir(); os.environ.pop("HF_HUB_OFFLINE", None); os.environ["HF_XET_CACHE"] = str(T / "xet"); os.environ["HF_HUB_CACHE"] = str(T / "hub"); os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+T = Path("/workspace/recovery_drill"); REUSE = "--reuse" in sys.argv; REUSE or shutil.rmtree(T, ignore_errors=True); T.mkdir(exist_ok=True); os.environ.pop("HF_HUB_OFFLINE", None); os.environ["HF_XET_CACHE"] = str(T / "xet"); os.environ["HF_HUB_CACHE"] = str(T / "hub"); os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+for x in ("code", "clones"): shutil.rmtree(T / x, ignore_errors=True)
 import requests, torch
 from huggingface_hub import HfApi, get_token, hf_hub_url, snapshot_download
 from safetensors import safe_open
@@ -26,10 +27,10 @@ for s in sorted(D.rglob("*SHA256SUMS*")):
         if not c: miss.append(f"{s.relative_to(D)}: {f}"); continue
         n += 1; (other.append(f"{s.relative_to(D)}: {f}") if a not in {h(x) for x in c} else None)
 R["sums_unresolved"] = miss; note("checksum_lists", not other, f"{n} entries match, {len(miss)} entries name files stored elsewhere, wrong {other[:4]}")
-g = D / "dataset/training_v2"; p = {x.stem for x in g.glob("*.png")}; t = {x.stem for x in g.glob("*.txt")}; cfg = json.load(open("configs/v2_dataset_final.json")); ids = {x["id"] for x in cfg["images"]}
+g = D / "qira_v2/dataset/training_v2"; p = {x.stem for x in g.glob("*.png")}; t = {x.stem for x in g.glob("*.txt")}; cfg = json.load(open("configs/v2_dataset_final.json")); ids = {x["id"] for x in cfg["images"]}
 note("v2_training_pairs", p == t == ids and len(p) == 36 and all((g / f"{x}.txt").read_text().startswith("Q1r4V4l3n ") for x in t), f"{len(p)} images, {len(t)} captions, ids match config")
-L = W / "qira_v2/dataset/training_v2"; note("v2_pairs_equal_live_copy", all(h(g / x.name) == h(x) for x in L.iterdir()), "fresh download equals this instance")
-for name, k in (("final_v1.sha256", "v1_dataset"), ("final_v2.sha256", "v1_dataset_final_33"), ("final_v2_captions.sha256", "v1_captions")):
+note("v2_set_fingerprint", hashlib.sha256("".join(f"{h(x)}  {x.name}\n" for x in sorted(g.iterdir())).encode()).hexdigest() == "ace0c213820ecdf8d5156a7defab397a5d84404ee3d298b1ae667c8f22fd0059", "72 files, equals docs/RECOVERY.md"); L = W / "qira_v2/dataset/training_v2"; note("v2_pairs_equal_live_copy", all(h(g / x.name) == h(x) for x in L.iterdir()), "fresh download equals this instance")
+for name, k in (("final_v1.sha256", "v1_dataset"), ("final_v2.sha256", "v1_dataset_second_revision"), ("final_v2_captions.sha256", "v1_captions")):
     have = {h(x) for x in D.rglob("*") if x.suffix in {".png", ".txt"} and "dataset" in x.parts or "captioning" in x.parts and x.is_file()}; want = [l.split()[0] for l in open("configs/" + name) if len(l.split()) > 1]; note(k, set(want) <= have, f"{len(want)} files of configs/{name}, missing {len(set(want) - have)}")
 for st in range(250, 1501, 250):
     s = D / f"training/Q1r4V4l3n_krea2_v1/step_{st:04d}"; lo = [x for x in s.rglob("*.safetensors")]; op = [x for x in s.rglob("*") if "optim" in x.name]; k = 0

@@ -4,7 +4,7 @@ Status: **dataset ready, training not started. Needs the owner's approval, a lar
 | Check | Result |
 |---|---|
 | Images | 36 approved (37 candidates minus QV2-052), frozen in `dataset/final_v2`, checksums match the candidates |
-| Pairs | 36 PNG + 36 TXT in `dataset/training_v2`, same names, all hashes verified |
+| Pairs | 36 PNG + 36 TXT in private `qira_v2/dataset/training_v2`, same names, all hashes verified |
 | Duplicates | 0 exact image copies, 0 identical captions; most alike captions: QV2-PL and QV2-PR (left and right profile, otherwise the same scene) |
 | Format | all RGB, readable, shortest side 864 px or more, 5 shapes |
 | Buckets at 1024 | 912x1136: 16, 1024x1024: 9, 864x1200: 6, 848x1200: 3, 768x1360: 2 (own calculation with 16 px steps, trainer may round differently) |
