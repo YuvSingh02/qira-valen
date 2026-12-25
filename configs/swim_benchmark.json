@@ -1,0 +1,18 @@
+{
+ "checkpoint": 1500,
+ "seed": 2612291,
+ "strengths": {
+  "s080": 0.8,
+  "s096": 0.96,
+  "s100": 1.0
+ },
+ "elusarca": null,
+ "steps": 8,
+ "width": 960,
+ "height": 1280,
+ "prompts": {
+  "front": "Q1r4V4l3n, a 25-year-old adult woman with a naturally curvy hourglass figure, full rounded bust, defined waist, proportionately wide hips and balanced thighs. Wearing a solid blue two-piece bikini with a supportive unpadded top and classic-cut bottoms. Natural standing posture, relaxed arms, soft daylight, plain neutral background, realistic smartphone photography, natural skin texture. Straight frontal view: she stands facing the camera, looking into the lens. Framed from just above her head to her knees, camera level at waist height, her body centred, calm neutral expression.",
+  "side": "Q1r4V4l3n, a 25-year-old adult woman with a naturally curvy hourglass figure, full rounded bust, defined waist, proportionately wide hips and balanced thighs. Wearing a solid blue two-piece bikini with a supportive unpadded top and classic-cut bottoms. Natural standing posture, relaxed arms, soft daylight, plain neutral background, realistic smartphone photography, natural skin texture. True side profile view: her whole body and face are turned ninety degrees to the left, seen exactly from the side, looking straight ahead, not at the camera. Framed from just above her head to her knees, camera level at waist height, her body centred, calm neutral expression.",
+  "three_quarter": "Q1r4V4l3n, a 25-year-old adult woman with a naturally curvy hourglass figure, full rounded bust, defined waist, proportionately wide hips and balanced thighs. Wearing a solid blue two-piece bikini with a supportive unpadded top and classic-cut bottoms. Natural standing posture, relaxed arms, soft daylight, plain neutral background, realistic smartphone photography, natural skin texture. Three-quarter view: her body is turned about forty-five degrees to the left, her face turned the same way, eyes towards the camera. Framed from just above her head to her knees, camera level at waist height, her body centred, calm neutral expression."
+ }
+}
