@@ -39,6 +39,8 @@ OVER[3] = {
  "QV2-002": ([(body("side"), "all"), (TAIL, "head"), (LP, "all")], "Full-length left profile photo, nose pointing left." + WHOLE + " High ponytail, bare forehead, serious look. She stands relaxed, arms down, plain burgundy bikini. Beige photo studio, soft side light." + ID + BODY),
  "QV2-005": ([(STRAIGHT, "all"), (STRAIGHT, "head"), (R34, "all")], "Same woman, new photo, head and body turned slightly to the right, both eyes visible." + WHOLE + " Long straight hair, middle part, no bangs, neutral face. Hands on hips, plain navy bikini with straps. Sandy beach, overcast sky." + ID + BODY),
  "QV2-008": ([(WET, "all"), (WET, "head")], OVER[2]["QV2-008"][1] + BODY)}
+OVER[4] = {"QV2-005": ([(STRAIGHT, "all"), (STRAIGHT, "head")], "Same woman, same face, same body, new photo. Head turned only a little to the right, both green-hazel eyes looking at the camera." + WHOLE + " Long straight dark hair, middle part, no bangs, soft neutral face. Hands on hips, plain navy bikini. Sandy beach, overcast sky." + ID + BODY)}
+OVER[5] = {"QV2-005": ([(STRAIGHT, "all"), (R34, "all"), (STRAIGHT, "head")], "The woman of the first image, new photo. Her face is seen three-quarters from the right side like in the second image, both eyes visible." + WHOLE + " Long straight dark hair, middle part, no bangs, neutral face. Hands on hips, plain navy bikini. Sandy beach, overcast sky." + ID + BODY)}
 def scene(i, n):
     """newest wording and references up to round n"""
     v = S[i]
