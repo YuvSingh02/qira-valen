@@ -1,0 +1,98 @@
+{
+ "character_lora": null,
+ "elusarca": 0.6,
+ "steps": 8,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "grain": 0.02,
+ "width": 1024,
+ "height": 1280,
+ "budget": 12,
+ "images": [
+  {
+   "id": "01_beach_wink",
+   "arm": "A_same_prompt",
+   "seed": 130101,
+   "prompt": "A casual vacation selfie of a 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, taken with her own phone held up at arm's length above eye level, so the camera looks slightly down at her; her raised arm runs out of the top corner of the frame and no phone is visible. She has just come out of the sea: her dark brown hair is soaking wet, combed straight back off her forehead with her fingers, flat and shiny against her head, no fringe on her forehead, the wet ends stuck to her neck and shoulders, water drops on her face. She is winking at the lens: her left eye is squeezed completely shut, the cheek under it pushed up and small creases at its outer corner, while her right eye stays wide open and looks straight into the camera. Her mouth pulls up higher on the winking side in a lopsided closed-lip smile. She wears a royal blue bikini. Behind her are breaking waves, wet sand and a few distant swimmers in bright afternoon sun, the horizon tilted. Front camera of a recent flagship phone, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 207
+  },
+  {
+   "id": "01_beach_wink",
+   "arm": "B_short_prompt",
+   "seed": 130101,
+   "prompt": "Phone selfie of a 25-year-old woman winking, one eye squeezed fully shut and the other wide open, with a playful lopsided smile. Her dark brown hair is soaking wet and slicked straight back off her forehead. Royal blue bikini, arm raised above eye level, ocean behind her, bright afternoon sun. Casual vacation snapshot.",
+   "words": 53
+  },
+  {
+   "id": "02_soho_smirk",
+   "arm": "A_same_prompt",
+   "seed": 130201,
+   "prompt": "A candid photo a friend took from behind and slightly to one side on a SoHo sidewalk in New York. A 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, is walking away in mid-step and has turned her head back over her shoulder toward the camera. Her dark brown hair is completely straight and smooth, hanging flat down her back and swinging a little with the turn. Only the left corner of her mouth is lifted, lips closed, the other corner still, a small crease beside the lifted corner; one eyebrow is raised clearly higher than the other and her eyes look sideways into the lens from slightly lowered lids. She wears a fitted white crop top and low-rise blue jeans. She is on the right side of the frame, from her head to her knees, with the street, parked cars, cast-iron buildings and people walking filling the left. Soft late-afternoon daylight, the frame slightly tilted. Main rear camera of a recent flagship phone, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 185
+  },
+  {
+   "id": "02_soho_smirk",
+   "arm": "B_short_prompt",
+   "seed": 130201,
+   "prompt": "Candid phone photo of a 25-year-old woman looking back over her shoulder with a smirk, one corner of her mouth lifted and one eyebrow raised high. Her dark brown hair is perfectly straight and sleek, no waves, no bangs. Fitted white crop top, low-rise blue jeans, walking through SoHo, New York, off-centre framing.",
+   "words": 53
+  },
+  {
+   "id": "03_restaurant_surprise",
+   "arm": "A_same_prompt",
+   "seed": 130301,
+   "prompt": "A direct-flash phone photo taken across a dinner table by a friend. A 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, has just heard something she did not expect. Both eyebrows are lifted high so that faint lines cross her forehead, her upper eyelids are pulled up and her eyes are wide open, her jaw has dropped a little and her lips are apart in a small round open mouth, not smiling. She looks at someone sitting just left of the camera, one hand stopped in mid-air beside her wine glass. Her dark brown hair is pinned up in an elegant messy bun high at the back of her head, her neck and ears bare, only a few thin loose strands beside her temples. She wears a burgundy evening dress. The flash is bright on her face and leaves a hard shadow on the wall; warm lamps, plates, glasses and other diners are visible around her. Waist up, slightly off-centre. Main rear camera of a recent flagship phone with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 192
+  },
+  {
+   "id": "03_restaurant_surprise",
+   "arm": "B_short_prompt",
+   "seed": 130301,
+   "prompt": "Direct-flash phone photo of a 25-year-old woman looking genuinely shocked, eyebrows raised high, eyes wide open, mouth dropped open. Her dark brown hair is up in an elegant messy bun with a few loose strands. Burgundy evening dress, seated at a warmly lit restaurant table, reacting to a friend across from her.",
+   "words": 52
+  },
+  {
+   "id": "04_morning_shy",
+   "arm": "A_same_prompt",
+   "seed": 130401,
+   "prompt": "An unposed photo of a 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, sitting on the edge of a rumpled bed beside a bedroom window in the morning. Her chin is tucked and her face is tilted down, her eyes are lowered to her knees so the lids look almost closed, and she is holding back a smile: her lips stay pressed together while both corners curl up slightly and her cheeks lift a little. With the fingertips of one hand she moves a loose strand of hair away from her cheek. Her dark brown hair is loosely tied up in a messy bun on top of her head, with a few strands falling around her face and neck. She wears an oversized plain white T-shirt and comfortable grey cotton shorts. White bedding, a half-open curtain, a glass of water on the windowsill and clothes on a chair. Soft morning daylight from the window on one side of her face. Taken by someone sitting across the room, framed from her head to her knees, a little crooked. Main rear camera of a recent flagship phone, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 206
+  },
+  {
+   "id": "04_morning_shy",
+   "arm": "B_short_prompt",
+   "seed": 130401,
+   "prompt": "Candid phone photo of a 25-year-old woman smiling shyly with her lips closed, head bowed, eyes looking down at her lap. Her dark brown hair is tied in a loose messy bun, and she brushes a loose strand from her face. Oversized white T-shirt, shorts, sitting beside a bedroom window, soft morning light.",
+   "words": 53
+  },
+  {
+   "id": "05_pilates_talk",
+   "arm": "A_same_prompt",
+   "seed": 130501,
+   "prompt": "A candid photo of a 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, caught in the middle of a sentence in a Pilates studio. Her lips are parted in the shape of a spoken word with the lower edge of her upper teeth just showing, not smiling; the inner ends of her eyebrows are raised as she explains something, and her eyes look at a friend standing just to the right of the camera. One hand is lifted at chest height with the palm half open and the fingers spread in a loose gesture. Her dark brown hair is pulled tightly back into a high ponytail: the ponytail starts at the crown of her head, stands out clearly above and behind it and falls behind her shoulder, with her ears and neck uncovered. She wears a fitted charcoal athletic top and matching high-waisted leggings. She leans against a wooden reformer; springs, straps, mats, a water bottle and another person stretching in the background, daylight from large windows. Framed from above the ponytail to mid-thigh, slightly off-centre. Main rear camera of a recent flagship phone, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 205
+  },
+  {
+   "id": "05_pilates_talk",
+   "arm": "B_short_prompt",
+   "seed": 130501,
+   "prompt": "Candid phone photo of a 25-year-old woman caught mid-sentence, lips parted as she speaks, eyebrows raised expressively, one hand gesturing, eyes on a friend beside the camera. Her dark brown hair is in a high ponytail. Fitted charcoal athletic top and matching leggings, Pilates studio with reformers, natural daylight.",
+   "words": 49
+  },
+  {
+   "id": "06_club_eyeroll",
+   "arm": "A_same_prompt",
+   "seed": 130601,
+   "prompt": "A direct-flash phone photo a friend took in a crowded nightclub. A 25-year-old adult woman with hazel-green eyes and a naturally curvy hourglass figure, leans back against the side of a leather booth with her arms loosely folded, thoroughly unimpressed by a bad joke. She is rolling her eyes: both irises are turned up toward the ceiling and partly hidden under her upper lids, with the white of the eye visible below them, not looking at the camera. Her lips are pressed firmly together and pushed slightly to one side, one corner tucked in as if stopping a laugh, her head tipped a little to the side. Her dark brown hair is sleek and completely straight, parted in the middle and tucked behind both ears so that her ears are visible, no fringe on her forehead. She wears a black satin mini dress. The flash lights her sharply; behind her are violet and red lights, people talking and dancing, bottles and glasses on a table. Framed from her head to mid-thigh, slightly tilted. Main rear camera of a recent flagship phone with direct flash, natural smartphone processing, true-to-life colour, natural skin texture, real fabric creases, no retouching, no text or logos.",
+   "words": 201
+  },
+  {
+   "id": "06_club_eyeroll",
+   "arm": "B_short_prompt",
+   "seed": 130601,
+   "prompt": "Direct-flash phone photo of a 25-year-old woman rolling her eyes, both eyes turned up to the ceiling, lips pressed together in a sarcastic, amused look. Her dark brown hair is sleek, straight and tucked behind both ears. Black satin mini dress, leaning against a nightclub booth, coloured lights, busy crowd behind.",
+   "words": 51
+  }
+ ]
+}
