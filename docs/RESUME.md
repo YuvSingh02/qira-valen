@@ -67,3 +67,5 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 ## Latest state (2026-12-25, body benchmark done, waiting for the owner)
 
 - `docs/audit/body_benchmark.md`: 1.00 is closest to C5 but still slimmer and slightly older-looking than 0.80. Klein 9B is not downloaded, the dataset is unchanged, training stays paused at 1500. Instance 67897633 is still running.
+
+- 2026-12-25: Instagram collection V1: 67 photos, 49 ready, 13 review, 5 reject. `docs/audit/insta_v1.md`. **Gate: owner review.**

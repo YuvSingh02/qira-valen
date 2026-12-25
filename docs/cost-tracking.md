@@ -32,3 +32,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-25: GPU stopped about 03:05 UTC. Rental 16:49 to 03:05 UTC, about 10.3 h, about USD 7.50 (estimate at USD 0.734/h). Storage while stopped: USD 1.60 per day.
 
 - 2026-12-25: Phase 9D recreation on RTX 5070 Ti 67897633: 39 images in 12.4 min; setup and downloads about 13 min from 08:46 UTC. Hourly price not recorded, so no cost is given.
+
+- 2026-12-25: Instagram collection V1 on RTX 5070 Ti (USD 0.227/h): 67 photos in about 21 min, about USD 0.08 (idle time not included).
