@@ -1,0 +1,48 @@
+{
+ "checkpoint": 1500,
+ "strengths": {
+  "s080": 0.8,
+  "s096": 0.96
+ },
+ "elusarca": 0.6,
+ "steps": 8,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "grain": 0.02,
+ "width": 1024,
+ "height": 1280,
+ "budget": 12,
+ "scenarios": [
+  {
+   "id": "01_beach_wink",
+   "seed": 130101,
+   "prompt": "Phone selfie of Q1r4V4l3n, a 25-year-old woman winking, one eye squeezed fully shut and the other wide open, with a playful lopsided smile. Her dark brown hair is soaking wet and slicked straight back off her forehead. Royal blue bikini, arm raised above eye level, ocean behind her, bright afternoon sun. Casual vacation snapshot."
+  },
+  {
+   "id": "02_soho_smirk",
+   "seed": 130201,
+   "prompt": "Candid phone photo of Q1r4V4l3n, a 25-year-old woman looking back over her shoulder with a smirk, one corner of her mouth lifted and one eyebrow raised high. Her dark brown hair is perfectly straight and sleek, no waves, no bangs. Fitted white crop top, low-rise blue jeans, walking through SoHo, New York, off-centre framing."
+  },
+  {
+   "id": "03_restaurant_surprise",
+   "seed": 130301,
+   "prompt": "Direct-flash phone photo of Q1r4V4l3n, a 25-year-old woman looking genuinely shocked, eyebrows raised high, eyes wide open, mouth dropped open. Her dark brown hair is up in an elegant messy bun with a few loose strands. Burgundy evening dress, seated at a warmly lit restaurant table, reacting to a friend across from her."
+  },
+  {
+   "id": "04_morning_shy",
+   "seed": 130401,
+   "prompt": "Candid phone photo of Q1r4V4l3n, a 25-year-old woman smiling shyly with her lips closed, head bowed, eyes looking down at her lap. Her dark brown hair is tied in a loose messy bun, and she brushes a loose strand from her face. Oversized white T-shirt, shorts, sitting beside a bedroom window, soft morning light."
+  },
+  {
+   "id": "05_pilates_talk",
+   "seed": 130501,
+   "prompt": "Candid phone photo of Q1r4V4l3n, a 25-year-old woman caught mid-sentence, lips parted as she speaks, eyebrows raised expressively, one hand gesturing, eyes on a friend beside the camera. Her dark brown hair is in a high ponytail. Fitted charcoal athletic top and matching leggings, Pilates studio with reformers, natural daylight."
+  },
+  {
+   "id": "06_club_eyeroll",
+   "seed": 130601,
+   "prompt": "Direct-flash phone photo of Q1r4V4l3n, a 25-year-old woman rolling her eyes, both eyes turned up to the ceiling, lips pressed together in a sarcastic, amused look. Her dark brown hair is sleek, straight and tucked behind both ears. Black satin mini dress, leaning against a nightclub booth, coloured lights, busy crowd behind."
+  }
+ ]
+}
