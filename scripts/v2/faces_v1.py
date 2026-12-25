@@ -78,3 +78,31 @@ if __name__ == "__main__" and cmd == "round2":
         for c in (1, 2): [S.paste(T(Image.open(O / f"{v}_r{c}{q}.png")), (i * 475, (c - 1) * 676)) for i, q in enumerate("abcd")]
         S.save(O / f"{v}_round2.jpg", quality=88)
     print("ROUND2_DONE")
+
+def hairtone(a, B):
+    """hair colour from the approved front master, brightness kept"""
+    F = rgb(D / "QIRA_V2_master_front.png"); k = person(F) & (lum(F) < 105) & (Y < 640); l = lum(F)[k]; v = F[k]; mid, col = [], []
+    for p in range(6, 104, 8): q = (l >= p) & (l < p + 8); mid.append(p + 4); m = v[q].mean(0); col.append(m / (m @ [.299, .587, .114]))
+    t = lum(a); u = t[..., None] * np.stack([np.interp(t, mid, np.array(col)[:, i]) for i in range(3)], -1); w = gaussian_filter((person(a) & (gaussian_filter(t, 1) < 98) & (Y < 742) & (a[..., 2] - a[..., 0] < 20)).astype(float), 1.5); return w, u
+if __name__ == "__main__" and cmd == "round3":
+    v = "side"; s0 = SET[v]; B, P, C = init(v); pt = lambda q: [((x - s0["at"][0]) * s0["k"] + s0["to"][0], (y - s0["at"][1]) * s0["k"] + s0["to"][1]) for x, y in q]; fz = poly(pt(s0["face"]), .1) > .5; a = rgb(O / "side_r2d.png"); w, u = hairtone(a, B); a = over(a, w * .9, u)
+    red = (X < 560) & (Y < 215) & (a[..., 0] - a[..., 2] > 26) & ~fz; a = over(a, gaussian_filter(binary_dilation(red, iterations=3).astype(float), 2) * ~fz, np.where((lum(a) < 135)[..., None], u, P))
+    tr = poly([(792, 380), (880, 380), (880, 660), (800, 660), (806, 560), (800, 470)], 6); a = over(a, tr, P); png(a, O / "side_r2x.png")           # trim the wing at the back so the outline falls in one line
+    e = (binary_dilation(person(a) & (lum(gaussian_filter(a, (2, 2, 0))) < 95) & (a[..., 2] - a[..., 0] < 20) & (Y < 735), iterations=9) | (poly([(740, 340), (850, 340), (850, 640), (740, 640)], 1) > .5)) & ~cv2.dilate(fz.astype(np.uint8), np.ones((3, 3))).astype(bool); e &= ~((X < 575) & (Y > 232)) & ~((X < 700) & (Y > 560)); e = gaussian_filter(e.astype(float), 3)
+    for i, (sd, t) in enumerate(((2613121, .95), (2613122, .97), (2613123, .97), (2613124, .98))):
+        p = O / f"side_r3{'abcd'[i]}.png"; M.crop_gen(p, a, a, e, M.HEAD_BOX, [O / "side_v1ref.png"], HAIRP + " Exact left profile, hair falling down her back.", sd, t, M.HEAD_SIZE); r = rgb(p); w, u = hairtone(r, B); r = over(r, w * .8, u); r = over(r, ss((edt(~person(r)) - 16) / 26) * (Y < 700), P); r[754:] = B[754:]; png(r, p)
+    S = Image.new("RGB", (5 * 475, 676)); [S.paste(Image.open(O / f"side_{q}.png").crop((400, 40, 890, 740)).resize((470, 671), Image.LANCZOS), (i * 475, 0)) for i, q in enumerate(("r2x", "r3a", "r3b", "r3c", "r3d"))]; S.save(O / "side_round3.jpg", quality=88); print("ROUND3_DONE")
+if __name__ == "__main__" and cmd == "final":
+    pick = dict(zip(("side1", "side2", "three_quarter1", "three_quarter2"), sys.argv[5:9])); fnt = ImageFont.load_default(size=30); meta = {}
+    for v, refs in (("side", (("qira_18", 1), ("qira_22", 0))), ("three_quarter", (("qira_08", 1), ("qira_19", 1)))):
+        B, P, _ = init(v); out = []
+        for c in "12":
+            r = rgb(O / f"{pick[v + c]}.png"); w, u = hairtone(r, B); r = over(r, w * (.8 if v == "three_quarter" else 0), u); r = over(r, ((X < 428) & (Y < 610) & (lum(gaussian_filter(r, (2, 2, 0))) > 105)).astype(float) if v == "three_quarter" else np.zeros((H, W)), P); r[754:] = B[754:]; p = O / f"QIRA_V2_{v}_candidate{c}.png"; png(r, p); q = rgb(p); out.append(p)
+            meta[p.name] = dict(source=pick[v + c], sha256=hashlib.sha256(p.read_bytes()).hexdigest(), rows_below_754_max_diff=int(np.abs(q - B)[754:].max()), body_silhouette_diff_px=int((person(q) ^ person(B))[754:].sum()))
+        full = [B.astype(np.uint8)] + [np.asarray(Image.open(p)) for p in out]; hb = (400, 50, 880, 626); S = Image.new("RGB", (5 * 610, 770 + 900), (12, 12, 12)); d = ImageDraw.Draw(S)
+        for i, (n, fl) in enumerate(refs):
+            im = load(n); im = ImageOps.mirror(im) if fl else im; bx = {"qira_18": (190, 0, 1000, 972), "qira_22": (330, 20, 830, 620), "qira_08": (60, 0, 913, 1024), "qira_19": (200, 0, 1000, 960)}[n]; S.paste(im.crop(bx).resize((600, 720), Image.LANCZOS), (i * 610, 45)); d.text((i * 610 + 8, 6), f"V1 APPROVED {i + 1}" + (" (mirrored)" if fl else ""), fill=(120, 220, 255), font=fnt)
+        for i, (l, im) in enumerate(zip(("CURRENT V2", "CANDIDATE 1", "CANDIDATE 2"), full)):
+            S.paste(Image.fromarray(im).crop(hb).resize((600, 720), Image.LANCZOS), ((i + 2) * 610, 45)); S.paste(Image.fromarray(im).resize((604, 850), Image.LANCZOS), ((i + 2) * 610, 815)); d.text(((i + 2) * 610 + 8, 6), l, fill=(255, 210, 0), font=fnt); d.text(((i + 2) * 610 + 8, 776), l + " full", fill=(255, 210, 0), font=fnt)
+        d.multiline_text((30, 830), "Top row: faces.\nBottom row: full image.\n\nCandidate 1: V1 face, current V2 hair.\nCandidate 2: V1 face and V1 hair.\nBelow the shoulders both are\npixel-identical to the current V2.", fill=(230, 230, 230), font=fnt, spacing=10); S.save(O / f"sheet_faces_{v}.jpg", quality=90)
+    (O / "faces_report.json").write_text(json.dumps(meta, indent=1)); print("FINAL", json.dumps(meta))
