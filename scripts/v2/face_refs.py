@@ -25,6 +25,9 @@ ROUNDS = {1: dict(refs=("head",), add={}),
    smile="The same woman facing the camera, now with a gentle, relaxed open smile, softer than a laugh, that shows her upper teeth: natural real teeth with small individual differences, ordinary size, natural off-white. Forehead relaxed and smooth, eyes open. ",
    left34=T34.format("left", ""), right34=T34.format("right", "She looks towards the right, away from the window; her right cheek is nearest to the camera. "),
    leftprofile=PRO.format("left", ""), rightprofile=PRO.format("right", "She faces right, away from the window. ")))}
+YOUNG = "She clearly looks 25: fresh face, soft full cheeks, smooth under-eyes and forehead, soft folds beside the mouth as faint as in the images. "
+NOSE = "Her nose is small to medium, straight, with a soft slightly rounded tip that projects only moderately. Soft rounded chin and gentle jaw. "
+ROUNDS[3] = dict(refs=("head", "face"), text=ROUNDS[2]["text"], add=dict(smile=TONE + YOUNG + "Lips and mouth width as in the images, teeth not bright white. ", left34=TONE + YOUNG + NOSE, right34=TONE + YOUNG + NOSE, leftprofile=TONE + YOUNG + NOSE, rightprofile=TONE + YOUNG + NOSE))
 def main():
     assert hashlib.sha256(F.read_bytes()).hexdigest().startswith(SHA), "not the approved front master"
     im = Image.open(F).convert("RGB"); R = {"head": O / "ref_head.png", "face": O / "ref_face.png"}; im.crop((413, 50, 813, 550)).resize(SZ, Image.LANCZOS).save(R["head"]); im.crop((501, 120, 725, 400)).resize(SZ, Image.LANCZOS).save(R["face"])
