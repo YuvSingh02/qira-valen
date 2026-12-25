@@ -42,6 +42,8 @@ R = {
  "057": ("B", "H", "C", "Close-up front portrait of {w}, soft smile, one hand adjusting her scarf.", "Wool scarf, camel coat. Park, overcast daylight."),
  "060": ("W", "L", "C", "Head-and-shoulders photo of {w} from behind, glancing down over her shoulder, shy look.", "White knit scarf, grey wool coat. City street, overcast daylight.")}
 OVER = {2: {
+ "040": ("W", "H", "C", "Selfie of {w} at home, happily surprised: brows raised high, eyes wide open, mouth open in a small gasp, smooth forehead.", "Burgundy t-shirt. Living room in the evening, soft even lamp light on her face."),
+ "044": ("S", "R", "B", "Photo from head to knees of {w} in a night bar, body and head three-quarters to the right, delighted surprise: brows raised, eyes wide, mouth open, one hand near her cheek.", "Short black sleeveless dress. Phone flash, dark bar behind her."),
  "018": ("B", "R", "U", "Waist-up photo of {w} looking at her smartphone, head turned three-quarters to the right, happily surprised, raised brows, mouth open.", "White zip running jacket, black leggings. City street, direct sun."),
  "019": ("S", "PL", "U", "Waist-up side photo of {w}, strict left profile, nose pointing to the left edge, stretching one arm across her chest, thoughtful.", "Navy running top, grey joggers. Park, golden hour."),
  "029": ("B", "SM", "U", "Waist-up front photo of {w} leaning on a kitchen counter, laughing, teeth visible.", "Navy striped long-sleeved top, blue jeans. Daylight and a warm lamp."),
