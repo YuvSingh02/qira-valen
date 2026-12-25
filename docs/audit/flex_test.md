@@ -30,6 +30,8 @@ Scores are one reviewer's visual judgement (Claude), every image viewed at full 
 - **06:** no eye roll, eyes on the camera, lips merely closed. Hair wavy, not tucked. 0.96: a screen shows large letters "Q1e", part of the trigger word. Several background women have similar dark hair.
 
 ## What the pattern suggests
+**Update: the control test (`flex_control.md`) shows the long prompts, not the LoRA, explain most expression failures.**
+
 - **Strength does not fix it:** expression 3.5 vs 3.2; hair 7.0 vs 6.0. 0.80 follows hair and age better, 0.96 holds identity better.
 - **Consistent with the training data:** the 36 images have one wink and no surprise, eye roll, shy or smirk image (the surprise candidates were held for poor quality), and hairstyle was deliberately left out of the captions, which would tie waves and bangs to the trigger.
 - **Not proven:** there was no control without the character LoRA, so the base model, 8 steps, CFG 1, or my prompts (about 200 words each) may also be responsible. F05 also failed an air kiss and closed eyes on reference 05.

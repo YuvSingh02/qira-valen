@@ -65,3 +65,5 @@
 - 2026-12-25: Instagram collection V1: 67 photos, 49 ready, 13 review, 5 reject. `docs/audit/insta_v1.md`. **Gate: owner review.**
 
 - 2026-12-25: LoRA flexibility test (12 images): 2 of 12 met the requested expression and hairstyle. `docs/audit/flex_test.md`. **Gate: owner review.**
+
+- 2026-12-25: control without the Qira LoRA (12 images): long prompts block the expressions, the LoRA blocks the hairstyles. `docs/audit/flex_control.md`. Next useful test: short prompts with the LoRA. **Gate: owner review.**
