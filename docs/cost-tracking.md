@@ -36,3 +36,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-25: Instagram collection V1 on RTX 5070 Ti (USD 0.227/h): 67 photos in about 21 min, about USD 0.08 (idle time not included).
 
 - 2026-12-25: Klein 9B test, nine images on RTX 5070 Ti: 17.4 min generation, about USD 0.07; 25 min with setup, about USD 0.10 (idle time not included).
+
+- 2026-12-25: Klein 9B expression test, three images: 156 s, about USD 0.01 (idle time not included).

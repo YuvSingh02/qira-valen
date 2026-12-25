@@ -28,3 +28,14 @@ Neither model reaches the master's hips. 9B is closer at the bust, not at the hi
 
 Time and cost: 17.4 min generation, about USD 0.07; 25 min from the start of the download to the last image, about USD 0.10 at USD 0.227/h (bandwidth and other idle time not included).
 Licence: Q-R1 and Q-R3 apply to all nine images.
+
+## Expression test: 046, 049, 026 (three images, no retries)
+Same prompt text, seed and canvas as the 4B picks (checked against the 4B records) and the same approved references, through CCC pass 2702 (close-up slot + face crop; the body picture is not used). Differences left: 20 against 4 steps, consistency LoRA and IdentityGuidance, CCC's own face crop. The 4B images are the best of 3, 2 and 1 attempts; 9B had one attempt each. 52 s per image, peak 15,829 MiB, 0 out-of-memory events, about USD 0.01.
+
+| | Identity | Expression | Age | Photorealism |
+|---|---|---|---|---|
+| 046 laughter | 4B | both good; 9B stronger, more nose wrinkles | 4B younger | 9B more phone-like; 4B cleaner |
+| 049 wink | 9B, slightly (hair and bangs truer) | both good | 4B slightly younger | 9B |
+| 026 surprise | even | both good; 9B looks up as asked | 4B clearly younger | 9B more texture, orange cast |
+
+Recommendation: 9B leads for new images, 4B stays as fallback where 9B looks too old. Licence: a dataset with any 9B image carries Q-R1 as a whole, so a mixed workflow does not solve the licence question.
