@@ -22,8 +22,19 @@ def crop_gen(out, img, guide, mask, box, refs, prompt, seed, start, size):
     r = img.copy(); r[y0:y1, x0:x1] = np.asarray(Image.open(T / f"{out.stem}_r.png").convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)); png(over(img, mask, r), out)
 PHOTO = " Soft daylight from the window on the left, plain light grey wall. Photorealistic photograph, 50mm lens, true-to-life colour, fine natural skin texture, clear skin."
 HEAD_SIDE = ("Turn the first image into a real photograph of the same woman as in the second image, seen in exact 90 degree left profile. Same nose, lips, chin, jaw, green-hazel eyes and natural brows as in the second image, calm closed mouth with a very slight smile. "
-             "Her hair is the same as in the second image: long, thick, dark brown, loose natural waves with volume, and soft curtain bangs parted in the middle, swept back along the temple and cheekbone, so the forehead is visible. No blunt fringe. Hair falls behind her shoulder.") + PHOTO
+             "She is 25 years old with fresh, youthful, even skin. Her forehead is bare. Her hair is parted in the middle, and long wispy curtain bangs sweep back from the hairline along the temple down to the cheekbone, leaving the forehead uncovered. Long, thick, dark brown hair in loose natural waves with volume, falling behind her shoulder.") + PHOTO
 TOP_SIDE = ("Side view of a woman's plain royal blue bikini top. Make the first image a real photograph; the top is the same as in the second image: one smooth, opaque, lined full cup with a plain rounded scoop neckline without any notch or split, a wide strap running smoothly into the cup, and a plain under-band. Keep the outline exactly.") + PHOTO
+
+HEAD_34 = ("A real photograph of the same woman as in the second image, now in a three-quarter view facing left. Keep the pose, head angle and hair outline of the first image. Exactly the same face as in the second image: same green-hazel eyes, same straight nose, same lips, same cheeks, jaw and chin, natural brows, calm closed mouth with a very slight smile, looking in the direction she faces. "
+           "She is 25 years old with fresh, youthful, even skin. Soft curtain bangs parted in the middle, long thick dark brown loose waves.") + PHOTO
+def make_plate(F, c):
+    """one shared background: the twin's own window, pillar and wall, with the person removed by smooth interpolation"""
+    pm = binary_dilation(person(F), iterations=22); top = F.copy(); t = (ss((60 - Y) / 20) * (X < 392))[..., None]; top = top * (1 - t) + F[60:90].mean(0)[None] * t
+    sm = np.zeros((H, W, 3)); w = (~pm & (X > 385)).astype(float)
+    for sg in (12, 40, 110, 260): ww = gaussian_filter(w, sg); v = gaussian_filter(top * w[..., None], (sg, sg, 0)) / np.maximum(ww, 1e-6)[..., None]; k = np.clip(ww / .25, 0, 1)[..., None]; sm = v if sg == 12 else np.where(done > .999, sm, sm * done + v * (1 - done)); done = k if sg == 12 else np.maximum(done, k)
+    sm = gaussian_filter(sm, (14, 14, 0)); base = sm[425:445].mean(0); fit = b.wall(c); ratio = gaussian_filter(fit[:, 760:800].mean(1), (10, 0)); ratio = ratio / ratio[470]; low = base[None] * np.where(Y[:, :1, None] > 470, ratio[:, None], 1); t = ss((Y - 380) / 120)[..., None]; wallp = sm * (1 - t) + low * t
+    row = top[380:440].mean(0); left = top * (1 - ss((Y - 360) / 80)[..., None]) + row[None] * ss((Y - 360) / 80)[..., None]; m = ss((X - 186) / 16)[..., None]; left = F * (1 - m) * (Y[..., None] >= 60) + top * (1 - m) * (Y[..., None] < 60) + left * m
+    m = ss((X - 384) / 30)[..., None]; P = left * (1 - m) + wallp * m; P = np.where((X < 186)[..., None], P, gaussian_filter(P, (3, 0, 0))); n = np.random.default_rng(4).normal(0, 1, (H, W)); n = gaussian_filter(n, .7); return np.clip(P + (n / n.std() * 2.2)[..., None], 0, 255)
 
 def guide_34(c):
     """45 degree view, facing the window: approved front half-widths and side depths combined row by row"""
@@ -52,19 +63,22 @@ def guide_34(c):
     put(.35 * np.exp(-(((dx + 82) / 9) ** 2 + ((Y - 292) / 7) ** 2)), np.array([150., 100., 80.])); return b.finish(g)
 
 def guide_side_head(s):
-    g = s.copy(); sk = np.array([196., 156., 134.]); g = over(g, poly([(500, 226), (502, 196), (511, 166), (530, 142), (575, 150), (604, 214), (592, 244), (560, 232), (528, 232)]), sk); hair = HAIR * b.wave(11) * 1.25
-    hair = hair * .8; g = over(g, poly([(526, 134), (560, 122), (612, 168), (646, 290), (640, 360), (622, 330), (608, 268), (584, 214), (556, 172), (530, 150)], 3), hair); g = over(g, poly([(530, 134), (516, 146), (499, 178), (496, 204), (505, 184), (520, 160), (536, 146)], 2), hair)
-    e = np.array([60., 46., 40.]); g = over(g, .8 * np.exp(-(((X - 528) / 20) ** 2 + ((Y - 226 + .15 * (X - 528)) / 3) ** 2)), e)                     # brow stays visible
-    import cv2; z = np.zeros((H, W), np.uint8); z[525:645, 500:578] = 255; dark = binary_dilation((gaussian_filter(lum(s), 1) < 135) & (z > 0), iterations=5)       # stray front strands
-    return cv2.inpaint(np.clip(g, 0, 255).astype(np.uint8), (dark * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float)
+    """side head with a bare forehead and curtain bangs swept back to the cheekbone"""
+    import cv2; g = s.copy(); sk = np.array([196., 156., 134.]); wallc = s[70:200, 415:455].mean((0, 1)); hair = HAIR * b.wave(11) * 1.05
+    g = over(g, poly([(455, 50), (455, 227), (501, 227), (500, 205), (505, 178), (514, 152), (528, 128), (552, 104), (590, 84), (620, 60), (620, 50)], 1.5), wallc)
+    g = over(g, poly([(499, 228), (499, 206), (504, 180), (513, 153), (528, 134), (552, 140), (582, 176), (606, 232), (600, 262), (572, 240), (530, 236)], 1.5), sk)
+    g = over(g, poly([(524, 134), (540, 112), (580, 100), (640, 170), (668, 290), (664, 400), (640, 372), (628, 318), (610, 262), (590, 212), (566, 172), (544, 148)], 3), hair)
+    e = np.array([66., 50., 43.]); g = over(g, .8 * np.exp(-(((X - 528) / 19) ** 2 + ((Y - 219 + .16 * (X - 528)) / 3.2) ** 2)), e)
+    d = binary_dilation((gaussian_filter(lum(s), 1) < 140) & (s[..., 0] > s[..., 2] - 6) & (Y > 525) & (Y < 650) & (X > 500) & (X < 566) & (X < 500 + (650 - Y) * .75), iterations=5)
+    return cv2.inpaint(np.clip(g, 0, 255).astype(np.uint8), (d * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float)
 HEAD_BOX, HEAD_SIZE = (400, 40, 896, 754), (800, 1152)
-def head_mask(): return np.maximum(poly([(436, 50), (880, 50), (880, 745), (700, 745), (690, 610), (640, 520), (585, 430), (520, 415), (436, 400)], 6), poly([(502, 527), (576, 527), (576, 585), (502, 643)], 4))
+def head_mask(): return np.maximum(poly([(436, 50), (880, 50), (880, 745), (700, 745), (690, 610), (640, 520), (585, 430), (520, 415), (436, 400)], 6), poly([(500, 527), (570, 527), (556, 566), (506, 640), (496, 640)], 3))
 VIEW34 = b.COMMON.replace("as in the second image, in the same room", "as in the second and third images, in the same room").replace("fine real skin texture, clear skin", "fine real skin texture, clear unblemished skin") + (
     "Natural 45 degree three-quarter view: her body, hips, shoulders and head are all turned halfway towards the window on the left, both eyes visible, looking calmly in the direction she faces. Same face as in the second image: same eyes, nose, lips, jaw. Long thick dark brown loose waves and soft curtain bangs parted in the middle, exactly as in the second image. "
     "The bikini top has a smooth rounded scoop neckline without notch or split. Both arms hang relaxed, slightly away from her torso.")
 def guide_side_top(s):
     g = s.copy(); up = gaussian_filter(s, (6, 6, 0)); blue = (s[..., 2] - s[..., 0] > 45).astype(float); f = gaussian_filter(s * blue[..., None], (9, 9, 0)) / np.maximum(gaussian_filter(blue, 9), .02)[..., None]
-    inside = binary_erosion(person(s), iterations=3); cup = poly([(434, 706), (448, 688), (470, 670), (498, 656), (528, 638), (548, 620), (590, 690), (592, 822), (520, 824), (470, 818), (438, 790), (424, 740)], 1.5) * inside; return over(g, cup, f), inside
+    inside = binary_erosion(binary_closing(person(s), iterations=16), iterations=3); cup = poly([(428, 712), (437, 682), (452, 664), (476, 652), (502, 643), (528, 634), (548, 620), (590, 690), (592, 822), (520, 824), (470, 818), (438, 790), (424, 740)], 1.5) * inside; return over(g, cup, f), inside
 if __name__ == "__main__":
     st, I, O = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); O.mkdir(parents=True, exist_ok=True)
     if st == "guides":
@@ -76,7 +90,7 @@ if __name__ == "__main__":
         gen(O / "plate_raw.png", "Photograph of an empty room corner: a plain light grey painted wall, a window with a white frame on the left, soft daylight. Nobody in the room, no objects.", [], 2612901, .85, O / "plate_init.png", O / "plate_mask.png"); P = over(F, gaussian_filter(binary_dilation(pm, iterations=2).astype(float), 5), rgb(O / "plate_raw.png")); png(P, O / "plate.png")
         g = guide_side_head(S); m = head_mask()
         for n, sd, t in (("A", 2612911, .95), ("B", 2612912, .97), ("C", 2612913, .97), ("D", 2612914, .985)): crop_gen(O / f"sidehead_{n}.png", S, g, m, HEAD_BOX, [O / "ref_head.png"], HEAD_SIDE, sd, t, HEAD_SIZE)
-        gt, ins = guide_side_top(S); cm = poly([(420, 720), (440, 684), (466, 658), (494, 644), (522, 628), (545, 606), (586, 690), (588, 822), (520, 826), (468, 822), (430, 795), (418, 745)], 2) * gaussian_filter(ins.astype(float), 1); Image.open(A / "front_K.png").convert("RGB").crop((390, 560, 830, 840)).resize((1024, 656), Image.LANCZOS).save(O / "ref_top.png")
+        gt, ins = guide_side_top(S); cm = poly([(418, 720), (430, 676), (448, 652), (474, 640), (500, 632), (522, 622), (545, 606), (586, 690), (588, 822), (520, 826), (468, 822), (430, 795), (418, 745)], 2) * gaussian_filter(ins.astype(float), 1); Image.open(A / "front_K.png").convert("RGB").crop((390, 560, 830, 840)).resize((1024, 656), Image.LANCZOS).save(O / "ref_top.png")
         for n, sd, t in (("A", 2612921, .85), ("B", 2612922, .93)): crop_gen(O / f"sidetop_{n}.png", S, gt, cm, (376, 588, 648, 860), [O / "ref_top.png"], TOP_SIDE, sd, t, (1024, 1024))
         png(guide_34(P), O / "g_34.png")
         for n, sd, t in (("A", 2612931, .97), ("B", 2612932, .98), ("C", 2612933, .98), ("D", 2612934, .985), ("E", 2612935, 1.0)): gen(O / f"tq_{n}.png", VIEW34, [O / "g_34.png", A / "front_K.png", A / "side_C.png"], sd, t, O / "g_34.png")
@@ -85,3 +99,20 @@ if __name__ == "__main__":
         for i, n in enumerate("ABCD"): sh.paste(Image.open(O / f"sidehead_{n}.png").crop((400, 40, 896, 754)).resize((489, 704), Image.LANCZOS), (i * 495, 712))
         for i, n in enumerate("AB"): sh.paste(Image.open(O / f"sidetop_{n}.png").crop((376, 588, 648, 860)).resize((250, 250)), (1990 + i * 255, 1130))
         sh.save(O / "round1.jpg", quality=90); print("ROUND1_DONE")
+    if st == "round2":
+        A = I; F, S = rgb(A / "front_K.png"), rgb(A / "side_C.png"); c, K = b.canvas(np.asarray(Image.open(A / "twin.png").convert("RGB"))); png(make_plate(F, c), O / "plate.png")
+        fm = poly([(470, 110), (520, 66), (640, 60), (720, 110), (750, 240), (735, 400), (690, 440), (600, 440), (540, 425), (480, 380), (455, 260)], 9)
+        for v in "BC":
+            Q = rgb(O / f"tq_{v}.png")
+            for i, (sd, t) in enumerate(((2612941, .88), (2612942, .94), (2612943, .97))): crop_gen(O / f"tqhead_{v}{i}.png", Q, Q, fm, HEAD_BOX, [O / "ref_head.png"], HEAD_34, sd, t, HEAD_SIZE)
+        Image.open(O / "tq_C.png").crop((420, 50, 820, 530)).resize((800, 960), Image.LANCZOS).save(O / "ref_head34.png"); g = guide_side_head(S); m = head_mask()
+        for n, sd, t, r in (("E", 2612951, .96, 1), ("F", 2612952, .97, 2), ("G", 2612953, .98, 2), ("H", 2612954, .98, 1), ("I", 2612955, .985, 2)): crop_gen(O / f"sidehead_{n}.png", S, g, m, HEAD_BOX, [O / "ref_head.png", O / "ref_head34.png"][:r], HEAD_SIDE, sd, t, HEAD_SIZE)
+        gt, ins = guide_side_top(S); cm = poly([(418, 720), (430, 676), (448, 652), (474, 640), (500, 632), (522, 622), (545, 606), (586, 690), (588, 822), (520, 826), (468, 822), (430, 795), (418, 745)], 2) * gaussian_filter(ins.astype(float), 1)
+        for n, sd, t in (("C", 2612961, .95), ("D", 2612962, .97), ("E", 2612963, .97)): crop_gen(O / f"sidetop_{n}.png", S, gt, cm, (376, 588, 648, 860), [O / "ref_top.png"], TOP_SIDE, sd, t, (1024, 1024))
+        sh = Image.new("RGB", (2520, 1540)); hb = (400, 40, 896, 754)
+        for i, n in enumerate(("B0", "B1", "B2", "C0", "C1", "C2")): sh.paste(Image.open(O / f"tqhead_{n}.png").crop((420, 40, 820, 540)).resize((415, 519), Image.LANCZOS), (i * 420, 0))
+        for i, n in enumerate("EFGHI"): sh.paste(Image.open(O / f"sidehead_{n}.png").crop(hb).resize((415, 597), Image.LANCZOS), (i * 420, 525))
+        for i, n in enumerate("CDE"): sh.paste(Image.open(O / f"sidetop_{n}.png").crop((376, 588, 648, 860)).resize((400, 400), Image.LANCZOS), (i * 420, 1130))
+        sh.paste(Image.open(O / "plate.png").resize((412, 580)), (2105, 530)); sh.paste(Image.fromarray(np.clip(g, 0, 255).astype(np.uint8)).crop(hb).resize((278, 400)), (1300, 1130))
+        for i, n in enumerate(("18", "19")): im = Image.open(O / f"yardstick/qira_{n}.png").convert("RGB"); im.thumbnail((440, 410)); sh.paste(im, (1620 + i * 450, 1125))
+        sh.save(O / "round2.jpg", quality=90); print("ROUND2_DONE")
