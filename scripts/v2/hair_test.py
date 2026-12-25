@@ -97,3 +97,25 @@ if __name__ == "__main__":
             png(m * 255., O / f"mask_style_{n}.png")
             for i, t in enumerate((.97, .98, .985, .99)): p = O / f"s{n}_{'abcd'[i]}.png"; M.crop_gen(p, B, g, m, BOX, [], BASE + TXT[n] + END, 2613300 + n * 10 + i, t, SIZE); fin(p, m); ps.append(p.with_name(p.stem + "_f.png"))
         S = Image.new("RGB", (4 * 484, 3 * 724)); [S.paste(Image.open(q).convert("RGB").crop(BOX), (i % 4 * 484, i // 4 * 724)) for i, q in enumerate(ps)]; S.save(O / "round_styles.jpg", quality=90); print("STYLES_DONE")
+    if cmd == "final":                                                         # final ... BASE s2 s4 s5 ; sheets + verification, no generation
+        picks = {3: O / "ref_forehead_base.png", 2: O / f"s2_{sys.argv[6]}_f.png", 4: O / f"s4_{sys.argv[7]}_f.png", 5: O / f"s5_{sys.argv[8]}_f.png"}; names = {1: "original_waves", 2: "straight_middle_part", 3: "high_ponytail", 4: "messy_bun", 5: "wet_slicked_back"}; m3 = rgb(O / "mask_total_3.png")[..., 0] > 0; A, REP = {1: F.astype(np.uint8)}, {}
+        D = O / "final"; D.mkdir(exist_ok=True); fmask = {}
+        for n, p in picks.items():
+            a = rgb(p); em = m3 | ((rgb(O / f"mask_style_{n}.png")[..., 0] > 0) if n != 3 else False); em &= ~PROT; fmask[n] = em
+            z = gaussian_filter((((Y > 196) & (Y < 250) & ((X < 560) | (X > 668)) & (X > 526) & (X < 700)) & em & (lum(a) > 118) & (a[..., 0] - a[..., 2] < 34)).astype(float), 2.2) * em; good = ((a[..., 0] - a[..., 2] > 36) & (lum(a) > 118) & (Y > 180) & (Y < 300) & (X > 520) & (X < 705)).astype(float); loc = nb(a, good, 9); a = over(a, np.clip(z * 1.5, 0, 1), loc * .97)          # glare at the brow tail
+            b = gaussian_filter(((a[..., 2] - a[..., 0] > 3) & em & (Y < 400) & (lum(a) < 130)).astype(float), 1.2) * em; x = lum(a); a = over(a, np.clip(b * 1.4, 0, 1), x[..., None] * np.stack([np.interp(x, _mid, _col[:, i]) for i in range(3)], -1)); a[~em] = F[~em]; A[n] = np.clip(np.rint(a), 0, 255).astype(np.uint8)
+        face = poly(FACE, .1) > .5
+        for n in (1, 2, 3, 4, 5):
+            q = D / f"QIRA_V2_hair_{n}_{names[n]}.png"; Image.fromarray(A[n]).save(q); a = rgb(q); d = np.abs(a - F).max(-1)
+            if n == 1: REP[names[n]] = dict(sha256=hashlib.sha256(q.read_bytes()).hexdigest(), identical_to_master=bool(d.max() == 0)); continue
+            REP[names[n]] = dict(sha256=hashlib.sha256(q.read_bytes()).hexdigest(), locked_face_pixels=int((PROT & face).sum()), locked_face_max_diff=int(d[PROT].max()), locked_face_changed_pixels=int((d[PROT] > 0).sum()), locked_share_of_visible_face_pct=round(100 * (PROT & face).sum() / face.sum(), 1), face_edge_rim_mean_diff=round(float(d[face & ~PROT].mean()), 1), outside_mask_changed_pixels=int((d[~fmask[n]] > 0).sum()), edited_area_pct_of_image=round(100 * fmask[n].mean(), 1))
+        core = binary_erosion(FORE, iterations=8) & ~face; k = [np.abs(A[3].astype(int) - A[n].astype(int)).max(-1)[core] for n in (4, 5)]; REP["forehead_reference"] = dict(pixels=int(core.sum()), max_diff_bun_vs_ponytail=int(k[0].max()), max_diff_wet_vs_ponytail=int(k[1].max())); hp = lum(A[2].astype(float)) < 70; REP["forehead_reference"]["straight_identical_share_pct"] = round(100 * float((np.abs(A[3].astype(int) - A[2].astype(int)).max(-1)[core] == 0).mean()), 1)
+        (D / "verification.json").write_text(json.dumps(REP, indent=1)); L = ["1 ORIGINAL (control)", "2 STRAIGHT, MIDDLE PART", "3 HIGH PONYTAIL", "4 MESSY BUN", "5 WET, SLICKED BACK"]; ft = ImageFont.load_default(size=34)
+        def grid(rows, w, h, out):
+            S = Image.new("RGB", (5 * (w + 10), len(rows) * (h + 56)), (12, 12, 12)); dr = ImageDraw.Draw(S)
+            for r_, (t, ims) in enumerate(rows):
+                for i, im in enumerate(ims): S.paste(im.resize((w, h), Image.LANCZOS), (i * (w + 10), r_ * (h + 56) + 50)); dr.text((i * (w + 10) + 8, r_ * (h + 56) + 6), (L[i] if r_ == 0 else t if i == 0 else ""), fill=(255, 210, 0), font=ft)
+            S.save(out, quality=89)
+        P5 = [Image.fromarray(A[n]) for n in (1, 2, 3, 4, 5)]; grid([("", P5)], 760, 1070, D / "sheet_1_hairstyles.jpg"); grid([("", [i.crop((492, 70, 732, 410)) for i in P5])], 720, 1020, D / "sheet_2_faces.jpg")
+        bx = (512, 128, 716, 400); iso = lambda a, k: Image.fromarray(np.where(gaussian_filter(k.astype(float), .7)[..., None] > .5, a, 18).astype(np.uint8)).crop(bx); whole = face | FORE; hr = {n: (lum(gaussian_filter(A[n].astype(float), (1, 1, 0))) < 72) & (Y < 215) & ~face for n in A}
+        grid([("", [iso(A[n], face) for n in (1, 2, 3, 4, 5)]), ("Inner face plus exposed forehead (hair removed)", [iso(A[n], whole & ~hr[n]) for n in (1, 2, 3, 4, 5)]), ("Difference from the master inside the face, x8", [Image.fromarray(np.where(face[..., None], np.clip(np.abs(A[n].astype(int) - A[1].astype(int)) * 8, 0, 255), 18).astype(np.uint8)).crop(bx) for n in (1, 2, 3, 4, 5)])], 600, 800, D / "sheet_3_inner_face.jpg"); print("FINAL", json.dumps(REP))
