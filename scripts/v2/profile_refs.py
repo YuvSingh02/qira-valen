@@ -32,17 +32,26 @@ def guide():
         d.line(curve(pts, 60), fill=c, width=w, joint="curve")
     for i in range(26): a = R.random(); d.line(curve([(350 + 20 * a, 240), (340 + 34 * a, 300), (352 + 40 * a, 370), (385 + 50 * a, 440 + 10 * a)], 40), fill=HC, width=int(R.uniform(1, 3) * K))          # a few wispy bang strands
     P([(560, 1085), (600, 1070), (640, 1290), (596, 1290)], (34, 58, 160)); a = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.LANCZOS)).astype(float); xx = np.arange(W)[None, :, None]; a += 10 * (1 - xx / W) + gaussian_filter(R.normal(0, 1, (H, W)), 1)[..., None] * 6; return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def soft_hair(im):
+    """same face outline; hair and strap become a soft, uneven dark haze so that real hair is drawn"""
+    a = np.asarray(im).astype(float); f = Image.new("L", (W * K, H * K), 0); ImageDraw.Draw(f).polygon(curve(FRONT) + curve(JAW, 80) + [(560 * K, 640 * K), (452 * K, 470 * K), (400 * K, 330 * K), (356 * K, 250 * K)], fill=255); f = np.asarray(f.resize((W, H), Image.LANCZOS)) / 255.
+    R = np.random.default_rng(11); yy, xx = np.mgrid[0:H, 0:W].astype(float); n1, n2 = (gaussian_filter(R.normal(0, 1, (H, W)), 28) for _ in "ab"); dx, dy = 34 * n1 / n1.std(), 26 * n2 / n2.std(); far = np.clip((xx - 480) / 200, 0, 1) * np.clip((yy - 60) / 200, .25, 1)
+    from scipy.ndimage import map_coordinates
+    b = np.stack([map_coordinates(gaussian_filter(a[..., c], 9), [yy + dy * far, xx + dx * far], order=1, mode="nearest") for c in range(3)], -1); w = gaussian_filter(R.normal(0, 1, (H, W)), (34, 9)); dark = gaussian_filter((b @ [.3, .59, .11] < 95).astype(float), 5); b = b * (1 + .22 * dark * w / w.std())[..., None]
+    f = gaussian_filter(f, 1.2)[..., None]; return Image.fromarray(np.clip(a * f + b * (1 - f), 0, 255).astype(np.uint8))
 def silhouette():
     im = Image.new("L", (W * K, H * K), 0); ImageDraw.Draw(im).line(curve(FRONT) + curve(JAW, 80), fill=255, width=3 * K); return im.resize((W, H), Image.LANCZOS)
 PROMPT = ("Turn the first image into a real photograph: a strict side view of a woman's head, exact 90 degree profile, nose pointing to the {0}. Keep the outline of the first image exactly: forehead, straight nose with a soft rounded tip, lips, rounded chin and jaw line. Only the near eye is visible; the far eye, far lashes and far brow are hidden. "
           "She is the woman of the second and third images: same green-hazel eye, natural brow, lips, cheek, ear and skin tone. She is 25 years old, fresh soft cheeks, smooth under-eye, even skin with fine natural pores, no moles. Calm closed mouth with a very slight smile. "
           "Dark brown hair in loose tousled waves; soft curtain bangs parted in the middle and swept back from the forehead along the temple, not a straight fringe. Head and shoulders, plain light grey wall, soft even daylight, royal blue strap. Photorealistic photograph, 85mm lens, true-to-life colour, no make-up change.")
-ROUNDS = {1: dict(start=.965, add="")}
+HAIR = " The dark haze in the first image is only a placeholder: draw real hair there, long, thick and tousled with volume, exactly the hair of the second image, thousands of fine strands, loose irregular waves falling past the shoulder, soft wispy curtain bangs, a few flyaways. Clear skin in the same warm tone as the second image."
+ROUNDS = {1: dict(start=.965, add=""), 2: dict(start=.975, add=HAIR, soft=True)}
 def main():
     cmd = sys.argv[1]; F, RF, O = (Path(p) for p in sys.argv[-3:]); O.mkdir(parents=True, exist_ok=True); g = guide(); GP = dict(left=O / "guide_left.png", right=O / "guide_right.png"); g.save(GP["left"]); g.transpose(Image.FLIP_LEFT_RIGHT).save(GP["right"])
+    GS = dict(left=O / "guide_soft_left.png", right=O / "guide_soft_right.png"); q = soft_hair(g); q.save(GS["left"]); q.transpose(Image.FLIP_LEFT_RIGHT).save(GS["right"])
     if cmd != "gen": return
     import body3 as b
-    assert hashlib.sha256(F.read_bytes()).hexdigest().startswith("f85f5e7d803e73fb"); n = int(sys.argv[2]); r = ROUNDS[n]; led = O / "ledger.json"; L = json.loads(led.read_text()) if led.exists() else []; ps = []
+    assert hashlib.sha256(F.read_bytes()).hexdigest().startswith("f85f5e7d803e73fb"); n = int(sys.argv[2]); r = ROUNDS[n]; GP = GS if r.get("soft") else GP; led = O / "ledger.json"; L = json.loads(led.read_text()) if led.exists() else []; ps = []
     for i, s in enumerate(("left", "right")):
         name = f"{s}profile_{n + 3}"; ps += [GP[s], O / f"{name}.png"]
         if name in L: print("skip", name); continue
