@@ -11,7 +11,8 @@ from masters import rgb, lum, over, poly, person, png, ss, X, Y, W, H
 cmd, FP, PP, O = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]); O.mkdir(parents=True, exist_ok=True); F, P = rgb(FP), rgb(PP); BOX, SIZE = (376, 0, 856, 720), (960, 1440)
 # protected inner face: visible skin, brows, eyes, nose, lips, cheeks, jaw, chin of the master
 FACE = [(603, 203), (626, 203), (636, 208), (645, 214), (651, 219), (660, 222), (669, 228), (682, 237), (692, 250), (697, 265), (697, 285), (693, 305), (688, 325), (678, 345), (664, 362), (654, 373), (640, 384), (620, 388), (600, 385), (583, 377), (566, 366), (552, 352), (542, 335), (535, 315), (531, 298), (528, 275), (527, 264), (537, 249), (547, 238), (557, 228), (567, 222), (580, 219), (590, 212)]
-PROT = binary_erosion(poly(FACE, .1) > .5, iterations=1)
+PROT = binary_erosion(poly(FACE, .1) > .5, iterations=1) & (binary_erosion(poly(FACE, .1) > .5, iterations=4) | ((X > 552) & (X < 668)))      # hair contact shadow at the face edge is not locked
+PROT |= poly([(592, 366), (650, 366), (642, 392), (640, 425), (596, 430), (597, 394)], .1) > .5                          # chin and neck joint stays original
 HULL = [(640, 50), (560, 50), (478, 92), (430, 158), (404, 228), (394, 300), (380, 380), (378, 456), (392, 520), (384, 570), (396, 614), (440, 634), (502, 634), (550, 592), (580, 560), (590, 480), (594, 430), (597, 394), (606, 389), (632, 389), (642, 392), (640, 425), (643, 500), (652, 545), (686, 590), (714, 626), (760, 634), (802, 650), (816, 604), (838, 592), (846, 520), (855, 484), (855, 330), (836, 220), (780, 118), (700, 62)]
 HAIRLINE = [(613, 141), (646, 146), (670, 160), (683, 182), (687, 206), (693, 226), (697, 246), (697, 268), (640, 262), (580, 262), (528, 268), (529, 246), (533, 226), (539, 206), (543, 182), (556, 160), (580, 146)]
 FORE = (poly(HAIRLINE, .1) > .5)
@@ -20,10 +21,10 @@ def nb(v, w, s): return gaussian_filter(v * w[..., None], (s, s, 0)) / np.maximu
 SK = nb(F, wsk, 14); far = gaussian_filter(wsk, 14) < .02; SK = np.where(far[..., None], nb(F, wsk, 45), SK); fc = F[165:205, 598:628].mean((0, 1))
 def wave(seed, sx, sy, a): n = gaussian_filter(np.random.default_rng(seed).normal(0, 1, (H, W)), (sy, sx)); return (1 + a * n / n.std())[..., None]
 HC = np.array([46., 36., 31.])
-BODY = poly([(566, 360), (563, 400), (561, 426), (546, 446), (502, 459), (446, 465), (398, 481), (380, 500), (376, 504), (376, 720), (856, 720), (856, 497), (850, 492), (828, 471), (800, 461), (728, 454), (680, 444), (665, 426), (662, 400), (662, 360)], 1.5)
+BODY = poly([(566, 360), (563, 400), (561, 426), (546, 446), (502, 455), (441, 459), (423, 465), (407, 474), (391, 488), (380, 500), (372, 520), (372, 720), (862, 720), (862, 500), (853, 491), (842, 482), (828, 473), (800, 461), (728, 454), (680, 444), (665, 426), (662, 400), (662, 360)], 1.5)
 def undressed():
     """master with the hair removed by hand-painted guide: wall, neck, shoulders, straps, ears, forehead"""
-    h = poly(HULL, 1); g = over(F, h, P); body = poly([(566, 360), (563, 400), (561, 426), (546, 446), (502, 459), (446, 465), (398, 481), (380, 500), (380, 660), (850, 660), (850, 492), (828, 471), (800, 461), (728, 454), (680, 444), (665, 426), (662, 400), (662, 360)], 2); g = over(g, h * body, SK)
+    h = poly(HULL, 1); g = over(F, h, P); body = BODY; g = over(g, h * body, SK)
     under = np.exp(-((Y - 396) / 16) ** 2) * (np.abs(X - 613) < 52) * body; g = g * (1 - .16 * under * h)[..., None]
     for pts in ([(468, 460), (492, 460), (500, 624), (462, 624)], [(730, 456), (756, 456), (766, 624), (727, 624)]): g = over(g, poly(pts, 1.2) * h, np.array([48., 66., 158.]))
     head = poly([(528, 262), (530, 300), (536, 318), (543, 338), (553, 354), (567, 368), (584, 379), (601, 388), (620, 391), (641, 387), (656, 376), (666, 364), (680, 347), (690, 326), (695, 306), (699, 286), (699, 262)], 1.5); g = over(g, head * h, SK)
@@ -57,10 +58,10 @@ _k = person(F) & (lum(F) < 105) & (Y < 640) & (Y > 70); _l, _v = lum(F)[_k], F[_
 def tint(a, m):
     """edited hair takes the master's own dark brown; brightness unchanged"""
     x = lum(a); u = x[..., None] * np.stack([np.interp(x, _mid, _col[:, i]) for i in range(3)], -1); sk = a[..., 0] - a[..., 2] > 24; FACEZ = gaussian_filter(binary_dilation((poly(HAIRLINE, .1) > .5) | PROT, iterations=5).astype(float), 1.5); w = (1 - FACEZ) * gaussian_filter(((gaussian_filter(x, 1) < 112) & ~sk & (a[..., 2] - a[..., 0] < 48) & (m > 0) & ((Y < 440) | (a[..., 2] - a[..., 0] < 20))).astype(float), 1.2); return over(a, w * .8, u)
-isk0 = lambda v: gaussian_filter(((v[..., 0] - v[..., 2] > 12) & (lum(v) > 84)).astype(float), 2) > .55
+isk0 = lambda v: gaussian_filter(((v[..., 0] - v[..., 2] > 12) & (lum(v) > 60)).astype(float), 2) > .55
 def membrane(r, m):
     """tone of NEW skin is bent to meet the untouched skin at every shared border (Laplace interpolation); untouched pixels never move"""
-    isk = lambda v: (v[..., 0] - v[..., 2] > 12) & (lum(v) > 84) & (v[..., 2] - v[..., 0] < 0); new = binary_erosion((m > .5) & isk(gaussian_filter(r, (1, 1, 0))) & (Y > 120), iterations=1); old = (m <= 0) & isk(gaussian_filter(S0, (1, 1, 0))) & (Y < 716) & (X > 372) & (X < 860)
+    isk = lambda v: (v[..., 0] - v[..., 2] > 12) & (lum(v) > 54) & (v[..., 2] - v[..., 0] < 0); new = binary_erosion((m > .5) & isk(gaussian_filter(r, (1, 1, 0))) & (Y > 120), iterations=1); old = (m <= 0) & isk(gaussian_filter(S0, (1, 1, 0))) & (Y < 716) & (X > 372) & (X < 860)
     dn, do = edt(~new), edt(~old); ring = (dn < 5) & (do < 5) & (new | old); D = nb(S0, old.astype(float), 3.0) - nb(r, new.astype(float), 3.0); D = np.clip(D, -70, 70); q = 3; sl = (slice(100, 720, q), slice(372, 862, q)); N, R_, V = new[sl] | ring[sl], ring[sl], D[sl]; c = np.where(R_[..., None], V, 0.); w = R_.astype(float)
     c = np.where(R_[..., None], V, nb(V, w, 12)); nb4 = lambda z: np.stack([np.roll(z, 1, 0), np.roll(z, -1, 0), np.roll(z, 1, 1), np.roll(z, -1, 1)]); k = N.astype(float); ks = nb4(k).sum(0)
     for _ in range(2500): u = (nb4(c * k[..., None])).sum(0) / np.maximum(ks, 1)[..., None]; c = np.where(R_[..., None], V, np.where((k > 0)[..., None] & (ks > 0)[..., None], u, c))
@@ -77,11 +78,11 @@ if __name__ == "__main__":
         for n in (2, 3, 4, 5): g, m = style(n); png(g, O / f"g{n}.png"); png(m * 255., O / f"m{n}.png")
     if cmd == "base":
         g, m = style(3); ps = []
-        for i, (sd, t) in enumerate(((2613212, .98), (2613215, .985), (2613221, .98), (2613222, .985), (2613223, .98))): p = O / f"s3_base{'abcde'[i]}.png"; M.crop_gen(p, F, g, m, BOX, [], BASE + TXT[3] + END, sd, t, SIZE); fin(p, m); ps.append(p.with_name(p.stem + "_f.png"))
+        for i, (sd, t) in enumerate(((2613222, .985), (2613224, .985))): p = O / f"s3_base{'abcde'[i]}.png"; M.crop_gen(p, F, g, m, BOX, [], BASE + TXT[3] + END, sd, t, SIZE); fin(p, m); ps.append(p.with_name(p.stem + "_f.png"))
         sheet(ps, O / "round_base.jpg"); print("BASE_DONE")
     if cmd in ("lock", "styles"):
-        _, m3 = style(3); fin(O / "s3_based.png", m3); png(rgb(O / "s3_based_f.png"), O / "ref_forehead_base.png"); B = rgb(O / "ref_forehead_base.png"); png(m3 * 255., O / "mask_total_3.png")
-        INNER = binary_erosion(FORE, iterations=4) | PROT; CAPR = gaussian_filter((binary_dilation(SKULL > .5, iterations=12) & (Y < 250)).astype(float), 2); PT = poly([(566, 104), (556, 4), (720, 2), (855, 50), (855, 464), (728, 457), (684, 446), (667, 430), (663, 402), (664, 380), (683, 354), (698, 320), (704, 304), (719, 296), (720, 240), (716, 196), (706, 150), (690, 116)], 1.5) * (1 - PROT)
+        _, m3 = style(3); fin(O / f"s3_base{sys.argv[5]}.png", m3); png(rgb(O / f"s3_base{sys.argv[5]}_f.png"), O / "ref_forehead_base.png"); B = rgb(O / "ref_forehead_base.png"); png(m3 * 255., O / "mask_total_3.png")
+        INNER = binary_erosion(FORE, iterations=7) | PROT; CAPR = gaussian_filter((binary_dilation(SKULL > .5, iterations=12) & (Y < 250)).astype(float), 2); PT = poly([(566, 104), (556, 4), (720, 2), (855, 50), (855, 464), (728, 457), (684, 446), (667, 430), (663, 402), (664, 380), (683, 354), (698, 320), (704, 304), (719, 296), (720, 240), (716, 196), (706, 150), (690, 116)], 1.5) * (1 - PROT)
         clean = over(B, PT * (1 - BODY * (Y > 440)), P); hold = lambda m, keep: np.where(keep, 0, m * (1 - gaussian_filter(keep.astype(float), 1.2)))
     if cmd == "styles":
         S0 = B; jobs = {}; g2, _ = style(2); hp = poly([(613, 80), (566, 88), (522, 118), (498, 170), (490, 260), (484, 380), (474, 500), (466, 646), (552, 650), (560, 520), (556, 420), (544, 372), (528, 320), (523, 270), (530, 226), (548, 184), (580, 154), (613, 138), (646, 154), (678, 184), (696, 226), (702, 270), (698, 320), (684, 372), (672, 420), (668, 520), (676, 650), (762, 646), (752, 500), (742, 380), (736, 260), (728, 170), (704, 118), (660, 88)], .1) > .5
