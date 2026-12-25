@@ -17,7 +17,7 @@ if sys.argv[1] == "build":
         for a, (st, e) in ARMS.items():
             if e != el: continue
             for s, o in zip(SEEDS, src):
-                w = copy.deepcopy(o); V = lambda i: next(n for n in w["nodes"] if n["id"] == i)["widgets_values"]; assert V(7)[:3] == [s, "fixed", 8]; V(28)[:2] = [LORA.format(1500), st]; V(20)[0] = f"qira_bench/{key(a, s)}"; assert len(diff(o, w)) == 3
+                w = copy.deepcopy(o); V = lambda i: next(n for n in w["nodes"] if n["id"] == i)["widgets_values"]; assert V(7)[:3] == [s, "fixed", 8]; V(28)[:2] = [LORA.format(1500), st]; V(20)[0] = f"qira_bench/{key(a, s)}"; assert len(diff(o, w)) == 2 + (st != 0.96)   # F05 already used 0.96
                 assert sum("Lora" in n["type"] for n in w["nodes"]) == 1 + el; g = O / "wf" / f"{key(a, s)}.json"; g.write_text(json.dumps(w)); plan.append(dict(file=str(g), step=1500, prompt_id=f"{a}_{s}", seed=s, arm=a))
     assert len(plan) == 12; (O / "plan.json").write_text(json.dumps(plan)); print("BENCH_WORKFLOWS_OK 12"); sys.exit()
 sys.path.insert(0, "/workspace/acfs/scripts/generation"); import run_ccc_pilot as P
