@@ -92,6 +92,10 @@ def guide_side(c):
 FRONT = ("Turn this into a real photograph. Keep the woman's face, long dark wavy hair with bangs, neck and shoulders exactly as they are, and keep the outline of her body exactly as in the reference. The painted body becomes a real, natural adult body: a visibly full, heavy, naturally rounded bust filling the top, a narrow defined waist, "
          "wide rounded hips and full thighs, with soft realistic anatomy. She stands upright and neutral, facing the camera, weight on both feet, arms relaxed and slightly away from her torso, seen from head to knees. She wears a plain solid royal blue two-piece bikini, opaque and lined: a supportive full-cup top without any cut-outs and with wide straps, and classic mid-rise full-coverage bottoms. "
          "Her skin has one even natural tone everywhere, matching her face and shoulders, warm light-tan, with fine real skin texture, clear skin. Soft daylight from the window on the left, plain light grey wall. Photorealistic photograph, 50mm lens, true-to-life colour.")
+COMMON = ("Turn the first image into a real photograph of the same woman as in the second image, in the same room at the same distance. Keep the body outline, pose and framing exactly as in the first image. The painted body becomes a real, natural adult body: a full, naturally rounded bust, a narrow defined waist, wide rounded hips and full thighs, soft realistic anatomy. "
+          "Neutral upright standing posture, weight on both feet, arms relaxed, seen from head to knees. She wears the same plain solid royal blue two-piece bikini as in the second image, opaque and lined, with wide straps and classic mid-rise full-coverage bottoms. Same warm light-tan skin tone, even everywhere, fine real skin texture, clear skin. Same soft daylight from the window on the left, same light grey wall. Photorealistic photograph, 50mm lens, true-to-life colour. ")
+SIDE = COMMON + "True side view, exact 90 degree profile: her whole body and her face point to the left, towards the window. Her face is in pure profile with the same features as in the second image, bangs, calm closed mouth, only one eye visible. Long dark brown wavy hair falls behind her shoulder. One arm hangs at her side."
+BACK = COMMON + "True rear view: she faces away from the camera, her back is to us, her face is not visible. Long dark brown wavy hair falls down her upper back to just below the shoulder blades. The back of the bikini top is a plain wide band with two straps, the bottoms fully cover the seat."
 B = "http://127.0.0.1:8388"; COMFY = Path("/workspace/acfs-env/ComfyUI"); L = lambda n, k=0: [str(n), k]
 J = lambda u, b=None: json.loads(urllib.request.urlopen(urllib.request.Request(B + u, json.dumps(b).encode() if b else None, {"Content-Type": "application/json"}), timeout=60).read())
 def gen(out, prompt, refs, seed, start=1.0, init=None, mask=None, w=W, h=H):
@@ -122,7 +126,7 @@ def prep(twin, O):
     solid = K > .98; m = binary_dilation(~solid & (Y > 480 - 0 * X), iterations=10) | (X < OX + 30) | (X > OX + 916); png(m * 255., O / "mask_front.png"); return c, K
 if __name__ == "__main__":
     cmd, twin, O = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); O.mkdir(parents=True, exist_ok=True)
-    if cmd == "front": assert hashlib.sha256(twin.read_bytes()).hexdigest() == TWIN, "not the Krea-only twin"
+    if cmd != "guide": assert hashlib.sha256(twin.read_bytes()).hexdigest() == TWIN, "not the Krea-only twin"
     c, K = prep(twin, O)
     if cmd == "front":
         G, C, M = O / "guide_front.png", O / "canvas.png", O / "mask_front.png"
@@ -130,3 +134,9 @@ if __name__ == "__main__":
         def comp(n): r = np.asarray(Image.open(O / f"front_{n}_raw.png").convert("RGB")).astype(float); png(r * (1 - K[..., None]) + c * K[..., None], O / f"front_{n}.png")
         for n, seed in (("J", 2612802), ("K", 2612811), ("L", 2612812), ("M", 2612813)): gen(O / f"front_{n}_raw.png", FRONT, [G, C], seed, .97, G, M); comp(n)
         sh = Image.new("RGB", (4 * 608, 856)); [sh.paste(Image.open(p).resize((608, 856), Image.LANCZOS), (i * 608, 0)) for i, p in enumerate(sorted(q for q in O.glob("front_[J-M].png") if not q.stem.endswith("raw")))]; sh.save(O / "front_variants3.jpg", quality=92); print("FRONT_DONE")
+    if cmd == "views":                                                          # after the front passed: views <front letter>
+        F = O / f"front_{sys.argv[4]}.png"
+        for v, pr in (("side", SIDE), ("back", BACK)):
+            G = O / f"guide_{v}.png"; [gen(O / f"{v}_{n}.png", pr, [G, F], sd, st, G) for n, sd, st in (("A", 2612821, .97), ("B", 2612822, .97), ("C", 2612823, .98), ("D", 2612824, 1.0))]
+            sh = Image.new("RGB", (4 * 608, 856)); [sh.paste(Image.open(O / f"{v}_{n}.png").resize((608, 856), Image.LANCZOS), (i * 608, 0)) for i, n in enumerate("ABCD")]; sh.save(O / f"{v}_variants.jpg", quality=90)
+        print("VIEWS_DONE")
