@@ -7,26 +7,26 @@ import pilot as T, pilot_ccc as K, test9b as N
 O = T.Q / "dataset"; O.mkdir(parents=True, exist_ok=True); H = lambda k: T.O / f"refs/head_{k}.png"; BACK = T.body("back")
 HAIR = {"W": T.WAVY, "S": T.STRAIGHT, "P": T.TAIL, "B": T.BUN, "T": T.WET}; ANG = {"L": T.L34, "R": T.R34, "PL": T.LP, "PR": T.RP, "SM": T.SMILE}
 HT = {"W": "Loose wavy dark hair, curtain bangs.", "S": "Long straight dark hair, middle part, no bangs.", "P": "Dark hair in a high ponytail, bare forehead.", "B": "Dark hair in a messy bun, bare forehead.", "T": "Wet dark hair slicked back, bare forehead."}
-WHO = "the same 25-year-old woman"; FACE = " She looks 25: fresh young face, clear natural skin, green-hazel eyes. Same face as the reference. Realistic smartphone photo, neutral colours."; BODY = " Same body as the reference: full bust, defined waist, wide rounded hips, full thighs."
+WHO = "the same 25-year-old woman"; FACE = " She looks 25: fresh young face, clear natural skin, green-hazel eyes. Same face as the reference. Realistic smartphone photo, neutral colours."; BODY = " Same body as the reference: full bust, narrow waist, very wide rounded hips, full thighs."
 TALL, PORT = (960, 1344), (1024, 1280)
 # row: (hair, slot picture: H = head of the hairstyle reference or an angle, kind: B body / R rear / C close-up, text before the hair, text after the hair)
 R = {
- "001": ("W", "H", "B", "Head-to-knees studio photo of {w}, facing the camera, relaxed, arms at her sides, calm neutral face.", "Plain black bikini. Light grey backdrop, soft window daylight."),
- "003": ("W", "PR", "B", "Head-to-knees photo of {w} walking along the water, seen in right profile, face pointing right, soft smile.", "Plain emerald green bikini. Beach, golden hour."),
- "006": ("T", "H", "R", "Head-to-knees photo from behind: {w} stands with her back to the camera, face not visible, arms relaxed.", "Plain teal bikini, full-coverage bottoms. Beside a swimming pool, tree shade."),
- "010": ("P", "L", "R", "Head-to-knees photo from behind: {w} looks back over her shoulder with a playful smile, one hand holds a straw sun hat at her side.", "Plain white bikini, full-coverage bottoms. Beach, direct sun."),
+ "001": ("W", "H", "B", "Photo from head to below the knees, both knees visible: {w}, facing the camera, relaxed, arms at her sides, calm neutral face.", "Plain black bikini. Light grey backdrop, soft window daylight."),
+ "003": ("W", "PR", "B", "Photo from head to below the knees, both knees visible: {w} walking along the water, seen in right profile, face pointing right, soft smile.", "Plain emerald green bikini. Beach, golden hour."),
+ "006": ("T", "H", "R", "Photo from behind, from head to below the knees: {w} stands with her back to the camera, face not visible, arms relaxed.", "Plain teal bikini, full-coverage bottoms. Beside a swimming pool, tree shade."),
+ "010": ("P", "L", "R", "Photo from behind, from head to below the knees: {w} looks back over her shoulder with a playful smile, one hand holds a straw sun hat at her side.", "Plain white bikini, full-coverage bottoms. Beach, direct sun."),
  "011": ("T", "H", "B", "Photo from slightly below: {w} sits on the edge of a swimming pool, hands resting beside her, thoughtful look.", "Plain chocolate brown bikini. Evening, soft pool lights."),
- "013": ("W", "SM", "B", "Head-to-knees photo of {w} jogging slowly in a park, turned slightly to the right, laughing, teeth visible.", "Grey matching sports set. Overcast daylight."),
- "015": ("W", "L", "B", "Knees-up photo of {w} leaning against a gym wall, head turned three-quarters to the left, talking to someone off camera.", "Plum leggings and plum tank top. Window light and gym lamps."),
+ "013": ("W", "SM", "B", "Photo from head to below the knees, both knees visible: {w} jogging slowly in a park, turned slightly to the right, laughing, teeth visible.", "Grey matching sports set. Overcast daylight."),
+ "015": ("W", "L", "B", "Photo from head to knees: {w} leaning against a gym wall, head turned three-quarters to the left, talking to someone off camera.", "Plum leggings and plum tank top. Window light and gym lamps."),
  "018": ("B", "R", "B", "Waist-up photo of {w} reading her smartphone, head turned three-quarters to the right, surprised, raised brows.", "White zip running top. City street, direct sun."),
  "019": ("S", "PL", "B", "Waist-up photo of {w} in left profile, face pointing left, stretching one arm across her chest, thoughtful.", "Navy running top. Park, golden hour."),
  "029": ("B", "SM", "B", "Waist-up front photo of {w} leaning on a kitchen counter, laughing, teeth visible.", "Navy striped long-sleeved top. Daylight and a warm lamp."),
  "030": ("W", "L", "B", "Waist-up photo of {w} with arms crossed, head turned three-quarters to the left, confident serious look.", "Black fitted bodysuit, black trousers. Hotel room, soft side light."),
- "035": ("P", "H", "B", "Head-to-knees photo of {w} standing on a city street, facing the camera, hands in her jacket pockets, neutral face.", "Tan jacket, white t-shirt, black jeans. Overcast daylight."),
- "037": ("W", "L", "B", "Knees-up photo of {w} in a coffee shop, turned three-quarters to the left, soft smile, waving with one hand.", "Yellow top, grey jeans. Window light and warm lamps."),
+ "035": ("P", "H", "B", "Photo from head to below the knees, both knees visible: {w} standing on a city street, facing the camera, hands in her jacket pockets, neutral face.", "Tan jacket, white t-shirt, black jeans. Overcast daylight."),
+ "037": ("W", "L", "B", "Photo from head to knees: {w} in a coffee shop, turned three-quarters to the left, soft smile, waving with one hand.", "Yellow top, grey jeans. Window light and warm lamps."),
  "039": ("S", "R", "B", "Waist-up photo of {w} in a kitchen, arms crossed, head turned three-quarters to the right, annoyed frown.", "White shirt, blue jeans. Cool indoor light."),
  "043": ("W", "H", "R", "Full-length photo from behind: {w} walks towards tall hotel windows, back to the camera, face not visible.", "Long red evening dress. Bright backlight from the windows."),
- "044": ("S", "R", "B", "Knees-up photo of {w} turning around in a night bar, head three-quarters to the right, surprised, one hand raised.", "Short black dress. Direct phone flash."),
+ "044": ("S", "R", "B", "Photo from head to knees: {w} turning around in a night bar, head three-quarters to the right, surprised, one hand raised.", "Short black dress. Direct phone flash."),
  "056": ("W", "L", "B", "Waist-up photo of {w} sitting on a sofa, turned three-quarters to the left, soft smile.", "Cream cardigan over a white shirt. Living room, bright window behind her."),
  "020": ("W", "L", "C", "Head-and-shoulders photo of {w}, head turned three-quarters to the left, annoyed frown, holding a takeaway coffee.", "Black sports jacket. Coffee shop, cool light."),
  "023": ("W", "H", "C", "Close-up front portrait of {w}, calm neutral face.", "White ribbed t-shirt. Bedroom, soft window daylight."),
@@ -41,7 +41,9 @@ R = {
  "054": ("W", "H", "C", "Head-and-shoulders photo from slightly below: {w} rests after training, neutral face.", "Oversized navy sweatshirt. Gym, bright window behind her."),
  "057": ("B", "H", "C", "Close-up front portrait of {w}, soft smile, one hand adjusting her scarf.", "Wool scarf, camel coat. Park, overcast daylight."),
  "060": ("W", "L", "C", "Head-and-shoulders photo of {w} from behind, glancing down over her shoulder, shy look.", "White knit scarf, grey wool coat. City street, overcast daylight.")}
-OVER = {}                                                       # attempt -> row -> changed fields (same tuple), decided after review
+OVER = {2: {
+ "001": ("W", "H", "B", "Keep the figure, hip width, pose and framing of the first image exactly, down to both knees: {w}, facing the camera, calm neutral face.", "Plain black bikini. Light grey studio backdrop, soft window daylight."),
+ "003": ("W", "PR", "B", "Side view photo from head to below the knees: {w} walks along the water, strict right profile, nose pointing to the right edge, only one eye visible, soft smile.", "Plain emerald green bikini. Beach, golden hour.")}}                                                       # attempt -> row -> changed fields (same tuple), decided after review
 def spec(row, n):
     v = R[row]
     for k in sorted(OVER):
