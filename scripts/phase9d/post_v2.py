@@ -18,11 +18,11 @@ def sheet(cells, w, h, out, title, cols=4):
     for k, (l, p) in enumerate(cells): x, y = k % cols * (w + 8), 44 + k // cols * (h + 34); d.text((x + 6, y + 5), l, fill=(255, 210, 0), font=F(20)); S.paste(tile(p, w, h), (x, y + 32))
     S.save(out, quality=94)
 for p in plan:
-    n, it, r, pr = p["ref"], IT[p["ref"]], R[p["ref"]], []; s = json.load(open(W / "run/sent" / f"{p['key']}.json")); f = json.load(open(W1 / "inputs/proven_sent" / ("9d_P9D_01.json" if n == "12" else f"{p['f05']}.json"))); a, b = copy.deepcopy(s), copy.deepcopy(f)
+    n, it, r, pr = p["ref"], IT[p["ref"]], R[p["ref"]], []; s = json.load(open(W / "run/sent" / f"{p['key']}.json")); f = json.load(open(W1 / "inputs/proven_sent" / ("9d_P9D_01.json" if it["mode"] == "text" else f"{p['f05']}.json"))); a, b = copy.deepcopy(s), copy.deepcopy(f)
     if (s["28"]["inputs"]["lora_name"], s["28"]["inputs"]["strength_model"]) != ("qira/Q1r4V4l3n_krea2_v1_000001500.safetensors", 0.8): pr.append("LoRA")
     if s["4"]["inputs"]["text"] != it["prompt"] or (it["mode"] == "pose" and s["103"]["inputs"]["prompt"] != it["prompt"]): pr.append("prompt")
     if s["7"]["inputs"]["seed"] != it["seed"] or (s["6"]["inputs"]["width"], s["6"]["inputs"]["height"]) != (it["width"], it["height"]): pr.append("seed or size")
-    free = [("28", "lora_name"), ("28", "strength_model"), ("4", "text"), ("103", "prompt"), ("20", "filename_prefix")] + ([("7", "seed"), ("6", "width"), ("6", "height")] if n == "12" else [])   # 12 has no text-only F05 job: compared with F05's text job 01
+    free = [("28", "lora_name"), ("28", "strength_model"), ("4", "text"), ("103", "prompt"), ("20", "filename_prefix")] + ([("7", "seed"), ("6", "width"), ("6", "height")] if it["mode"] == "text" else [])   # 04 and 12 have no text-only F05 job: compared with F05's text job 01
     for q in (a, b):
         for x in q.values(): x.pop("_meta", 0)
         for x, k in free: q.get(x, {}).get("inputs", {}).pop(k, None)

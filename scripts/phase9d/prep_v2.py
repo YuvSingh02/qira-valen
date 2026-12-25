@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Phase 9D revision 2 (checkpoint 1500 only): body wording, clothing and framing rewritten after re-inspecting the 13 references.
-Owner (2026-12-25): run only 04, 06, 08, 11, 12; 12 text-only. The other 8 prompts are prepared and NOT run.
+Owner (2026-12-25): run only 04, 06, 08, 11, 12; 04 and 12 text-only. The other 8 prompts are prepared and NOT run.
 The 13 proven F05 workflows are rebuilt by F05's own builders; only LoRA file, strength, prompt and output name change (diff asserted).
   prep_v2.py config | prep_v2.py build ACFS UPSTREAM OUT"""
 import copy, json, re, subprocess, sys
@@ -36,17 +36,17 @@ if __name__ == "__main__":
     if sys.argv[1] == "config":
         it = [dict({"approved": i["ref"] in APPROVED}, **dict({k: i[k] for k in ("ref", "mode", "seed", "width", "height", "pose_strength")}, deviation=DEV.get(i["ref"]), prompt=f"{QID} {S[i['ref']]} {QB}")) for i in OLD["images"]]
         for i in it:
-            if i["ref"] == "12": i.update(mode="text", pose_strength=None)
+            if i["ref"] in ("04", "12"): i.update(mode="text", pose_strength=None)
         assert len(it) == 13 and all(i["prompt"].count("Q1r4V4l3n") == 1 for i in it); CFG.write_text(json.dumps(dict(status="approved to run: 04, 06, 08, 11, 12; the rest prepared, not run", checkpoint=1500, character_strength=STRENGTH, elusarca_strength=0.6, steps=8, budget=5, deviation_all=DEV["all"], images=it), indent=1, ensure_ascii=False)); print("CONFIG_OK"); sys.exit()
     A, up, out = Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve(), Path(sys.argv[4]).resolve(); c = json.load(open(CFG))
     subprocess.run([sys.executable, str(R / "scripts/phase9d/prep.py"), "build", str(A), str(up), str(out / "v1")], check=True); (out / "v2").mkdir(parents=True, exist_ok=True); plan = []
     src = {re.search(r"P9D_(\d\d)", Path(p["file"]).name).group(1): Path(p["file"]) for m in ("text", "pose") for p in json.load(open(out / f"v1/f05_{m}/plan.json"))}
-    t = json.load(open(A / "configs/phase9d_text_prompts.json")); x = next(i for i in json.load(open(A / "configs/phase9d_pose_prompts.json"))["images"] if i["shot"] == 12); t["images"] = [dict(x, pose_strength=None, arm="P9D_text")]
-    (out / "text12.json").write_text(json.dumps(t)); subprocess.run([sys.executable, str(A / "scripts/eval/make_krea_7a_workflows.py"), "--repo", str(A), "--out", str(out / "text12"), "--config", str(out / "text12.json"), "--tag", "phase9d"], check=True); src["12"] = Path(json.load(open(out / "text12/plan.json"))[0]["file"])   # F05's text-only builder for 12
+    t = json.load(open(A / "configs/phase9d_text_prompts.json")); t["images"] = [dict(x, pose_strength=None, arm="P9D_text") for x in json.load(open(A / "configs/phase9d_pose_prompts.json"))["images"] if x["shot"] in (4, 12)]
+    (out / "text12.json").write_text(json.dumps(t)); subprocess.run([sys.executable, str(A / "scripts/eval/make_krea_7a_workflows.py"), "--repo", str(A), "--out", str(out / "text12"), "--config", str(out / "text12.json"), "--tag", "phase9d"], check=True); src.update({re.search(r"P9D_(\d\d)", Path(p["file"]).name).group(1): Path(p["file"]) for p in json.load(open(out / "text12/plan.json"))})   # 04 and 12 text-only (04: its skeleton holds the dropped lifted leg)
     for it in sorted([i for i in c["images"] if i["approved"]], key=lambda i: (i["mode"] != "text", i["ref"])):
         o = json.loads(src[it["ref"]].read_text()); w = copy.deepcopy(o); ix = {n["id"]: i for i, n in enumerate(w["nodes"])}; V = lambda i: w["nodes"][ix[i]]["widgets_values"]; key = f"P9DQ2_{it['ref']}_c1500_s{it['seed']}"
         V(28)[:2] = [LORA.format(1500), STRENGTH]; V(4)[0] = it["prompt"]; V(20)[0] = f"p9d_qira_v2/{key}"; ok = {(28, 0), (28, 1), (4, 0), (20, 0)}
         if it["mode"] == "pose": V(103)[0] = it["prompt"]; ok.add((103, 0))
         assert V(7)[0] == it["seed"] and V(6)[:2] == [it["width"], it["height"]] and set(diff(o, w)) == {f"/nodes/{ix[n]}/widgets_values/{k}" for n, k in ok}, key
         f = out / "v2" / f"{key}.json"; f.write_text(json.dumps(w, indent=1)); plan.append(dict(file=str(f), step=1500, prompt_id=it["ref"], seed=it["seed"], ref=it["ref"], mode=it["mode"], key=key, f05=src[it["ref"]].stem))
-    assert [p["ref"] for p in plan] == ["12", "04", "06", "08", "11"]; (out / "plan.json").write_text(json.dumps(plan, indent=1)); print("P9DQ2_WORKFLOWS_OK", len(plan))
+    assert [p["ref"] for p in plan] == ["04", "12", "06", "08", "11"]; (out / "plan.json").write_text(json.dumps(plan, indent=1)); print("P9DQ2_WORKFLOWS_OK", len(plan))

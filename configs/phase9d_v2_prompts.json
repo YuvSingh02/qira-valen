@@ -43,11 +43,11 @@
   {
    "approved": true,
    "ref": "04",
-   "mode": "pose",
+   "mode": "text",
    "seed": 94004,
    "width": 960,
    "height": 1280,
-   "pose_strength": 0.4,
+   "pose_strength": null,
    "deviation": "Regular-cut grey bikini bottoms, standing with both feet down instead of the lifted open leg; no navel piercing.",
    "prompt": "Q1r4V4l3n, a beautiful fictional 25-year-old woman with long, voluminous dark chocolate brown hair in loose waves with loose curtain bangs, bright hazel-green eyes, fair, warm natural complexion and soft facial features. She has a naturally fuller bust, a defined waist, proportionately wider hips and a rounded, balanced hourglass silhouette, with realistic anatomical proportions. Preserve her established facial identity. Minimal makeup, natural lips, realistic skin texture. A mirror selfie in a bedroom, camera at chest height, tilted slightly clockwise, about one metre from the mirror, framed from just above her head to mid-thigh, her body filling the left and centre of the frame. She stands upright facing the mirror with both feet on the floor, her weight on one hip. Loose black cropped hoodie with long sleeves and black drawstrings ending above her waist, and plain grey regular-cut bikini bottoms with full coverage. Her raised hand holds a dark grey iPhone Pro in a clear case upright against the right side of her face, covering that eye; the other eye looks at the phone screen, lips relaxed. Her other arm hangs down at the left edge. The white mirror frame with two large round vanity bulbs runs down the right side at a slant, clothes on a rail at the upper right, an unmade white bed at the left, light wood floor. Soft cool daylight. Casual photo taken with a recent iPhone main camera, natural smartphone processing, true-to-life colour, slight noise in the shadows, skin with visible pores, fine facial hair and small natural blemishes, flyaway hairs, real fabric texture and creases, no retouching, no text or logos."
   },
