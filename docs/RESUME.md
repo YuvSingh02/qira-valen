@@ -77,3 +77,4 @@ Final dataset: `dataset/final_v2` (36, frozen). Training pairs: `dataset/trainin
 - 2026-12-25: short prompts with the Qira LoRA (12 images): 0.80 meets 4 of 6 briefs, 0.96 1 of 6. Use short prompts at 0.80. `docs/audit/short_lora.md`. **Gate: owner review.**
 
 - 2026-12-25: V2 feasibility audit (read-only): dataset work should fit on the 16 GB instance; Klein 9B still to be proven with one test edit. `docs/audit/v2_feasibility.md`. **Gate: owner approval and licence decision.**
+- 2026-12-25: Klein 4B test done (docs/audit/klein4b_test.md): compatible, result not master quality. Waiting for user review.
