@@ -59,3 +59,5 @@
 - 2026-12-25: body wording test (3 images): prompt wording barely changes the body. `docs/audit/body_wording_test.md`. **Gate: owner decides on a new master body.**
 
 - 2026-12-25: body benchmark (12 images): higher character strength brings back about half of C5's shape; Elusarca does not slim her. `docs/audit/body_benchmark.md`. **Gate: owner review.**
+
+- 2026-12-25: swimwear benchmark (9 images): face consistent, body still narrower than C5, framing stops at mid-thigh. `docs/audit/swim_benchmark.md`. **Gate: owner review.**
