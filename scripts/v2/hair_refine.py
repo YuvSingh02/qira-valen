@@ -122,7 +122,7 @@ def tailfix(a):
     z = soft((X > 690) & (X < 775) & (Y > 300) & (Y < 458) & (a[..., 0] - a[..., 2] > 26) & (lum(a) > 70) & (edt(~FACE) > 8) & (T.BODY < .4) & ~((X < 722) & (Y < 306)), .8); near = soft(binary_closing((lum(a) < 60) & (X > 690) & (Y > 300), iterations=4), 1); return over(a, np.clip(z * 1.6, 0, 1) * near, HC * 1.25)
 def bunfix(a):
     """dark sliver behind the right jaw becomes wall"""
-    z = soft((X > 684) & (X < 708) & (Y > 303) & (Y < 372) & (edt(~FACE) > 2.0) & ((lum(a) < 135) | (lum(a) > 170)), 1.0) * ~PROT; return over(a, np.clip(z * 1.8, 0, 1), P)
+    z = soft((X > 684) & (X < 708) & (Y > 303) & (Y < 372) & (edt(~FACE) > 2.0) & ((lum(a) < 135) | (lum(a) > 170)) & ((Y > 309) | ((X < 701) & (lum(a) < 80))), 1.0) * ~PROT; return over(a, np.clip(z * 1.8, 0, 1), P)
 def tone(r, zone, k=.8):
     """hair colour follows the master's own dark brown; light and shadow of every strand stay"""
     x = lum(r); u = x[..., None] * np.stack([np.interp(x, T._mid, T._col[:, i]) for i in range(3)], -1); return over(r, zone * k, u)
@@ -134,9 +134,10 @@ def post(n, r, clean, g, m, h):
     else:
         core = binary_erosion(h > .5, iterations=4) & (Y > 306); gap = binary_dilation(core & (x > 62), iterations=2) & core; r = over(r, soft(gap, .9), g * .9); scalp = (Y < 262) & (T.SKULL > .4) & ~binary_erosion(FORE, iterations=2); z = soft(((x < 112) & ~skin & (r[..., 2] - r[..., 0] < 40)) & (scalp | (Y > 262) | (T.SKULL < .4)), 1.2); r = tone(r, z * (1 - soft(PROT, 1)) * (1 - ear), .75)
     if n == 2:
-        zz = soft(core & (Y < 640), 1.5); x = lum(r); y = np.where(x > 104, 104 + (x - 104) * .62, x); r = over(r, zz, r * (y / np.maximum(x, 1))[..., None])                     # pale streaks and sparkle calmed, strands kept
+        zz = soft(core & (Y < 640), 1.5); x = lum(r); y = np.where(x > 104, 104 + (x - 104) * .62, x); r = over(r, zz, r * (.75 * y / np.maximum(x, 1))[..., None])                     # pale streaks and sparkle calmed, strands kept
         gap = binary_dilation((r[..., 0] - r[..., 2] < 34) & (lum(r) > 98) & (X > 654) & (X < 686) & (Y > 352) & (Y < 424) & (edt(~FACE) > 1.5) & ~PROT, iterations=3) & ~PROT; f = cv2.inpaint(np.clip(r, 0, 255).astype(np.uint8), (gap * 255).astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(float); r = np.where(gap[..., None], grain(f, gap.astype(float), 8), r)          # pale sliver inside the neck edge
         q = np.random.default_rng(6); e = gaussian_filter(q.normal(0, 1, W), .8); e2 = gaussian_filter(q.normal(0, 1, W), 3.5); ye = 598 - 5 * np.abs(e / e.std()) - 6 * np.abs(e2 / e2.std()); cut = np.clip((Y - ye[None]) / 11, 0, 1) ** 1.3 * (Y > 560); r = over(r, cut, clean)          # uneven natural ends
+    if n == 5: c1 = gaussian_filter(clean, (5, 5, 0)); c1 = c1 / np.maximum(lum(c1), 1)[..., None]; tz = soft((X > 526) & (X < 556) & (Y > 168) & (Y < 258) & (gaussian_filter(lum(r), 1) > 104) & (lum(clean) > 100), 1.5); r = over(r, tz * .9, lum(r)[..., None] * c1)                      # temple skin keeps the face tone
     d = np.abs(gaussian_filter(r, (1.5, 1.5, 0)) - gaussian_filter(clean, (1.5, 1.5, 0))).max(-1); same = gaussian_filter(binary_erosion((d < 34) & (lum(clean) > 95) & (Y > 440) & ~(binary_dilation(h > .4, iterations=3) & (Y < 585)), iterations=2).astype(float), 2); r = over(r, np.clip(same * 1.3, 0, 1), clean)       # chest, shoulders and neck: original skin wherever no hair covers it
     return lockback(over(clean, (m > 0) * 1.0, r), clean, m)
 STX = {2: "Her hair is long, straight and healthy dark brown with a middle part and no bangs. Real straight hair with natural movement: thousands of fine individual strands, soft uneven locks, slight bends, a few flyaways, tapered natural ends, soft window light on the hair. It falls in front of both shoulders to the chest. The forehead between the two sides is bare.",
