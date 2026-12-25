@@ -20,7 +20,7 @@ Anchors, then per scene: (1) whole picture with Klein 4B from hairstyle, body an
 10 scenes, 6 tries each. Continue only if at least 7 scenes give one image that passes identity, body, hands and hairstyle, including at least one profile and one bare-forehead scene. Otherwise stop and report.
 
 ## Estimates
-253 planned tries plus 40 for anchors and about 70 extra: about 360 (range 250 to 570). About 2 h of generation (0.8 to 5.5), USD 0.46 (0.19 to 1.26); about USD 1.80 with 6 h of waiting. Assumption: 20 s per try over two passes; measured single passes took 4.5 to 7 s. Training is separate: a 32 GB or larger GPU, earlier estimate 3.5 to 4 h and about USD 2.60 to 2.90 at USD 0.734/h.
+255 planned tries plus 40 for anchors and about 70 extra: about 360 (range 250 to 570). About 2 h of generation (0.8 to 5.5), USD 0.46 (0.19 to 1.26); about USD 1.80 with 6 h of waiting. Assumption: 20 s per try over two passes; measured single passes took 4.5 to 7 s. Training is separate: a 32 GB or larger GPU, earlier estimate 3.5 to 4 h and about USD 2.60 to 2.90 at USD 0.734/h.
 
 ## Licence note
 Klein 4B is Apache 2.0. Klein 9B material stays flagged under Q-R1. Not legal advice.

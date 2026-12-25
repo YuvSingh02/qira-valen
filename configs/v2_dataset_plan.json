@@ -42,7 +42,7 @@
 "pose": "walking along the water",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-004",
@@ -57,7 +57,7 @@
 "pose": "candid step along the pool edge",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-005",
@@ -87,7 +87,7 @@
 "pose": "standing with her back to the camera",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-007",
@@ -102,7 +102,7 @@
 "pose": "walking away from the camera",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-008",
@@ -147,7 +147,7 @@
 "pose": "holding a sun hat at her side",
 "difficulty": "Hard",
 "candidates": 6,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-011",
@@ -177,7 +177,7 @@
 "pose": "taking a selfie at arm's length",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-013",
@@ -192,7 +192,7 @@
 "pose": "candid slow jog",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-014",
@@ -252,7 +252,7 @@
 "pose": "sitting cross-legged on a mat",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-018",
@@ -327,7 +327,7 @@
 "pose": "resting her chin on one hand",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-023",
@@ -357,7 +357,7 @@
 "pose": "holding a coffee cup near her chin",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-025",
@@ -447,7 +447,7 @@
 "pose": "standing with arms crossed",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-031",
@@ -462,7 +462,7 @@
 "pose": "turning towards the camera",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-032",
@@ -477,7 +477,7 @@
 "pose": "sitting on a chair",
 "difficulty": "Hard",
 "candidates": 6,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-033",
@@ -492,7 +492,7 @@
 "pose": "walking naturally",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-034",
@@ -522,7 +522,7 @@
 "pose": "standing with hands in pockets",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-036",
@@ -597,7 +597,7 @@
 "pose": "taking a selfie",
 "difficulty": "Medium",
 "candidates": 4,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-041",
@@ -612,7 +612,7 @@
 "pose": "standing still",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-042",
@@ -627,7 +627,7 @@
 "pose": "sitting by the bed",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-043",
@@ -672,7 +672,7 @@
 "pose": "sitting at a table",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "core"
+"stage": "extended"
 },
 {
 "id": "QV2-046",
@@ -747,7 +747,7 @@
 "pose": "head slightly tilted",
 "difficulty": "Easy",
 "candidates": 3,
-"stage": "extended"
+"stage": "core"
 },
 {
 "id": "QV2-051",

@@ -110,7 +110,7 @@ def core():
     """40 rows that keep every planned share as close as possible; pilot rows always included"""
     rnd = random.Random(7); must = set(PILOT) | {1, 23}; ks = ("h", "f", "c", "e", "v", "l", "env"); tot = {k: Counter(r[k] for r in rows) for k in ks}
     def cost(s): return sum((sum(1 for r in rows if r["n"] in s and r[k] == x) - n * 2 / 3) ** 2 / n for k in ks for x, n in tot[k].items())
-    best = must | set(rnd.sample([r["n"] for r in rows if r["n"] not in must], 30)); bc = cost(best)
+    best = must | set(rnd.sample([r["n"] for r in rows if r["n"] not in must], 40 - len(must))); bc = cost(best)
     for _ in range(6000):
         a = rnd.choice(sorted(best - must)); b = rnd.choice([r["n"] for r in rows if r["n"] not in best]); t = best - {a} | {b}; c = cost(t)
         if c < bc: best, bc = t, c
