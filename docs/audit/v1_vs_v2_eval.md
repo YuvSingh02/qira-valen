@@ -16,13 +16,13 @@
 |---|---|---|
 | Trigger alone (2 pairs) | **both fail: a man in all 4 images** | - |
 | Trigger + "25-year-old woman" (2) | both give a woman; V1 closer in both (V2 ties or sleeks her hair) | V1 closer in both |
-| Hair as asked (14) | **V2 14 of 14; V1 3 full, 5 partial, 6 failed** (5.5 points) | - |
+| Hair as asked (14) | **V2 14 of 14; V1 4 full, 3 partial, 7 failed** | - |
 | Face, hair prompts (14) | V2 3, V1 0, equal 11 | 0.434 V2, 0.423 V1; tied-up hair 0.429 V2, 0.468 V1 |
 | Signature hair named (8) | V2 5, V1 0, equal 3 | 0.432 V2, 0.414 V1 |
 | Expressions and angles (8) | laugh equal, worried V2, three-quarter V1, profile equal | not reliable for turned faces |
 | Body shape (12) | **V2 11, equal 1** | front waist to hip: V2 0.71, V1 0.74, master about 0.68 |
 | Face in body shots, hair not named (6 front) | V1 6 | V1 closer in all 6: 0.425 against 0.488 |
-| Clothing (44) | both follow it; each made one two-colour swimsuit unasked | - |
+| Clothing (44) | both follow it; small invented logos on sportswear in both; V1 chose two-colour swimsuits when no colour was named | - |
 | Realism, skin | equal: natural pores, freckles and fine hair, light grain | - |
 | Leak on others (3) | V2 less in all 3, but both leak | "any woman" 0.336 V1, 0.428 V2 |
 
