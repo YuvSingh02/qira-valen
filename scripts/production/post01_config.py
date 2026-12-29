@@ -5,7 +5,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]; ID = "Q1r4V4l3n, a 25-year-old woman with long dark brown naturally wavy hair and parted curtain bangs"
 OUT = "wearing an open oversized pale powder-blue linen shirt over a white ribbed triangle bikini, small gold hoop earrings"
 A = [
-("S01_a1", 610101, 1, f"{ID}, {OUT}. Waist-up fashion portrait from slightly below eye level, slightly off-centre, one hand loosely holding the edge of her shirt. Direct gaze, chin gently lowered, lips closed, serious and calm, no smile. Loose strands cross her cheek. Pale ocean and golden sandstone cliffs behind her, warm low morning sun on one side of her face, visible skin pores."),
+("S01_a1", 610101, 1, f"{ID}, {OUT}. Waist-up fashion photo, slightly below eye level, off-centre, one hand loosely holding her shirt edge. Direct gaze, chin lowered, closed lips, serious and calm. Loose strands across her cheek. Pale ocean and golden sandstone cliffs behind, low warm morning sun on one side of her face, natural skin pores."),
 ]
 if __name__ == "__main__":
     x = [dict(id=i, slide=int(i[1:3]), attempt=int(i[-1]), seed=s, character=bool(ch), prompt=p) for i, s, ch, p in A]; assert len({q["seed"] for q in x}) == len(x) <= 24 and len({q["id"] for q in x}) == len(x) and max(q["attempt"] for q in x) <= 3
