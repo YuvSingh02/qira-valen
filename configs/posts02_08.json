@@ -1,0 +1,545 @@
+{
+ "post": "Posts 02-08",
+ "titles": {
+  "2": "NYC street fashion",
+  "3": "Luxury hotel morning",
+  "4": "Pilates and matcha",
+  "5": "Dinner after dark",
+  "6": "Sunday at home",
+  "7": "California coastal road trip",
+  "8": "Rooftop nightlife"
+ },
+ "hair": {
+  "2": "long straight dark brown hair with curtain bangs",
+  "3": "dark brown hair in a loose messy bun with curtain bangs",
+  "4": "dark brown hair in a high ponytail with loose curtain bangs",
+  "5": "long sleek straight dark brown hair with curtain bangs",
+  "6": "long naturally messy wavy dark brown hair with curtain bangs",
+  "7": "dark brown hair in a low ponytail with curtain bangs",
+  "8": "dark brown hair in an elegant messy bun with face-framing curtain bangs"
+ },
+ "work": "/workspace/production/posts02_08",
+ "tag": "posts02_08",
+ "identity": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes",
+ "lora": "qira/Q1r4V4l3n_krea2_v2_000001500.safetensors",
+ "strength": 0.8,
+ "style_lora": null,
+ "model": "krea2_turbo_fp8_scaled.safetensors",
+ "steps": 8,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "grain": 0.02,
+ "size": [
+  1024,
+  1280
+ ],
+ "negative_prompt": "not supported (cfg 1, zeroed)",
+ "budget": 140,
+ "attempts": [
+  {
+   "id": "P02_S01_a1",
+   "post": 2,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 620101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top. Low-angle 35mm fashion portrait, waist up, camera tilted up from hip height. Chin slightly raised, eyes down to the lens, closed lips, cold serious model expression. Tall cast-iron and limestone New York facades rise behind her against a pale sky. Late afternoon sun cuts across one shoulder, natural skin pores, slightly off-centre framing."
+  },
+  {
+   "id": "P02_S02_a1",
+   "post": 2,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 620201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top, straight mid-blue jeans and black leather loafers, carrying a structured black leather handbag with a short top handle. Full-length candid 35mm street photo from the opposite kerb: she crosses a New York crosswalk mid-stride, head to toe in the frame, looking ahead past the camera, neutral face. Blazer swinging, painted white stripes under her feet, blurred pedestrians and cast-iron facades behind, late afternoon sun and long shadows."
+  },
+  {
+   "id": "P02_S03_a1",
+   "post": 2,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 620301,
+   "character": false,
+   "prompt": "Casual smartphone photo of a busy SoHo street in New York in late afternoon. A yellow taxi waits in traffic in the foreground, partly cut off by the frame, cast-iron buildings with fire escapes line both sides, steam drifts from the road. Low sun at the end of the street, long shadows, dusty warm light, slightly tilted horizon, everyday and unposed."
+  },
+  {
+   "id": "P02_S04_a1",
+   "post": 2,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 620401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top. Ultra-wide 13mm handheld selfie from slightly above, arm stretched to the camera, her face large and near the centre. Cool half smile with closed lips, one eyebrow slightly raised, wind lifting her hair. The New York street, yellow taxis and cast-iron facades stretch away steeply behind her, late afternoon sun, a little motion blur at the edges."
+  },
+  {
+   "id": "P02_S05_a1",
+   "post": 2,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 620501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top, straight mid-blue jeans and black leather loafers. 50mm fashion editorial photo: she sits on worn brownstone steps, knees apart, elbows resting on her thighs, hands loose, leaning toward the camera. Direct serious gaze, closed lips. A structured black leather handbag with a short top handle stands on the step beside her. Full seated figure in the frame, iron railing and brown stone behind, soft late afternoon shade."
+  },
+  {
+   "id": "P02_S06_a1",
+   "post": 2,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 620601,
+   "character": false,
+   "prompt": "Close smartphone photo from above at an angle: a structured black leather handbag with a short top handle on a worn brownstone step, black sunglasses folded on top of it, a plain white takeaway coffee cup with a black lid beside it. A charcoal wool sleeve edge lies at the corner of the picture. Scratched stone texture, late afternoon sun, hard small shadows, slightly careless framing."
+  },
+  {
+   "id": "P02_S07_a1",
+   "post": 2,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 620701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top, straight mid-blue jeans and black leather loafers, holding a structured black leather handbag with a short top handle at her side. 85mm street fashion photo from behind, knees up: she walks away along a New York pavement and turns her head back over her shoulder to the lens, hair swinging, closed lips, calm neutral look. Cast-iron facades and parked cars recede in front of her, warm late afternoon backlight."
+  },
+  {
+   "id": "P02_S08_a1",
+   "post": 2,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 620801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long straight dark brown hair with curtain bangs, wearing an open oversized charcoal wool blazer over a fitted white tank top. Candid 35mm snapshot a friend took, waist up: she leans one shoulder on a dark painted storefront and bursts out laughing at something beside the camera, eyes narrowed, teeth showing, one hand coming up to her chest. Street reflections in the shop window, late afternoon sun, slightly tilted frame, natural skin texture."
+  },
+  {
+   "id": "P03_S01_a1",
+   "post": 3,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 630101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole. 50mm portrait, chest up: she stands beside a tall hotel window with white sheer curtains, body turned to the glass, face to the camera. Serious, sleepy, closed lips, direct gaze. Soft cool morning light on one half of her face, cream panelled wall behind in shade, natural skin pores, loose strands at her neck."
+  },
+  {
+   "id": "P03_S02_a1",
+   "post": 3,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 630201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole and matching shorts. 35mm candid photo from the foot of the bed: she sits on rumpled white hotel sheets with her legs folded to one side, both hands around a white coffee cup, looking down at it, quiet neutral face. Cream upholstered headboard, brass bedside lamp, cream panelled wall, tall window with sheer curtains on the left, soft morning light."
+  },
+  {
+   "id": "P03_S03_a1",
+   "post": 3,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 630301,
+   "character": false,
+   "prompt": "Smartphone photo from above at an angle: a breakfast tray on rumpled white hotel sheets, with two croissants, one torn open, a bowl of strawberries and figs, a white cup of black coffee, a small jar of jam and a crumpled linen napkin. Pastry crumbs on the plate, soft morning window light from the left, long gentle shadows, casual and just started."
+  },
+  {
+   "id": "P03_S04_a1",
+   "post": 3,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 630401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole. Mirror selfie in a luxury hotel room: seen in a large brass-framed mirror, hips up, she holds a black phone at chest height so her whole face is visible, looking at the phone screen, relaxed closed lips, head tilted. Unmade white bed, cream panelled wall and tall window with sheer curtains behind her, soft morning light, a few smudges on the glass."
+  },
+  {
+   "id": "P03_S05_a1",
+   "post": 3,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 630501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole. 85mm side-profile portrait, waist up: she stands at a tall hotel window holding the white sheer curtain aside with one hand and looks out, lips closed, thoughtful. Bright soft morning light outlines her nose, lips and bangs, the rest of the cream panelled room falls into shade behind her, visible satin creases."
+  },
+  {
+   "id": "P03_S06_a1",
+   "post": 3,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 630601,
+   "character": false,
+   "prompt": "Wide 24mm smartphone photo from a luxury hotel balcony in the early morning: black wrought-iron railing, a small round table with an empty coffee cup, one cream sheer curtain blowing out of the open door at the edge. Across the street, pale limestone Paris buildings with tall windows and grey zinc roofs, soft hazy sunrise light, quiet street, no people."
+  },
+  {
+   "id": "P03_S07_a1",
+   "post": 3,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 630701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole. Candid 35mm flash-free snapshot, waist up: she sits on the hotel bed and bites into a croissant held in one hand, eyes glancing sideways at the camera, caught by surprise, crumbs on her fingers. Rumpled white sheets, cream upholstered headboard and brass bedside lamp behind, soft morning window light from the left."
+  },
+  {
+   "id": "P03_S08_a1",
+   "post": 3,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 630801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a loose messy bun with curtain bangs, wearing a champagne satin robe tied at the waist over a matching champagne satin camisole and matching shorts. 35mm photo at seated eye level: she sits sideways in a cream velvet armchair by a tall window, legs over one armrest, head leaning on her hand, relaxed small closed-mouth smile at the camera. White sheer curtains, cream panelled wall, herringbone oak floor, soft morning light, natural folds in the satin."
+  },
+  {
+   "id": "P04_S01_a1",
+   "post": 4,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 640101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra and matching sage-green leggings. 50mm fashion portrait, hips up, outside a Pilates studio with a cream stucco wall and an olive tree in a clay pot. She stands with one hand on her hip and weight on one leg, chin slightly down, confident serious stare into the lens, closed lips. Clear morning sun, sharp leaf shadows on the wall, natural skin texture."
+  },
+  {
+   "id": "P04_S02_a1",
+   "post": 4,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 640201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra and matching sage-green leggings, white socks. Wide 24mm photo from a low corner of a Pilates studio: she does a kneeling lunge stretch on a light oak Pilates reformer, one foot on the carriage, hands on the foot bar, focused neutral face turned to the window. Whole machine and whole figure in the frame, white walls, pale oak floor, big windows, bright morning sun."
+  },
+  {
+   "id": "P04_S03_a1",
+   "post": 4,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 640301,
+   "character": false,
+   "prompt": "Smartphone photo at table height: an iced matcha latte in a clear plastic cup with green and white layers and water drops, next to a small plain natural canvas tote bag on a pale wooden bench, a rolled white towel sticking out of the bag. Cream stucco wall behind with sharp leaf shadows, clear morning sun, simple and casual."
+  },
+  {
+   "id": "P04_S04_a1",
+   "post": 4,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 640401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra and matching sage-green leggings, white socks. Gym mirror selfie in a Pilates studio: seen full length in a wide wall mirror, she holds a black phone beside her cheek so her whole face is visible, eyes on the screen, neutral closed lips, one knee bent. Light oak Pilates reformers in a row behind her, white walls, pale oak floor, bright morning window light."
+  },
+  {
+   "id": "P04_S05_a1",
+   "post": 4,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 640501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra and matching sage-green leggings, white socks. Candid 35mm photo at floor level: she sits on a cream mat with one leg stretched out and bends sideways over it, one arm reaching overhead, looking down at her knee, calm concentrated face, lips slightly parted. Pilates studio with white walls, pale oak floor and light oak reformers, bright morning sun stripes across the floor."
+  },
+  {
+   "id": "P04_S06_a1",
+   "post": 4,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 640601,
+   "character": false,
+   "prompt": "35mm photo of an empty Pilates studio: a row of light oak reformers with cream padded carriages, black straps and metal springs on a pale oak floor, white walls, big windows on the left. Bright morning sun throws long striped shadows over the machines and floor, a folded white towel left on one carriage, quiet, dust in the light."
+  },
+  {
+   "id": "P04_S07_a1",
+   "post": 4,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 640701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra and matching sage-green leggings, white socks and white sneakers. Candid 35mm street photo, full length: she walks along a sunny pavement past a cream stucco wall with olive trees, holding an iced matcha latte in a clear cup, small natural canvas tote bag on her shoulder, glancing to the side, neutral relaxed face, ponytail swinging. Clear morning sun, crisp shadows."
+  },
+  {
+   "id": "P04_S08_a1",
+   "post": 4,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 640801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a high ponytail with loose curtain bangs, wearing a muted sage-green sports bra. Close-up handheld smartphone photo, face and shoulders, a little too close: she smiles openly and slightly out of breath just after training, looking just past the camera, flushed cheeks, light sweat on her forehead, a few bangs stuck to her skin. White Pilates studio wall and window light behind, visible pores."
+  },
+  {
+   "id": "P05_S01_a1",
+   "post": 5,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 650101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings. Direct on-camera flash fashion portrait at night, waist up: hard flash on her face, crisp shadow on the dark green wooden restaurant front behind her. Chin lowered, strong direct stare, closed lips, serious and cold. Shiny satin folds, natural skin shine and pores, dark street at the edge of the frame, raw party-snapshot look."
+  },
+  {
+   "id": "P05_S02_a1",
+   "post": 5,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 650201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings, black strappy heels. Full-length 35mm photo at night from across the pavement: she stands outside a small restaurant with a dark green wooden front and brass lamps, one hand on the door frame, one knee bent, looking down the street, neutral face, head to toe in the frame. Warm light from the windows, damp cobblestones with soft reflections."
+  },
+  {
+   "id": "P05_S03_a1",
+   "post": 5,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 650301,
+   "character": false,
+   "prompt": "Smartphone photo across a small restaurant table at night: two dinner plates with half-eaten steak and buttered vegetables, a glass of red wine, crumpled linen napkins, silver cutlery and two lit candles on a white tablecloth. Dark green velvet bench and brass wall lamps behind, warm dim candlelight, deep shadows, slight grain, casual framing."
+  },
+  {
+   "id": "P05_S04_a1",
+   "post": 5,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 650401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings. Close-up 85mm portrait at a candlelit restaurant table: she looks down at her hands with a subtle private closed-mouth smile, long lashes, bangs falling forward. Warm candle glow from below left, dark green velvet bench and brass wall lamp behind, deep natural shadows, real skin texture and slight film grain."
+  },
+  {
+   "id": "P05_S05_a1",
+   "post": 5,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 650501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings. 50mm editorial photo, seated on a dark green velvet restaurant bench, seen from the knees up: she leans back with one arm along the top of the bench, face turned away to the left in three-quarter profile, bored serious expression, closed lips. White tablecloth corner with a candle in front, brass wall lamp, warm dim light, shiny satin folds."
+  },
+  {
+   "id": "P05_S06_a1",
+   "post": 5,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 650601,
+   "character": false,
+   "prompt": "Close smartphone photo at table height at night: a slice of dark chocolate tart with one bite missing and a fork on the plate, two half-full crystal wine glasses, a lit candle dripping wax on a white tablecloth with crumbs. Dark green velvet and small warm lamp lights behind, golden reflections in the glass, dim, slightly grainy."
+  },
+  {
+   "id": "P05_S07_a1",
+   "post": 5,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 650701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings, black strappy heels. Wide 24mm photo at night from inside a small restaurant: she steps in through a dark green wooden door, one hand pushing it open, whole figure in the frame, eyes searching the room, neutral face. White tablecloths, candles, dark green velvet benches and brass wall lamps on both sides, dark street behind her, warm light."
+  },
+  {
+   "id": "P05_S08_a1",
+   "post": 5,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 650801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long sleek straight dark brown hair with curtain bangs, wearing a burgundy satin midi dress with thin straps and a soft draped neckline, delicate gold drop earrings. Candid photo from the other side of a small restaurant table at night, chest up: she laughs with her head tipped to one side, eyes almost closed, teeth showing, one hand holding a wine glass by the stem. Candle and half-empty plate out of focus in front, dark green velvet bench and brass lamp behind, warm light, slight movement blur."
+  },
+  {
+   "id": "P06_S01_a1",
+   "post": 6,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 660101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt, collar open. 85mm close portrait beside a bedroom window: head resting against the white window frame, sleepy serious gaze into the lens, closed lips, bare fresh skin with pores and faint pillow marks. Soft low morning sun across one cheek, cream linen curtain at the edge, quiet and private."
+  },
+  {
+   "id": "P06_S02_a1",
+   "post": 6,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 660201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt and grey jersey lounge shorts. 35mm photo from the foot of the bed: she sits cross-legged and barefoot in the middle of a bed with crumpled cream linen sheets, hands resting on her ankles, shoulders relaxed, looking at the window on the left, neutral face. White wall, oak bedside table with a small lamp, warm low morning sun in patches over the bed."
+  },
+  {
+   "id": "P06_S03_a1",
+   "post": 6,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 660301,
+   "character": false,
+   "prompt": "Smartphone photo from above at an angle: a handmade beige ceramic mug of coffee and an open book lying face up on crumpled cream linen bedsheets, page text too small to read. A strong patch of low morning sunlight with window-frame shadows falls across the bed, a dent in the pillow, warm and quiet, careless framing."
+  },
+  {
+   "id": "P06_S04_a1",
+   "post": 6,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 660401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt. Casual handheld selfie lying on a bed, slightly from above, arm out of frame: head on a cream linen pillow, hair spread messily, one eye narrowed against the sun, lazy closed-mouth look, cheek resting on her hand. A little too close and slightly crooked, warm low morning sun, natural skin with pores and tiny blemishes."
+  },
+  {
+   "id": "P06_S05_a1",
+   "post": 6,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 660501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt and grey jersey lounge shorts. 35mm candid photo from the side: she stands barefoot by a tall white window with cream linen curtains and stretches both arms above her head, back slightly arched, eyes closed, face to the light. Seen from the knees up, warm low morning sun through the shirt cotton, unmade bed edge and pale oak floor."
+  },
+  {
+   "id": "P06_S06_a1",
+   "post": 6,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 660601,
+   "character": false,
+   "prompt": "24mm smartphone photo of a living room corner: a tall oak bookshelf filled unevenly with worn books, a trailing green plant on the top shelf, a large rubber plant in a clay pot on the pale oak floor, part of a beige linen sofa at the edge. Low morning sun casts window-frame and leaf shadows across the white wall, lived-in and quiet."
+  },
+  {
+   "id": "P06_S07_a1",
+   "post": 6,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 660701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt and grey jersey lounge shorts, black over-ear headphones on her head. 35mm photo from slightly above: she lies along a beige linen sofa with bare legs over the armrest, one arm behind her head, eyes half closed, calm face, listening to music. Oak bookshelf and rubber plant behind, warm morning sun patches on the white wall, crumpled cushion."
+  },
+  {
+   "id": "P06_S08_a1",
+   "post": 6,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 660801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long naturally messy wavy dark brown hair with curtain bangs, wearing an oversized white cotton button-up shirt. Candid snapshot from across a kitchen table, waist up: she holds a handmade beige ceramic mug in both hands and laughs so hard that her shoulders rise, eyes shut, teeth showing, hair falling over one side of her face. White wall and oak shelf behind, warm low morning sun, slightly tilted frame, natural skin."
+  },
+  {
+   "id": "P07_S01_a1",
+   "post": 7,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 670101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top and beige cotton shorts. 50mm editorial portrait, thighs up: she leans back against the side of a cream 1960s vintage convertible with round headlights, chrome bumper and tan leather interior, elbows on the door, chin slightly raised, serious direct stare, closed lips. Parked on a gravel pull-off above the Pacific Ocean, dry golden cliffs behind, warm afternoon sun, salty haze, natural skin."
+  },
+  {
+   "id": "P07_S02_a1",
+   "post": 7,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 670201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top, beige cotton shorts and white sneakers. Wide 24mm photo from the side: she sits on the bonnet of a cream 1960s vintage convertible with round headlights, chrome bumper and tan leather interior, one knee pulled up, hands behind her, looking out at the Pacific Ocean, neutral thoughtful face. Whole figure and whole front of the car in the frame, gravel pull-off, golden cliffs dropping to blue water, warm afternoon sun."
+  },
+  {
+   "id": "P07_S03_a1",
+   "post": 7,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 670301,
+   "character": false,
+   "prompt": "Wide smartphone photo from the roadside: a two-lane coastal highway curves along dry golden California cliffs above the deep blue Pacific Ocean, double yellow line, low metal guardrail, white surf far below. Warm afternoon sun, light salt haze in the distance, dry grass in the foreground, slightly uneven horizon, empty road."
+  },
+  {
+   "id": "P07_S04_a1",
+   "post": 7,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 670401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top. Ultra-wide 13mm selfie from the driver's seat of a parked open cream 1960s vintage convertible with round headlights, chrome bumper and tan leather interior, arm stretched up to the camera above the windscreen, her face near the centre, small smirk with closed lips, squinting in the sun. Tan leather seats, thin steering wheel and cream bonnet curve away around her, ocean and golden cliffs behind."
+  },
+  {
+   "id": "P07_S05_a1",
+   "post": 7,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 670501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top, beige cotton shorts and white sneakers. Full-length 35mm fashion photo: she stands beside the open driver's door of a cream 1960s vintage convertible with round headlights, chrome bumper and tan leather interior, one hand on top of the door, other hand in her shorts pocket, weight on one leg, serious look past the camera. Head to toe in the frame, tan leather seat visible, gravel pull-off, golden cliffs and ocean, warm afternoon sun."
+  },
+  {
+   "id": "P07_S06_a1",
+   "post": 7,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 670601,
+   "character": false,
+   "prompt": "Close smartphone photo inside a parked cream 1960s vintage convertible: thin cream steering wheel with a chrome horn ring, tortoiseshell sunglasses hooked on it, a plain white takeaway coffee cup held between the tan leather seats, chrome dashboard dials. Warm afternoon sun, worn leather creases, blue ocean blurred beyond the windscreen, casual framing."
+  },
+  {
+   "id": "P07_S07_a1",
+   "post": 7,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 670701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top, beige cotton shorts and white sneakers. Wide 24mm candid photo: she walks along a dirt path on a coastal viewpoint, small to medium size in the frame, head to toe, hands in her jacket pockets, looking down at the path, neutral face. Dry golden grass, high cliffs, deep blue Pacific Ocean and white surf below, warm afternoon sun, big open sky."
+  },
+  {
+   "id": "P07_S08_a1",
+   "post": 7,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 670801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in a low ponytail with curtain bangs, wearing an open faded blue vintage denim jacket over a fitted white tank top. Candid 85mm photo, chest up, by the ocean: strong wind blows her bangs and loose strands across her face, she laughs openly with teeth showing, eyes squeezed, one hand trying to hold her hair back. Golden cliffs and blue Pacific Ocean behind, warm afternoon sun, slight movement blur in the hair, real skin texture."
+  },
+  {
+   "id": "P08_S01_a1",
+   "post": 8,
+   "slide": 1,
+   "attempt": 1,
+   "seed": 680101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings. Direct on-camera flash cover portrait at night, chest up: hard bright flash, head slightly tilted back, confident heavy-lidded model stare into the lens, lips closed. Dark rooftop with a black metal railing and out-of-focus city lights behind, natural skin shine and pores, sharp satin highlights, raw nightlife snapshot."
+  },
+  {
+   "id": "P08_S02_a1",
+   "post": 8,
+   "slide": 2,
+   "attempt": 1,
+   "seed": 680201,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings, black strappy heels. Full-length 35mm photo at night on a rooftop terrace: she stands in front of a black metal railing, one hand on the rail, one leg forward, head to toe in the frame, looking to the side, serious. Glittering city skyline behind, warm string lights overhead, dark wooden deck, soft mixed light, slight film grain."
+  },
+  {
+   "id": "P08_S03_a1",
+   "post": 8,
+   "slide": 3,
+   "attempt": 1,
+   "seed": 680301,
+   "character": false,
+   "prompt": "Wide 24mm smartphone photo of a rooftop bar at night: warm string lights overhead, small dark wooden tables with candles, a black metal railing, and a glittering city skyline of tall buildings beyond. A few guests only as blurred dark shapes at the edge, deep blue sky, warm and cool mixed light, handheld grain, slightly tilted."
+  },
+  {
+   "id": "P08_S04_a1",
+   "post": 8,
+   "slide": 4,
+   "attempt": 1,
+   "seed": 680401,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings. Playful wide-angle 13mm selfie at night from above, arm stretched to the camera, on-camera flash: face large near the centre, lips pushed into a small teasing pout, one eyebrow raised. Rooftop deck, warm string lights and glittering skyline tilt and stretch around her toward the corners, slight motion blur of the lights."
+  },
+  {
+   "id": "P08_S05_a1",
+   "post": 8,
+   "slide": 5,
+   "attempt": 1,
+   "seed": 680501,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings. 85mm side-profile portrait at night, waist up: she sits at a small dark wooden rooftop table, elbow on the table, chin resting lightly on her hand, looking out at the skyline, lips closed, thoughtful. Candlelight on her face and neck, warm string lights and blurred city lights behind, visible loose strands, film grain."
+  },
+  {
+   "id": "P08_S06_a1",
+   "post": 8,
+   "slide": 6,
+   "attempt": 1,
+   "seed": 680601,
+   "character": false,
+   "prompt": "Close smartphone photo at table height on a rooftop at night: two cocktails with ice in short crystal glasses, a small candle in a glass, a black satin clutch bag on a dark wooden table with wet rings. City lights reflect in the glasses and glow beyond a black metal railing, warm candlelight, grainy and casual."
+  },
+  {
+   "id": "P08_S07_a1",
+   "post": 8,
+   "slide": 7,
+   "attempt": 1,
+   "seed": 680701,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings. 50mm photo at night from behind, hips up: she stands at a black metal rooftop railing with both hands on it and looks back over her bare shoulder into the lens, calm serious expression, closed lips. Open back of the dress with thin straps, glittering skyline beyond, warm string lights on her skin, film grain."
+  },
+  {
+   "id": "P08_S08_a1",
+   "post": 8,
+   "slide": 8,
+   "attempt": 1,
+   "seed": 680801,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a black satin evening dress with thin straps and a straight neckline, small gold hoop earrings. Candid 35mm snapshot at night, waist up: she throws her head slightly to the side laughing, teeth showing, eyes narrowed, holding a short cocktail glass low in one hand. Warm string lights glow close above her, black metal railing and blurred city lights behind, warm soft light on her face, slight movement blur, grain."
+  }
+ ]
+}
