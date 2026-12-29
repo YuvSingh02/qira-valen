@@ -1,0 +1,129 @@
+{
+ "status": "plan only, waiting for the owner's approval",
+ "loras": {
+  "V1": "Q1r4V4l3n_krea2_v1 step 1500",
+  "V2": "Q1r4V4l3n_krea2_v2 step 1500"
+ },
+ "base": "Krea 2 Turbo FP8, Mick's Krea 2 IMG workflow, 8 steps, cfg 1, er_sde, simple, no other LoRA",
+ "size": [
+  1024,
+  1280
+ ],
+ "seeds": [
+  410711,
+  410712
+ ],
+ "strengths": {
+  "all prompts": 0.8,
+  "body prompts also": 0.96
+ },
+ "images": 84,
+ "prompts": [
+  {
+   "id": "01_signature_museum",
+   "group": "identity",
+   "tests": "signature hair, neutral face",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, close-up portrait, calm neutral expression, wavy hair with curtain bangs, olive green shirt, museum gallery blurred behind her, soft daylight, realistic photograph"
+  },
+  {
+   "id": "02_laugh_market",
+   "group": "identity",
+   "tests": "open smile (only one in the V2 set)",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman laughing with her mouth open, medium close-up, wavy hair with curtain bangs, orange scarf, flower market behind her, overcast light, realistic photograph"
+  },
+  {
+   "id": "03_concerned_train",
+   "group": "identity",
+   "tests": "negative emotion",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with a worried expression, brows drawn together, medium close-up, wavy hair with curtain bangs, gray wool coat, train window beside her, dim evening light, realistic photograph"
+  },
+  {
+   "id": "04_three_quarter_library",
+   "group": "identity",
+   "tests": "right three-quarter view",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, three-quarter view facing right, looking away from the camera, wavy hair with curtain bangs, burgundy cardigan, library shelves behind her, warm lamp light, realistic photograph"
+  },
+  {
+   "id": "05_profile_pier",
+   "group": "identity",
+   "tests": "true profile (V1 fails)",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, side profile facing left, head and shoulders, hair blown back from her face, cream knit sweater, wooden pier and gray sea behind her, cloudy light, realistic photograph"
+  },
+  {
+   "id": "06_straight_no_bangs",
+   "group": "hair",
+   "tests": "straight hair (V1 fails; 2 images in the V2 set)",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, medium close-up, soft smile, long straight sleek hair with a center part and no bangs, her forehead bare, emerald blazer, hotel lobby behind her, realistic photograph"
+  },
+  {
+   "id": "07_ponytail_no_bangs",
+   "group": "hair",
+   "tests": "high ponytail",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, medium close-up, neutral expression, hair pulled back in a high ponytail with no bangs, her forehead bare, red rain jacket, forest trail behind her, realistic photograph"
+  },
+  {
+   "id": "08_bun_bangs",
+   "group": "hair",
+   "tests": "bun with fringe",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, medium close-up, slight smile, messy bun with curtain bangs, denim overalls, pottery studio with clay shelves behind her, window light, realistic photograph"
+  },
+  {
+   "id": "09_wet_no_bangs",
+   "group": "hair",
+   "tests": "wet hair",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, close-up portrait, eyes on the camera, wet hair slicked back with no bangs, white towel around her shoulders, stone bathhouse wall behind her, soft light, realistic photograph"
+  },
+  {
+   "id": "10_hair_not_named",
+   "group": "hair",
+   "tests": "what hair appears when none is asked for",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, medium close-up, soft smile, yellow raincoat, harbor with small boats behind her, realistic photograph"
+  },
+  {
+   "id": "11_body_front",
+   "group": "body",
+   "tests": "body shape without any body words",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, standing, full body, facing the camera, plain black one-piece swimsuit, arms relaxed, sandstone terrace, late afternoon sun, realistic photograph"
+  },
+  {
+   "id": "12_body_side",
+   "group": "body",
+   "tests": "body shape from the side",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, standing, seen from the side, head to knees, plain white two-piece swimsuit, empty indoor pool hall behind her, even light, realistic photograph"
+  },
+  {
+   "id": "13_body_dress",
+   "group": "body",
+   "tests": "body shape in clothes",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman walking toward the camera, full body, fitted dark green knit dress and ankle boots, cobbled old town street, overcast light, realistic photograph"
+  },
+  {
+   "id": "14_body_back",
+   "group": "body",
+   "tests": "rear view",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, seen from behind, head to knees, looking over her shoulder, rust-colored leggings and matching sports top, desert overlook at sunrise, realistic photograph"
+  },
+  {
+   "id": "15_night_flash",
+   "group": "flexibility",
+   "tests": "night and flash (1 night image in the V2 set)",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman, direct-flash phone photo at night, medium shot, amused half-smile, wavy hair with curtain bangs, silver jacket, food truck lights behind her"
+  },
+  {
+   "id": "16_colour_leak",
+   "group": "flexibility",
+   "tests": "does royal blue or a grey wall appear unasked",
+   "prompt": "Q1r4V4l3n, a 25-year-old woman sitting on a beach towel, medium shot, wavy hair with curtain bangs, swimsuit, dunes behind her, realistic photograph"
+  }
+ ],
+ "leak_prompts": [
+  {
+   "id": "L1_other_woman",
+   "prompt": "a 60-year-old woman with short silver hair and round glasses, medium close-up, bakery counter behind her, realistic photograph"
+  },
+  {
+   "id": "L2_no_trigger",
+   "prompt": "a woman in a purple coat, medium close-up, tram stop behind her, realistic photograph"
+  }
+ ]
+}
