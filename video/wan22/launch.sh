@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
-cfg="$(realpath "$(dirname "$0")/train.yaml")"
+here="$(realpath "$(dirname "$0")")"; cfg="$here/train.yaml"
 src="${1:-/workspace/qira-run/dataset/training_final36}"
 root=/workspace/qira-wan
 toolkit="${AITK:-/workspace/acfs-env/ai-toolkit}"
@@ -28,4 +28,4 @@ mkdir "$root/data36"
 cp -- "$src"/* "$root/data36/"
 verify "$root/data36"
 cd "$toolkit"
-"$python" -u run.py "$cfg" 2>&1 | tee "$root/pilot01.log"
+"$python" -u "$here/run_wan.py" "$cfg" 2>&1 | tee "$root/pilot01.log"

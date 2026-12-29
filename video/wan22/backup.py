@@ -3,9 +3,9 @@
 import hashlib, subprocess, time
 from pathlib import Path
 from huggingface_hub import HfApi
-R = "yuvraj1205/qira-valen-private"; B = "qira_v2/video/wan22/pilot01"; W = Path("/workspace/qira-wan"); O = W / "output/qira_v2_wan22_pilot01"; X = [W / "pilot01.log", Path("/workspace/wan_gpu.csv"), Path("/workspace/qira-valen/video/wan22/train.yaml"), Path("/workspace/qira-valen/video/wan22/launch.sh")]
+R = "yuvraj1205/qira-valen-private"; B = "qira_v2/video/wan22/pilot01"; W = Path("/workspace/qira-wan"); O = W / "output/qira_v2_wan22_pilot01"; X = [W / "pilot01.log", Path("/workspace/wan_gpu.csv"), Path("/workspace/qira-valen/video/wan22/train.yaml"), Path("/workspace/qira-valen/video/wan22/launch.sh"), Path("/workspace/qira-valen/video/wan22/run_wan.py"), Path("/workspace/qira-wan_attempt0/attempt0_out_of_memory.log")]
 a = HfApi(); assert a.repo_info(R).private, "repo must be private"; done = set(); size = {}
-alive = lambda: subprocess.run(["pgrep", "-f", "run.py .*video/wan22/train.yaml"], capture_output=True).returncode == 0
+alive = lambda: subprocess.run(["pgrep", "-f", "run_wan.py .*train.yaml"], capture_output=True).returncode == 0
 def put(p, to):
     for n in range(5):
         try: return a.upload_file(path_or_fileobj=str(p), path_in_repo=f"{B}/{to}", repo_id=R, commit_message=f"WAN pilot 01: {to}")
