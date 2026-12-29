@@ -1,0 +1,31 @@
+{
+ "post": "Post 01 Malibu beach morning",
+ "work": "/workspace/production/post01_malibu",
+ "tag": "post01",
+ "identity": "Q1r4V4l3n, a 25-year-old woman with long dark brown naturally wavy hair and parted curtain bangs",
+ "lora": "qira/Q1r4V4l3n_krea2_v2_000001500.safetensors",
+ "strength": 0.8,
+ "style_lora": null,
+ "model": "krea2_turbo_fp8_scaled.safetensors",
+ "steps": 8,
+ "cfg": 1,
+ "sampler": "er_sde",
+ "scheduler": "simple",
+ "grain": 0.02,
+ "size": [
+  1024,
+  1280
+ ],
+ "negative_prompt": "not supported (cfg 1, zeroed)",
+ "budget": 24,
+ "attempts": [
+  {
+   "id": "S01_a1",
+   "slide": 1,
+   "attempt": 1,
+   "seed": 610101,
+   "character": true,
+   "prompt": "Q1r4V4l3n, a 25-year-old woman with long dark brown naturally wavy hair and parted curtain bangs, wearing an open oversized pale powder-blue linen shirt over a white ribbed triangle bikini, small gold hoop earrings. Waist-up fashion portrait from slightly below eye level, slightly off-centre, one hand loosely holding the edge of her shirt. Direct gaze, chin gently lowered, lips closed, serious and calm, no smile. Loose strands cross her cheek. Pale ocean and golden sandstone cliffs behind her, warm low morning sun on one side of her face, visible skin pores."
+  }
+ ]
+}
