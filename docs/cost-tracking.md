@@ -50,3 +50,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-29: V2 LoRA training on RTX 6000 Ada 68792158 (USD 0.662/h): 17:04 to 20:05 UTC, about USD 1.99 (setup 0.43, training 1.56). Idle time after it, storage and bandwidth not included.
 
 - 2026-12-29: V1 vs V2 evaluation on 68792158: 88 images in 22.5 min; 20:23 to about 21:00 UTC with setup and scoring, about USD 0.41. Idle time 20:05 to 20:23 about USD 0.20.
+
+- 2026-12-29: V2 Instagram test 1 on 68792158: 33 photos, 8.6 min generation, about USD 0.10; about USD 0.28 with prompts, checks and backup.
