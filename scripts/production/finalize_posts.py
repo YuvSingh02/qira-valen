@@ -29,5 +29,5 @@ for P, sel in S.items():
     save(Z, T / "sheets/faces_vs_master.jpg"); allf.update(dist)
     for x in mine: x.pop("_f", None); shutil.copy(W / "run/sent" / (Path(x["file"]).stem + ".json"), T / "settings"); 
     json.dump(dict({k: v for k, v in c.items() if k not in ("attempts", "titles", "hair")}, title=c["titles"][str(n)], attempts=mine), open(T / "settings/prompts_seeds_settings.json", "w"), indent=1); json.dump(dist, open(T / "settings/face_distances.json", "w"), indent=1); json.dump([dict(slide=k + 1, attempt=i, result=v, note=t) for k, (i, v, t) in enumerate(sel)], open(T / "settings/selection.json", "w"), indent=1)
-json.dump(allf, open(D / "face_distances_all.json", "w"), indent=1); P = [p for p in sorted(D.rglob("*")) if p.is_file()]; (D / "SHA256SUMS").write_text("".join(f"{sha(p)}  {p.relative_to(D)}\n" for p in P)); print("FINAL_OK", len(P), "files | exports", len(list(D.glob("*/exports_1080x1350/*"))))
+json.dump(allf, open(D / "face_distances_posts02_08.json", "w"), indent=1); P = [p for p in sorted(D.rglob("*")) if p.is_file()]; (D / "SHA256SUMS_posts02_08").write_text("".join(f"{sha(p)}  {p.relative_to(D)}\n" for p in P)); print("FINAL_OK", len(P), "files | exports", len(list(D.glob("*/exports_1080x1350/*"))))
 print({i: allf[i]["distance_to_v2_master"] for s in S.values() for i, v, _ in s if i in allf})

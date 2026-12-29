@@ -1,0 +1,296 @@
+{
+ "P02": [
+  [
+   "P02_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P02_S02_a2",
+   "pass",
+   "retry: first had a garbled street sign"
+  ],
+  [
+   "P02_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P02_S04_a1",
+   "pass",
+   "small smile; both arms reach to the camera"
+  ],
+  [
+   "P02_S05_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P02_S06_a2",
+   "pass",
+   "retry: first showed a different bag"
+  ],
+  [
+   "P02_S07_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P02_S08_a1",
+   "pass",
+   "first attempt kept; retry had a stranger's face at the edge. Broad smile rather than a full laugh"
+  ]
+ ],
+ "P03": [
+  [
+   "P03_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P03_S02_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P03_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P03_S04_a1",
+   "pass",
+   "dark bedpost in the mirror does not match the bed in 02 and 07; faint logo-like mark on the phone"
+  ],
+  [
+   "P03_S05_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P03_S06_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P03_S07_a2",
+   "pass",
+   "retry: first headboard had dark wood trim"
+  ],
+  [
+   "P03_S08_a1",
+   "pass",
+   ""
+  ]
+ ],
+ "P04": [
+  [
+   "P04_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P04_S02_a2",
+   "pass",
+   "retry: first had unrealistic springs; now lying on the reformer"
+  ],
+  [
+   "P04_S03_a1",
+   "pass",
+   "plain green matcha instead of layers, a phone appears"
+  ],
+  [
+   "P04_S04_a2",
+   "pass",
+   "retry: confusing kneeling pose before; faint mark on the phone"
+  ],
+  [
+   "P04_S05_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P04_S06_a2",
+   "pass",
+   "retry: padding now black as in 02 and 04; window frames differ from 02"
+  ],
+  [
+   "P04_S07_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P04_S08_a1",
+   "pass",
+   ""
+  ]
+ ],
+ "P05": [
+  [
+   "P05_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P05_S02_a3",
+   "pass",
+   "third attempt: feet were cut off in the first two; figure is small in the frame"
+  ],
+  [
+   "P05_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P05_S04_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P05_S05_a1",
+   "pass",
+   "wall is cream here, green in 04"
+  ],
+  [
+   "P05_S06_a2",
+   "pass",
+   "retry: first had no candle"
+  ],
+  [
+   "P05_S07_a1",
+   "pass",
+   "toes of the front foot touch the lower edge"
+  ],
+  [
+   "P05_S08_a2",
+   "pass",
+   "retry: matches the white tablecloth; part of a dinner companion at the edge"
+  ]
+ ],
+ "P06": [
+  [
+   "P06_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P06_S02_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P06_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P06_S04_a1",
+   "pass",
+   "both arms reach to the camera"
+  ],
+  [
+   "P06_S05_a2",
+   "pass",
+   "retry: first showed two beds"
+  ],
+  [
+   "P06_S06_a1",
+   "pass",
+   "shelf looks darker than in 07"
+  ],
+  [
+   "P06_S07_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P06_S08_a2",
+   "pass",
+   "retry: real laugh"
+  ]
+ ],
+ "P07": [
+  [
+   "P07_S01_a2",
+   "pass",
+   "retry: first car had four headlights; grille bars run horizontally, in 02 vertically"
+  ],
+  [
+   "P07_S02_a2",
+   "pass",
+   "retry for the matching car; front foot close to the lower edge"
+  ],
+  [
+   "P07_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P07_S04_a2",
+   "pass",
+   "retry: first had jeans instead of shorts"
+  ],
+  [
+   "P07_S05_a3",
+   "pass",
+   "third attempt: door and roof were wrong before"
+  ],
+  [
+   "P07_S06_a1",
+   "pass",
+   "dashboard and mirror are not proven to be the same car"
+  ],
+  [
+   "P07_S07_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P07_S08_a1",
+   "pass",
+   ""
+  ]
+ ],
+ "P08": [
+  [
+   "P08_S01_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P08_S02_a2",
+   "pass",
+   "retry: toes were cut off"
+  ],
+  [
+   "P08_S03_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P08_S04_a1",
+   "pass",
+   "both arms reach to the camera; soft pout"
+  ],
+  [
+   "P08_S05_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P08_S06_a1",
+   "pass",
+   "part of a stranger's arm at the edge, a phone appears"
+  ],
+  [
+   "P08_S07_a1",
+   "pass",
+   ""
+  ],
+  [
+   "P08_S08_a2",
+   "pass",
+   "retry: real laugh"
+  ]
+ ]
+}
