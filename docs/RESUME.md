@@ -115,3 +115,5 @@ Status 2026-12-29 (evaluation done): `docs/audit/v1_vs_v2_eval.md`. V2 wins hair
 Status 2026-12-29 (V2 Instagram test 1): 33 generations, 24 of 30 ready, `docs/audit/insta_v2_test1.md`. Next gate: owner's review. No training, nothing published.
 
 Status 2026-12-29 (Post 01 Malibu): 7 of 8 slides pass, 04 is an alternate (no fisheye), `docs/audit/post01_malibu.md`. Private: `Instagram_Production/Post_01_Malibu/`. Next gate: owner decides on slide 04. Do not start Post 02, publish or train.
+
+Status 2026-12-29 (Post 01 approved by the owner with the alternate selfie; Posts 02 to 08 produced): 56 slides selected, `docs/audit/posts02_08.md`. Private: `Instagram_Production/Post_02_...` to `Post_08_...`. Next gate: owner reviews. Do not publish or train.
