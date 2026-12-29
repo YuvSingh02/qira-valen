@@ -17,7 +17,7 @@
   "all prompts": 0.8,
   "body prompts also": 0.96
  },
- "images": 84,
+ "images": 88,
  "prompts": [
   {
    "id": "01_signature_museum",
@@ -114,6 +114,12 @@
    "group": "flexibility",
    "tests": "does royal blue or a grey wall appear unasked",
    "prompt": "Q1r4V4l3n, a 25-year-old woman sitting on a beach towel, medium shot, wavy hair with curtain bangs, swimsuit, dunes behind her, realistic photograph"
+  },
+  {
+   "id": "17_no_gender_word",
+   "group": "identity",
+   "tests": "trigger alone, no 'woman' and no hair named (V2 previews gave a man)",
+   "prompt": "Q1r4V4l3n, close-up portrait, calm neutral expression, navy blue crew-neck sweater, bookshop shelves blurred behind, soft daylight, realistic photograph"
   }
  ],
  "leak_prompts": [

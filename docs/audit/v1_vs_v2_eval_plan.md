@@ -6,15 +6,15 @@
 
 - V1 step 1500 against V2 step 1500. Same step, trainer, settings and trigger; only the 36 images and captions differ.
 - Every prompt runs on both with the **same two new seeds** (410711, 410712), same Krea 2 Turbo model, Mick's workflow, 8 steps, 1024 x 1280, no style LoRA.
-- 16 new prompts plus 2 leak checks. None was used before or is in either dataset; places and outfits are new.
+- 17 new prompts plus 2 leak checks. None was used before or is in either dataset; places and outfits are new.
 - Strength 0.80 for everything (V1's best for faces). Body prompts also at 0.96 (V1's best for bodies).
-- **84 images.** Every image is kept and shown, failures included. No rerolls.
+- **88 images.** Every image is kept and shown, failures included. No rerolls.
 
 ## What is measured
 
 | Group | Prompts | Question |
 |---|---|---|
-| Identity | 5 | Same woman with signature hair, expressions, three-quarter and profile? |
+| Identity | 6 | Same woman with signature hair, expressions, three-quarter and profile? Does the trigger alone, without "woman" or hair, still give her (added after the training previews)? |
 | Hair | 5 | Straight, ponytail, bun and wet hair on request, with the face unchanged? What hair appears when none is named? |
 | Body | 4 | Approved proportions **without any body words in the prompt**? |
 | Flexibility | 2 | Night flash; does royal blue or a grey wall appear unasked? |

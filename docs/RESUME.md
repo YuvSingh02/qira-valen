@@ -107,3 +107,5 @@ Status 2026-12-26 (final candidates): 37 images in `dataset/final_v2_candidates`
 Status 2026-12-26 (captions): `qira_v2/dataset/training_v2` (NOT the top-level `dataset/training_v2`, which is V1) has 36 verified pairs; config `configs/qira_v2_krea2_lora.yaml`. Next: owner approves training and a rented GPU with 32 GB or more. This 16 GB card cannot run it.
 
 Status 2026-12-26 (recovery audit): everything needed is backed up and tested, see `docs/audit/recovery_audit.md`. Instance 67897633 may be destroyed by the owner.
+
+Status 2026-12-29 (V2 trained): `Q1r4V4l3n_krea2_v2` stopped at 1500, all backed up, see `docs/audit/v2_training_log.md`. Trigger alone is weaker than V1. Next gate: owner approves the 88-image evaluation (`docs/audit/v1_vs_v2_eval_plan.md`). No further training.
