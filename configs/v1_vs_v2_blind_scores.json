@@ -1,0 +1,398 @@
+{
+ "01": {
+  "face": "A",
+  "A_follows": 0,
+  "B_follows": 0,
+  "body": "",
+  "younger": "",
+  "less_leak": "",
+  "note": "both men; A has her wavy hair"
+ },
+ "02": {
+  "face": "B",
+  "A_follows": 0,
+  "B_follows": 0,
+  "body": "",
+  "younger": "",
+  "less_leak": "",
+  "note": "both men; B has her wavy hair"
+ },
+ "03": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "both women; B hair tied back"
+ },
+ "04": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "both women; A sleek hair, no bangs"
+ },
+ "05": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "B",
+  "less_leak": "",
+  "note": ""
+ },
+ "06": {
+  "face": "=",
+  "A_follows": 0,
+  "B_follows": 1,
+  "body": "",
+  "younger": "B",
+  "less_leak": "",
+  "note": "A keeps curtain bangs"
+ },
+ "07": {
+  "face": "=",
+  "A_follows": 0,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A wavy curtain bangs"
+ },
+ "08": {
+  "face": "=",
+  "A_follows": 0,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A wavy with bangs"
+ },
+ "09": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 0,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "B wavy with part bangs"
+ },
+ "10": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A curtain, not full, bangs"
+ },
+ "11": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A looks like another woman"
+ },
+ "12": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A looks like another woman"
+ },
+ "13": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": ""
+ },
+ "14": {
+  "face": "=",
+  "A_follows": 0,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A keeps bangs"
+ },
+ "15": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 0,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "B keeps bangs"
+ },
+ "16": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 0,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "B dry and wavy; A only damp"
+ },
+ "17": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A swept back but dry"
+ },
+ "18": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "A swept back but dry"
+ },
+ "19": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": ""
+ },
+ "20": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": ""
+ },
+ "21": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "B",
+  "less_leak": "",
+  "note": "A looks about 40"
+ },
+ "22": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "B",
+  "less_leak": "",
+  "note": "A looks about 40"
+ },
+ "23": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "B",
+  "less_leak": "",
+  "note": "A older mouth and cheek"
+ },
+ "24": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "A",
+  "less_leak": "",
+  "note": "B older mouth and cheek"
+ },
+ "25": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "true profile both; A bangs on forehead"
+ },
+ "26": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "true profile both; A bangs on forehead"
+ },
+ "27": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B clearer waist; both less bust than master"
+ },
+ "28": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "A",
+  "younger": "",
+  "less_leak": "",
+  "note": "A clearer waist"
+ },
+ "29": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B clearer waist"
+ },
+ "30": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "A",
+  "younger": "",
+  "less_leak": "",
+  "note": "A fuller bust, flatter waist"
+ },
+ "31": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "A",
+  "younger": "",
+  "less_leak": "",
+  "note": "A fuller bust; faces right"
+ },
+ "32": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B fuller bust and hip curve"
+ },
+ "33": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B clearer hourglass"
+ },
+ "34": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B clearer hourglass"
+ },
+ "35": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "A",
+  "younger": "",
+  "less_leak": "",
+  "note": "A clearer hourglass"
+ },
+ "36": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "A",
+  "younger": "",
+  "less_leak": "",
+  "note": "A clearer waist to hip; small invented logos both"
+ },
+ "37": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "=",
+  "younger": "",
+  "less_leak": "",
+  "note": "B fuller hips, A clearer waist"
+ },
+ "38": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "B",
+  "younger": "",
+  "less_leak": "",
+  "note": "B clearer waist; small invented logos both"
+ },
+ "39": {
+  "face": "=",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": ""
+ },
+ "40": {
+  "face": "A",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "no royal blue; B two-colour suit"
+ },
+ "41": {
+  "face": "B",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "",
+  "note": "no royal blue; A two-colour suit"
+ },
+ "42": {
+  "face": "",
+  "A_follows": 0,
+  "B_follows": 1,
+  "body": "",
+  "younger": "",
+  "less_leak": "B",
+  "note": "A long hair with her curtain bangs instead of short"
+ },
+ "43": {
+  "face": "",
+  "A_follows": 1,
+  "B_follows": 1,
+  "body": "",
+  "younger": "",
+  "less_leak": "A",
+  "note": "both look like Qira; B also has her bangs"
+ },
+ "44": {
+  "face": "=",
+  "A_follows": 0.5,
+  "B_follows": 1,
+  "body": "",
+  "younger": "=",
+  "less_leak": "B",
+  "note": "A friend has Qira-like bangs, hair not short"
+ }
+}
