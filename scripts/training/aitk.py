@@ -17,7 +17,7 @@ def tail(name, n=400000):
     p = out(name) / "log.txt"
     if not p.exists(): return ""
     with open(p, "rb") as f: f.seek(max(0, p.stat().st_size - n)); return f.read().decode("utf8", "ignore")
-def step_now(name): x = re.findall(r"(\d+)/3000 \[", tail(name, 20000)); return int(x[-1]) if x else None
+def step_now(name): x = re.findall(r"(\d+)/(?:3000|1501) \[", tail(name, 20000)); return int(x[-1]) if x else None
 def meta_step(p):
     from safetensors import safe_open
     with safe_open(str(p), "pt") as f: return json.loads((f.metadata() or {}).get("training_info", "{}")).get("step")
@@ -64,7 +64,7 @@ def main():
         f = out(a[0]) / "log.txt"; old = f.stat().st_ino; start(job(a[0])); x = ""   # the UI moves the old log to logs/ and starts a new one
         for _ in range(200):
             time.sleep(4); x = tail(a[0], 10**9) if f.exists() and f.stat().st_ino != old else ""
-            if "Loading optimizer state" in x and re.search(r"[1-9]\d*/3000 \[", x.split("Loading optimizer state")[-1]) and (step_now(a[0]) or 0) > int((re.findall(r"Found step (\d+) in metadata", x) or [10**9])[-1]): break
+            if "Loading optimizer state" in x and re.search(r"[1-9]\d*/(?:3000|1501) \[", x.split("Loading optimizer state")[-1]) and (step_now(a[0]) or 0) > int((re.findall(r"Found step (\d+) in metadata", x) or [10**9])[-1]): break
             if job(a[0])["status"] == "error": break
         say("RESUME:", re.findall(r"Found step \d+ in metadata", x)[-1:], "| optimizer loaded", "Loading optimizer state" in x and "Failed to load optimizer" not in x, "| now at step", step_now(a[0]), "| baseline previews repeated", "Generating baseline" in x)
     elif c == "opt":

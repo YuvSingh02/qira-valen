@@ -1,4 +1,4 @@
-# V2 set (36 approved images, captions with hairstyle and fringe). Copy of configs/qira_krea2_lora.yaml: ONLY name and dataset folder changed.
+# V2 set (36 approved images, captions with hairstyle and fringe). Copy of configs/qira_krea2_lora.yaml: ONLY name, dataset folder and the step limit changed.
 # Qira Valen character LoRA on Krea 2 Raw, Ostris AI Toolkit @ 5686b55. Copy of F05's proven configs/phase6_krea2_lora.yaml.
 # NOT RUN. Needs owner approval. Changed from F05: name, trigger, dataset folder, and the 3 preview prompts F05 ended up using.
 # Tags as in F05:
@@ -41,7 +41,7 @@ config:
       train:
         batch_size: 1                           # [UI]
         gradient_accumulation: 1                # [UI]
-        steps: 3000                             # [MICK] and [UI]
+        steps: 1501                             # hard stop: passes 0..1500, so step_1500 is the same point as V1's. V1 had 3000 and an outside stop. Constant LR, so nothing else depends on it
         train_unet: true                        # [UI]
         train_text_encoder: false               # [UI]
         gradient_checkpointing: true            # [UI]

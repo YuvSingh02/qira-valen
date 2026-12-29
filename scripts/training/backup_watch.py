@@ -13,5 +13,5 @@ for s in range(250, last + 1, 250):
     for i in range(3):
         r = subprocess.run(["timeout", "600", "/venv/main/bin/python", str(Q / "scripts/backup/hf_push_verify.py"), f"{d}:training/{n}/step_{s:04d}"], capture_output=True, text=True); say(f"backup {s}:", (r.stdout.strip().splitlines() or ["no output"])[-1])
         if r.returncode == 0: break
-    if s == 250: r = subprocess.run(["/workspace/acfs-env/ComfyUI/venv/bin/python", "/workspace/acfs/scripts/training/comfy_lora_compat.py", "--lora", str(c), "--report", str(T / "compat_250.json")], capture_output=True, text=True); say("compat 250:", (r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
+    if s == 250 and Path("/workspace/acfs-env/ComfyUI/venv/bin/python").exists(): r = subprocess.run(["/workspace/acfs-env/ComfyUI/venv/bin/python", "/workspace/acfs/scripts/training/comfy_lora_compat.py", "--lora", str(c), "--report", str(T / "compat_250.json")], capture_output=True, text=True); say("compat 250:", (r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1])
 say("BACKUP_WATCH_DONE", last)
