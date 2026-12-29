@@ -44,6 +44,6 @@ Consistent hourglass with clear waist and hips in 01, 04, 05. Bust still smaller
 
 ## Time and cost
 
-Generation 7.8 min for 30 plus 0.8 min for 3 retries (12 s per photo, 402 s in total). GPU cost of generation about USD 0.10; whole test from 21:02 to about 21:27 UTC about USD 0.28 at USD 0.662/h.
+Generation 7.8 min for 30 plus 0.8 min for 3 retries (12 s per photo, 402 s in total). GPU cost of generation about USD 0.10; whole test from 21:02 to 21:22 UTC about USD 0.22 at USD 0.662/h.
 
 Private backup: `instagram_v2_test1/`.
