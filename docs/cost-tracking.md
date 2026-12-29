@@ -52,3 +52,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-29: V1 vs V2 evaluation on 68792158: 88 images in 22.5 min; 20:23 to about 21:00 UTC with setup and scoring, about USD 0.41. Idle time 20:05 to 20:23 about USD 0.20.
 
 - 2026-12-29: V2 Instagram test 1 on 68792158: 33 photos, 8.6 min generation, about USD 0.10; about USD 0.22 with prompts, checks and backup.
+
+- 2026-12-29: Post 01 Malibu on 68792158: 19 photos, 228 s generation, about USD 0.04; about USD 0.18 for 21:40 to 21:56 UTC with checks and backup.

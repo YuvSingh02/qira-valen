@@ -113,3 +113,5 @@ Status 2026-12-29 (V2 trained): `Q1r4V4l3n_krea2_v2` stopped at 1500, all backed
 Status 2026-12-29 (evaluation done): `docs/audit/v1_vs_v2_eval.md`. V2 wins hair and body; identity equal when hair is named, weaker when not. Next gate: owner decides whether V2 becomes the working LoRA. No further training.
 
 Status 2026-12-29 (V2 Instagram test 1): 33 generations, 24 of 30 ready, `docs/audit/insta_v2_test1.md`. Next gate: owner's review. No training, nothing published.
+
+Status 2026-12-29 (Post 01 Malibu): 7 of 8 slides pass, 04 is an alternate (no fisheye), `docs/audit/post01_malibu.md`. Private: `Instagram_Production/Post_01_Malibu/`. Next gate: owner decides on slide 04. Do not start Post 02, publish or train.
