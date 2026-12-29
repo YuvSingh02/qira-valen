@@ -109,3 +109,5 @@ Status 2026-12-26 (captions): `qira_v2/dataset/training_v2` (NOT the top-level `
 Status 2026-12-26 (recovery audit): everything needed is backed up and tested, see `docs/audit/recovery_audit.md`. Instance 67897633 may be destroyed by the owner.
 
 Status 2026-12-29 (V2 trained): `Q1r4V4l3n_krea2_v2` stopped at 1500, all backed up, see `docs/audit/v2_training_log.md`. Trigger alone is weaker than V1. Next gate: owner approves the 88-image evaluation (`docs/audit/v1_vs_v2_eval_plan.md`). No further training.
+
+Status 2026-12-29 (evaluation done): `docs/audit/v1_vs_v2_eval.md`. V2 wins hair and body; identity equal when hair is named, weaker when not. Next gate: owner decides whether V2 becomes the working LoRA. No further training.

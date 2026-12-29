@@ -30,6 +30,8 @@ Captions: neither set says "woman"; both use "she/her" in all 36. Hair is named 
 
 Not yet known: whether V2 is as good as or better than V1 with "a 25-year-old woman" and the hairstyle in the prompt. That is what the evaluation tests. More steps alone may not fix the trigger; loss does not show it either way.
 
+**Correction after the evaluation (`v1_vs_v2_eval.md`):** V1 also gives a man from the trigger alone on new prompts at 0.80, so this is not specific to V2.
+
 ## Cost
 
 Billing counted from 17:04 UTC at USD 0.662/h: about USD 1.99 to the end of training (setup 0.43, training 1.56), storage and bandwidth charges not included.
