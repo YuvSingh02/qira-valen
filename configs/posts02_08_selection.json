@@ -253,9 +253,9 @@
  ],
  "P08": [
   [
-   "P08_S01_a1",
+   "P08_S01_a2",
    "pass",
-   ""
+   "retry: first face had drifted (fuller lips, too smooth skin)"
   ],
   [
    "P08_S02_a2",
