@@ -4,7 +4,7 @@ import hashlib, json, os, shutil
 from pathlib import Path
 import cv2, numpy as np
 R = Path(__file__).resolve().parents[2]; c = json.load(open(R / "configs/post01_malibu.json")); W = Path(c["work"]); D = W / "deliver"; shutil.rmtree(D, ignore_errors=True); man = {x["id"]: x for x in json.load(open(W / "manifest.json"))}
-SEL = [("S01_a1", "cover", "pass"), ("S02_a3", "walking", "pass"), ("S03_a2", "the_place", "pass"), ("S04_a3", "selfie", "alternate: no fisheye"), ("S05_a2", "quiet_portrait", "pass"), ("S06_a2", "beach_bag", "pass"), ("S07_a2", "looking_back", "pass"), ("S08_a2", "laugh", "pass")]
+SEL = [("S01_a2", "cover", "pass"), ("S02_a3", "walking", "pass"), ("S03_a2", "the_place", "pass"), ("S04_a3", "selfie", "alternate: no fisheye"), ("S05_a2", "quiet_portrait", "pass"), ("S06_a2", "beach_bag", "pass"), ("S07_a3", "looking_back", "pass"), ("S08_a2", "laugh", "pass")]
 for d in ("originals_selected", "originals_all_attempts", "exports_1080x1350", "sheets", "settings"): (D / d).mkdir(parents=True)
 for x in man.values(): assert hashlib.sha256((W / "png" / x["file"]).read_bytes()).hexdigest() == x["sha256"]; shutil.copyfile(W / "png" / x["file"], D / "originals_all_attempts" / x["file"])
 th, F = [], cv2.FONT_HERSHEY_SIMPLEX
