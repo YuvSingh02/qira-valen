@@ -9,7 +9,7 @@ H={'side':('root',(.235,-.045,.835),(0,-.22,-1),(1,-.25,0),(.45,1,0)),'hip':('ro
 'hugL':('spine01',(-.075,-.175,1.225),(-1,.22,.18),(.1,-1,.15),(.7,-.5,-1)),'hugR':('spine01',(-.055,-.215,1.165),(-1,.22,.22),(.1,-1,.15),(.7,-.5,-1)),
 'cross':('spine01',(-.06,-.20,1.13),(-1,.2,.05),(.1,-1,.15),(.8,-.4,-.9)),
 'waist':('root',(.150,-.135,1.035),(-.45,-.35,-.8),(.55,-.8,.2),(1,.6,0)),'hold':('spine01',(.165,-.300,1.235),(-.25,-.75,.35),(.45,-.25,.9),(.8,.2,-1)),
-'boots':('spine01',(.255,-.235,1.215),(-.35,-.55,.75),(.9,.1,.1),(.7,.2,-1)),'low':('spine01',(.165,-.285,1.10),(-.25,-.85,.1),(.45,-.25,.9),(.8,.2,-1)),
+'boots':('spine01',(.245,-.235,1.265),(-.35,-.55,.75),(.9,.1,.1),(.7,.2,-1)),'low':('spine01',(.165,-.285,1.10),(-.25,-.85,.1),(.45,-.25,.9),(.8,.2,-1)),
 'collar':('spine01',(.105,-.150,1.285),(-.25,.15,.95),(.45,-.9,0),(.9,.1,-.9)),'neck':('neck01',(.098,-.150,1.318),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),'necklow':('neck01',(.098,-.150,1.285),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),
 'ears':('head',(.165,-.045,1.455),(-.15,.05,1),(1,-.1,.1),(.55,-.25,-1)),'cups':('spine01',(.130,-.275,1.075),(-.25,-.25,.95),(1,.05,.1),(.9,.1,-1)),
 'wide':('spine01',(.455,-.200,1.235),(.95,-.25,.15),(0,.25,-1),(.1,.6,-1)),'high':('spine01',(.400,-.120,1.590),(.75,-.1,.65),(0,1,-.5),(.4,.5,-1)),
@@ -63,11 +63,11 @@ def frame(S,at,f,first):
     bl=n('blink');[shape('blink.'+s,min(1,.05+bl)) for s in 'LR'];shape('smile',n('smile'));gz.location=(n('gx'),-3.0,n('gz'))
     for nm in S.get('props',[]):
         e_=ob['P_'+nm];g={s:X['wrist.'+s]+G['wrist.'+s]@(H0['finger3-1.'+s]-H0['wrist.'+s])*1.15 for s in 'LR'};R_=tq@rz(dg(n('prot')))@rx(dg(n('swing')))
-        if nm.startswith('boot'): q_=1 if nm[-1]=='L' else -1;c=g[nm[-1]]+tq@np.array([-q_*.075,-.01,.075]);R_=tq@ry(dg(n('swing')*.6))@rz(dg(q_*-72+n('prot')*.5))
+        if nm.startswith('boot'): q_=1 if nm[-1]=='L' else -1;c=g[nm[-1]]+tq@np.array([-q_*.055,-.02,.085]);R_=tq@ry(dg(n('swing')*.6))@rz(dg(q_*-72+n('prot')*.5))
         elif nm=='glasses': c=g['R']+tq@np.array([.055,-.02,.045]);R_=tq@rz(dg(-14+n('prot')))@ry(dg(6))
         elif nm=='muffs': c=(g['L']+g['R'])/2+tq@np.array([0,-.01,-.02])
         else: c=(g['L']+g['R'])/2+tq@np.array([0,.030,-.035])
-        e_.rotation_mode='QUATERNION';e_.matrix_world=Matrix.Translation(Vector(c.tolist()))@Matrix(R_.tolist()).to_4x4()
+        e_.rotation_mode='QUATERNION';e_.matrix_world=Matrix.Translation(Vector(c.tolist()))@Matrix(R_.tolist()).to_4x4()@Matrix.Scale(.64 if nm.startswith('boot') else 1.,4)
     return {s:(ank[s],wr[s]) for s in 'LR'}
 r=sc.render;r.use_motion_blur=False;r.image_settings.file_format='PNG';p=bpy.context.preferences.addons['cycles'].preferences
 try: p.compute_device_type='OPTIX';p.get_devices();[setattr(d,'use',d.type!='CPU') for d in p.devices];sc.cycles.device='GPU'
