@@ -2,7 +2,7 @@
 import json,sys,cv2,numpy as np,subprocess,glob,os
 C=json.load(open(sys.argv[1]));W,Hh=map(int,(sys.argv[3] if len(sys.argv)>3 else '576x1024').split('x'));B='/workspace/wa2/base/output/'
 PL=cv2.imread('/workspace/wa2/grwm/plate_full.png');m=np.zeros(PL.shape[:2],np.uint8);cv2.fillPoly(m,[np.array([(303,116),(352,106),(374,102),(462,104),(484,134),(482,160),(468,180),(516,236),(380,228),(366,214),(300,146)])],255)
-K_=cv2.GaussianBlur(cv2.inpaint(PL,cv2.dilate(m,np.ones((7,7))),9,cv2.INPAINT_TELEA),(0,0),9);w_=cv2.GaussianBlur(m,(0,0),3).astype(np.float32)[...,None]/255;CL=PL*(1-w_)+K_*w_;DE=(CL-PL).astype(np.float32);CLOSE={'r_s02','r_s05','r_s08','r_s10','r_s13','r_s14','r_s17','r_s18','r_s20'}
+rg=(cv2.dilate(m,np.ones((61,61)))>0)&(cv2.dilate(m,np.ones((9,9)))==0);yy,xx=np.where(rg);lu=PL[rg].mean(1);ok=lu>np.percentile(lu,45);A_=np.c_[np.ones(ok.sum()),xx[ok],yy[ok]];Y_,X_=np.mgrid[:PL.shape[0],:PL.shape[1]];K_=np.stack([(lambda q:q[0]+q[1]*X_+q[2]*Y_)(np.linalg.lstsq(A_,PL[rg][ok][:,c].astype(float),rcond=None)[0]) for c in range(3)],2);w_=cv2.GaussianBlur(m,(0,0),3).astype(np.float32)[...,None]/255;CL=PL*(1-w_)+K_*w_;DE=(CL-PL).astype(np.float32);CLOSE={'r_s02','r_s05','r_s08','r_s10','r_s13','r_s14','r_s17','r_s18','r_s20'}
 def fit(x,c): return cv2.resize(x[0:853,192:672] if c else x,(W,Hh),interpolation=cv2.INTER_AREA if not c else cv2.INTER_CUBIC)
 SK={c:(fit(PL,c).astype(np.float32),fit(DE,c)) for c in (0,1)}
 def sky(i,n):  # leftovers of the plate in the sky, only where the plate itself is visible
