@@ -23,8 +23,8 @@ seat=empty('SEAT_on_head',size=.02);seat.parent=rig;seat.parent_type='BONE';seat
 free=empty('PATH_sunglasses',size=.03,typ='CUBE')
 #        frame  x      y      z      pitch(back up +) roll yaw
 KEY=[(1,  .000,-.292,1.205,-12,  .0, 1.0),(16, .001,-.293,1.2075,-11,-.6, .4),(31,.001,-.292,1.206,-10.5,-.3,.2),
-     (39, .001,-.302,1.222,-9.0,-.1,.0),(52,.0015,-.322,1.335,-3,.6,-.4),(64,.001,-.304,1.448,4,.5,-.2),(75,.0005,-.266,1.500,10,.1,.0),
-     (82, .000,-.236,1.507,13.0,.0,.0),(91,.000,-.193,1.508,13.0,.0,.0),(98,.000,-.1635,1.5065,9.0,.0,.0),(103,.000,S0.y-.002,S0.z+.0028,2.8,.0,.0),(108,.000,S0.y,S0.z,.0,.0,.0)]
+     (39, .001,-.302,1.222,-9.0,-.1,.0),(52,.0015,-.322,1.335,-3,.6,-.4),(64,.001,-.304,1.442,3,.5,-.2),(75,.0005,-.270,1.4755,7,.1,.0),
+     (82, .000,-.240,1.4815,9.0,.0,.0),(91,.000,-.196,1.4855,9.5,.0,.0),(98,.000,-.1660,1.4940,7.5,.0,.0),(103,.000,S0.y-.002,S0.z+.0028,2.8,.0,.0),(108,.000,S0.y,S0.z,.0,.0,.0)]
 for f,x,y,z,p,r,w in KEY: key(free,'location',f,(x,y,z));key(free,'rotation_quaternion',f,q(p,r,w))
 ease(free)
 c=G.constraints.new('COPY_TRANSFORMS');c.target=free;c.name='free path'
@@ -65,7 +65,7 @@ def shape(n,keys):
 for s,o in (('L',0),('R',0)):
     lid=[(1,.42),(13,.42),(15,.75),(17,1),(19,.72),(22,.43),(33,.41),(36,.6),(38,1),(40,.6),(43,.06),(70,.05),(77,.10),(80,.7),(82,1),(84,.8),(88,.22),(98,.18),(112,.08),(124,.06),(126,.8),(127.5,1),(130,.5),(133,.08),(150,.10)]
     shape('blink.'+s,lid)
-shape('smile',[(1,.05),(34,.05),(60,.10),(100,.10),(120,.16),(136,.34),(146,.46),(150,.47)]);shape('squint',[(1,0),(120,0),(140,.25),(150,.28)]);shape('lip_press',[(1,0),(70,0),(84,.18),(100,.05),(150,0)]);shape('brow_up',[(1,.08),(40,.05),(70,.22),(92,.32),(108,.12),(128,.05),(142,.22),(150,.24)]);shape('lips_part',[(1,.12),(60,.25),(84,.05),(120,.05),(150,0)])
+shape('smile',[(1,.30),(34,.30),(60,.30),(100,.30),(120,.32),(136,.40),(146,.48),(150,.48)]);shape('squint',[(1,0),(120,0),(140,.25),(150,.28)]);shape('lip_press',[(1,0),(70,0),(84,.18),(100,.05),(150,0)]);shape('brow_up',[(1,.08),(40,.05),(70,.08),(92,.10),(108,.08),(128,.05),(142,.22),(150,.24)]);shape('lips_part',[(1,0),(150,0)])
 # ================= hands
 def loc_keys(o,ks):
     for f,l,r in ks: key(o,'location',f,l);key(o,'rotation_quaternion',f,r)
@@ -126,4 +126,9 @@ for k in C.values(): sc.collection.children.link(k)
 for o in list(sc.collection.objects):
     k='Sunglasses' if o.name.startswith('Sunglasses') else 'Controls' if o.type=='EMPTY' else 'Character' if (o.type=='ARMATURE' or o.parent==rig or o.name.startswith('Eye')) else 'Set'
     C[k].objects.link(o);sc.collection.objects.unlink(o)
+# lenses: almost opaque from the first frame, so they do not change from see-through to black
+n=bpy.data.materials['Lens_dark'].node_tree.nodes
+for k in n:
+    if k.type=='MIX_SHADER': k.inputs[0].default_value=.93
+    if k.type=='BSDF_TRANSPARENT': k.inputs[0].default_value=(.12,.115,.11,1)
 sc.cycles.device='GPU';sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath='/workspace/sg/f.blend',compress=True)
