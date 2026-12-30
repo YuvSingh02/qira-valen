@@ -4,6 +4,8 @@ cv2.setNumThreads(4);PR=[tuple(map(int,x.split(':'))) for x in sys.argv[6].split
 for k,m in (PR or [(k,int(round(k*E))) for k in (4,28,44,52,60,68,76,84,96,112)]):
     b=cv2.imread(f'{B}/f_{m+1:05d}_.png');a=cv2.imread(f'{A}/f_{k+1:05d}_.png');H,W=b.shape[:2];s=np.array([W/a.shape[1],H/a.shape[0]]);a=cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC);Z=W/480
     ga,gb=(cv2.GaussianBlur(cv2.cvtColor(x,cv2.COLOR_BGR2GRAY),(0,0),1.5*Z).astype(np.float32) for x in (a,b));F=np.array(T['front'][k])*s;c=np.zeros((H,W),np.uint8);cv2.fillConvexPoly(c,cv2.convexHull(F.astype(np.int32)),255);c=cv2.dilate(c,np.ones((int(7*Z)|1,)*2,np.uint8));best=(0,None)
+    # only the frame and its rim count: lens surfaces show other reflections in every clip
+    e=np.zeros((H,W),np.uint8);[cv2.fillPoly(e,[(np.array(L[k])*s).astype(np.int32)],255) for L in T['lenses']];c[cv2.erode(e,np.ones((int(3*Z)|1,)*2,np.uint8))>0]=0
     for dy in (0,-8,8,-16,16):
         try: r=cv2.findTransformECC(ga,gb,np.array([[1,0,0],[0,1,dy*Z]],np.float32),cv2.MOTION_AFFINE,(3,80,1e-5),c,5)
         except cv2.error: continue
