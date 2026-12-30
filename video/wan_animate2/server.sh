@@ -8,6 +8,7 @@ wa2:
   clip_vision: $B/models/clip_vision
   text_encoders: /workspace/acfs-env/ai-toolkit/models/text_encoders
   vae: /workspace/acfs-env/ComfyUI/models/vae
+  frame_interpolation: $B/models/frame_interpolation
 Y
 cd $B/ComfyUI; export PYTHONDONTWRITEBYTECODE=1
 exec ../venv/bin/python main.py --listen 127.0.0.1 --port 8402 --disable-auto-launch --disable-all-custom-nodes --base-directory $B/base --extra-model-paths-config $B/paths.yaml --database-url sqlite:///$B/base/user/comfyui.db
