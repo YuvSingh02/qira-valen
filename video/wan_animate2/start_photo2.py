@@ -59,6 +59,7 @@ if V4:  # both brows from the approved messy-bun picture of the same face, where
     ey0=L[36:48,1].mean();band=np.clip(((ey0-.15*ed)-np.arange(H))/(.09*ed),0,1)[:,None,None];BROW=(fb,band)
 if V3:  # keep the photo's own bangs: thick dark hair of the photo stays on top, the master's hair tips are left out
     d=((cv2.cvtColor(a,cv2.COLOR_BGR2GRAY)<78)*255).astype(np.uint8);E=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n));hair=cv2.bitwise_and(cv2.dilate(cv2.morphologyEx(d,cv2.MORPH_OPEN,E(15)),E(9)),d);hair[int(L[36:48,1].mean()+.05*ed):]=0;ey=int(L[36:48,1].mean());hair[ey-int(.17*ed):,int(L[36,0]-.12*ed):int(L[45,0]+.14*ed)]=0
+    if V4: hair[430:474,488:541]=0;hair[428:474,357:384]=0  # the photo's own outer brow ends are not bangs
     w=w*(1-cv2.GaussianBlur(hair,(0,0),1.6)[...,None]/255.)
 la,lf=(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32) for x in (a,f));mm=(m>0).astype(np.float32);bl=lambda x:cv2.GaussianBlur(x*mm[...,None],(0,0),.45*ed)/np.maximum(cv2.GaussianBlur(mm,(0,0),.45*ed),1e-3)[...,None];lf=np.clip(lf+.85*(bl(la)-bl(lf)),0,255).astype(np.uint8);f=cv2.cvtColor(lf,cv2.COLOR_LAB2BGR);
 if V4:
