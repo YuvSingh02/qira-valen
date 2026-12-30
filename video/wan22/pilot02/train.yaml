@@ -44,7 +44,7 @@ config:
         qtype: "qfloat8"                   # 8-bit; Pilot 01 used 4-bit
         quantize_te: true
         qtype_te: "qfloat8"
-        low_vram: true
+        low_vram: false                    # both experts stay on the GPU: 3.7 s/step instead of 4.4, peak 38.8 of 49.1 GB (speed test 2026-12-30)
         model_kwargs:
           train_high_noise: true
           train_low_noise: true

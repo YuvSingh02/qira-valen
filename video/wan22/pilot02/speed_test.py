@@ -13,8 +13,7 @@ for v in sys.argv[1:]:
     q = subprocess.Popen([PY, "-u", str(H.parent / "run_wan.py"), str(f)], cwd=T, stdout=open(L, "w"), stderr=subprocess.STDOUT)
     while q.poll() is None:
         m.append((time.time(), int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout)))
-        for a in re.findall(r"speed_\S+: +\d+%\|[^|]*\| (\d+)/40 \[", L.read_text(errors="ignore"))      # only the training bar; loading also counts to 40
-                 :
+        for a in re.findall(r"speed_\S+: +\d+%\|[^|]*\| (\d+)/40 \[", L.read_text(errors="ignore")):      # only the training bar; loading also counts to 40
             if int(a) > seen: seen = int(a); E.append((seen, time.time()))
         time.sleep(.5)
     x = L.read_text(errors="ignore"); s = dict(E); a, b = min((k for k in s if k >= 10), default=0), max(s, default=0); first = E[0][1] if E else time.time()
