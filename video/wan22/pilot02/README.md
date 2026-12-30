@@ -1,6 +1,6 @@
 # WAN 2.2 pilot 02
 
-**Status: prepared and speed-tested on 2026-12-30. Full training NOT started, it needs the owner's approval of the cost.**
+**Status: approved by the owner on 2026-12-30 (up to 3,000 steps, USD 3.50 in total). Training started, results follow.**
 
 ## Changes against Pilot 01
 | | Pilot 01 | Pilot 02 |

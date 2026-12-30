@@ -1,4 +1,4 @@
-# Pilot 02. NOT APPROVED FOR FULL TRAINING until the owner has seen the cost. Changes against ../train.yaml (Pilot 01) are listed in README.md.
+# Pilot 02. Approved by the owner on 2026-12-30 for up to 3,000 steps and USD 3.50 in total. Changes against ../train.yaml (Pilot 01) are listed in README.md.
 ---
 job: extension
 config:
@@ -60,6 +60,8 @@ config:
         prompts:
           - "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long dark brown wavy hair with parted curtain bangs, frontal head-and-shoulders photo, plain grey t-shirt, soft daylight, natural skin texture"
           - "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and a dark brown ponytail with parted curtain bangs, laughing, three-quarter view, denim jacket, coastal road, natural skin texture"
+          - "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long dark brown wavy hair with parted curtain bangs, full-body photo at eye level from ten metres away, standing on a quiet city pavement, fitted black tank top, blue jeans, white sneakers, daylight, natural skin texture"
+          - "A 25-year-old woman with curly red hair, blue eyes and freckles, head-and-shoulders photo, looking into the camera, yellow raincoat, cafe window light, natural skin texture"
         neg: ""
         seed: 42
         walk_seed: false
