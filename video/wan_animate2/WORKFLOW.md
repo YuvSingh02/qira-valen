@@ -80,7 +80,9 @@ Rules for the movement
 - Test an expression on its own short clip (61 frames, about 2 min) before the full-size run.
 
 Finishing
-- `keys_same.py` takes the outline of the glasses from an earlier finished clip of the same timing. New timing or other glasses: mark again with `mark_view.py`.
+- Full size: `glasses_720.json` holds one fully marked frame (master) and 16 landmarks in other frames. `mark720.py` shows a large, brightened view with a pixel grid, `keys_master.py` makes the key frames, `finish10.py` follows the glasses on their rim (`rim`), held to the Blender movement. Mark every 6 to 8 frames while she raises the glasses, every 25 to 40 while they sit, and every step of about 8 degrees in the turn.
+- Always look at `outline_sheet.py` (outline beside the result) before going on. Matching scores alone missed a bad frame.
+- `keys_same.py` (outline taken over from an earlier clip) is good enough for the low-resolution test only.
 - The Blender arms are only needed while the glasses are carried (0 to 2.1 s). After that Wan draws them correctly, so `layer10.py ... arms 66` renders 66 pictures, not 300.
 
 60 FPS
@@ -97,6 +99,7 @@ Finishing
 | Text that mentions green eyes in section 2 | Model removed the glasses to show the eyes | Text without eyes |
 | Native 60 FPS | Stutter in a pattern of four pictures, two runs | 30 FPS plus RIFE |
 | Frame rate test on a slow movement | Said nothing about fast hands, stopped | Test the fastest moment |
+| Taking the glasses outline from the low-resolution clip to 720x1280 | The strong window reflection in the full-size lenses misled the fit, one frame ran away completely | Mark at full size, match on the rim only, hold it to the Blender movement |
 | Blaming the blended sections for the hasty grip | Wrong: it was in the Blender movement | Check the driver frames first |
 | Stopping the server while a run was still working | One preview lost at 70 percent | Wait for `RUN_DONE` |
 | Pasting `ffmpeg` with more commands behind it into the terminal | ffmpeg reads them as its own input | `</dev/null` or a script file |
