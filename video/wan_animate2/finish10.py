@@ -24,7 +24,7 @@ def steady(key,idx=None):
 FR=steady('front');HG=steady('hinge');LP=[steady('lenses',0),steady('lenses',1)];print('weak frames',[(q['frame'],k,c) for q,(T,cc) in zip(KF,TR) for k,c in cc.items() if c<.88][:8])
 def arm_w(t):  # stretches in which the Blender arms are used: [start, end, fade]
     return float(max([min(1,max(0,(t-a)/d+.0 if a>0 else 1),max(0,(b-t)/d)) for a,b,d in K['arms_s']]+[0]))
-LK=K.get('lens_mix',1.)
+iv=lambda n,t:float(np.interp(t,*zip(*K[n]))) if n in K else 1.
 rng=np.random.default_rng(5);H,W=g[0].shape;yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 for k in range(N):
     a=I[k].astype(np.float32);lab=cv2.cvtColor(I[k],cv2.COLOR_BGR2LAB).astype(np.float32)
@@ -47,8 +47,8 @@ for k in range(N):
         x0,y0=np.floor(p.min(0)-6*Z).astype(int);x1,y1=np.ceil(p.max(0)+6*Z).astype(int);q=np.zeros(((y1-y0)*S,(x1-x0)*S),np.uint8);cv2.fillPoly(q,[((p-[x0,y0])*S).astype(np.int32)],255);m=cv2.GaussianBlur(cv2.resize(q,(x1-x0,y1-y0),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),.7*Z)[...,None]/255.
         b=(slice(y0,y1),slice(x0,x1));r=hg[1]-hg[0];r=r/np.linalg.norm(r);dx,dy=xx[b]-c0[0],yy[b]-c0[1];U=(dx*r[0]+dy*r[1])/s0[0];V=(-dx*r[1]+dy*r[0])/s0[1]
         base=np.stack([27-7*V,25-7*V,25-7*V],-1);amb=cv2.GaussianBlur(I[k][b].astype(np.float32),(0,0),9*Z);amb=np.clip(amb,0,90)*.10
-        d=U*.80+V*.60+.17+.10*np.sin((p[:,1].mean()/H*848-420)/120);hl=np.exp(-(d/.13)**2)*np.clip(.62-V*1.0,0,1)*(20 if i==0 else 8);hl=hl[...,None]*np.array([1.06,1.0,.95])
-        n=cv2.GaussianBlur(rng.normal(0,1.6*Z,(y1-y0,x1-x0)).astype(np.float32),(0,0),.6*Z)[...,None];new=base+amb+hl+n;mm=m*LK;a[b]=a[b]*(1-mm)+new*mm
+        d=U*.80+V*.60+.17+.10*np.sin((p[:,1].mean()/H*848-420)/120);hl=np.exp(-(d/.13)**2)*np.clip(.62-V*1.0,0,1)*(20 if i==0 else 8)*iv('shine_s',k/FPS);hl=hl[...,None]*np.array([1.06,1.0,.95])
+        n=cv2.GaussianBlur(rng.normal(0,1.6*Z,(y1-y0,x1-x0)).astype(np.float32),(0,0),.6*Z)[...,None];new=base+amb+hl+n;mm=m*iv('lens_mix_s',k/FPS);a[b]=a[b]*(1-mm)+new*mm
     cv2.imwrite(f'{O}/f_{k+1:05d}_.png',np.clip(a,0,255).round().astype(np.uint8))
 json.dump({'front':FR.round(3).tolist(),'hinge':HG.round(3).tolist(),'lenses':[L.round(3).tolist() for L in LP]},open(O+'/track.json','w'))
 def sheet(ks,name):
