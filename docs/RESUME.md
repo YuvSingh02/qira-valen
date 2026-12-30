@@ -125,3 +125,5 @@ Status 2026-12-30 (WAN pilot 01 checkpoint test): `video/wan22/2026-12-30_pilot0
 Status 2026-12-30 (WAN pilot 02): prepared and speed-tested, `video/wan22/pilot02/README.md`. Full training about 4.8 h, about USD 3.15. Next gate: owner approves the cost.
 
 Status 2026-12-30 (WAN pilot 02): trained to 3,000 steps, checkpoint 1,500 recommended, `video/wan22/pilot02/2026-12-30_pilot02_report.md`. Better than Pilot 01 in portraits and videos, likeness goal not reached. No further training without approval.
+
+Status 2026-12-30 (WAN image-to-video): three tests prepared and checked, `video/wan22/i2v/README.md`. Nothing generated. Next gate: owner approves cost and clearing the 54 GB WAN text-to-video cache.
