@@ -63,8 +63,9 @@ Order for a 10-second shot. Everything below was used for the delivered video.
 | 3 | Small render of the movement, then the low-resolution gate | `stageB_tests.sh` |
 | 4 | Look at the critical seconds frame by frame. Only go on if they pass | sheets by eye, plus the change measure in the report |
 | 5 | Full-size run: movement, section 1, second start photo, section 2, join, finishing | `stageB_full.sh smirk` |
-| 6 | 60 FPS from the finished 30 FPS pictures | `rife.py` |
-| 7 | Checks, then private backup | `check10.py`, `backup_stage_b.py` |
+| 6 | Look at the outline sheet and the finished pictures, mark more frames where needed | `outline_sheet.py`, `mark720.py` |
+| 7 | 60 FPS, both videos, checks | `stageB_deliver.sh` |
+| 8 | Private backup, every hash compared | `backup_stage_b.py` |
 
 Rules for sections
 - One section per state of an object, and one start photo per state. Here: photo A with the glasses in her hands (0 to 4.93 s), photo B with the glasses on and arms down (4.93 to 10 s).

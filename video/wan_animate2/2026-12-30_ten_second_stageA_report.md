@@ -1,4 +1,6 @@
 # 10-second continuity test, Stage A (2026-12-30)
+Correction 2026-12-31: fault 1 below (hasty grip) came from the Blender movement, not from blended sections. See the final report.
+
 Instance 68792158, limit USD 1.00. Low resolution only (480x848). No training. Stage B not started.
 
 ## Result

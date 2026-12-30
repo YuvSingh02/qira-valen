@@ -80,3 +80,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-30: Final sunglasses video 720x1280 30 fps on 68792158: Blender render, start photo 4, one Wan run, finishing, checks, backup, about 39 min, about USD 0.43 (limit 0.50).
 
 - 2026-12-30: 10-second continuity test, Stage A (480x848) on 68792158: Blender movement, three 10-second section runs, frame rate tests, finishing, backup, about 68 min, about USD 0.75 (limit 1.00).
+
+- 2026-12-31: 10-second video, Stage B (720x1280, 30 FPS and interpolated 60 FPS) on 68792158: grip and smirk test, two full-size sections, finishing, checks, backup, about 94 min, about USD 1.03 (limit 1.25).
