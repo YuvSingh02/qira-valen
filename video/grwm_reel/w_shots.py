@@ -2,7 +2,7 @@
 import sys,math,json,os;IDS=sys.argv[1].split(',');JOB=sys.argv[2];sys.argv=['x','x','x']
 import bpy,numpy as np
 from mathutils import Matrix,Quaternion,Vector
-exec(open('w_anim.py').read().split("LOG=[]")[0].replace("filepath='w.blend'","filepath='v.blend'"));exec(open('shots.py').read());ob=bpy.data.objects
+exec(open('w_anim.py').read().split("LOG=[]")[0].replace("filepath='w.blend'","filepath='v.blend'"));exec(open('shotsB.py').read());ob=bpy.data.objects
 def B(d): return un(np.array(d,float))
 # hand poses: bone it moves with, wrist (x outward), fingers, back of the hand, elbow
 H={'side':('root',(.235,-.045,.835),(0,-.22,-1),(1,-.25,0),(.45,1,0)),'hip':('root',(.200,-.010,1.015),(-.40,-.62,-.62),(1,-.25,.1),(1,.55,-.05)),
@@ -12,7 +12,7 @@ H={'side':('root',(.235,-.045,.835),(0,-.22,-1),(1,-.25,0),(.45,1,0)),'hip':('ro
 'boots':('spine01',(.245,-.235,1.265),(-.35,-.55,.75),(.9,.1,.1),(.7,.2,-1)),'low':('spine01',(.165,-.285,1.10),(-.25,-.85,.1),(.45,-.25,.9),(.8,.2,-1)),
 'collar':('spine01',(.105,-.150,1.285),(-.25,.15,.95),(.45,-.9,0),(.9,.1,-.9)),'neck':('neck01',(.098,-.150,1.318),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),'necklow':('neck01',(.098,-.150,1.285),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),
 'ears':('head',(.165,-.045,1.455),(-.15,.05,1),(1,-.1,.1),(.55,-.25,-1)),'cups':('spine01',(.130,-.275,1.075),(-.25,-.25,.95),(1,.05,.1),(.9,.1,-1)),
-'wide':('spine01',(.455,-.200,1.235),(.95,-.25,.15),(0,.25,-1),(.1,.6,-1)),'high':('spine01',(.400,-.120,1.590),(.75,-.1,.65),(0,1,-.5),(.4,.5,-1)),
+'wide':('spine01',(.375,-.230,1.215),(.95,-.25,.15),(0,.25,-1),(.1,.6,-1)),'high':('spine01',(.300,-.130,1.600),(.75,-.1,.65),(0,1,-.5),(.4,.5,-1)),
 'show':('spine01',(.265,-.265,1.190),(-.55,-.2,.8),(.75,.6,.1),(.8,.2,-1)),'palm':('spine01',(.035,-.270,1.270),(-.45,-.85,.12),(0,-.1,-1),(.8,.1,-1)),'temple':('head',(.150,-.120,1.440),(-.35,.10,.93),(.9,.35,-.1),(.9,0,-1))}
 WEAR={'lounge':['Top_ivory','Shorts','Socks','Legs_skin'],'trousers':['Top_ivory','Snow_trousers','Socks'],'boots':['Top_ivory','Snow_trousers','BOOTS'],'knit':['Knit_body','Knit_neck','Snow_trousers','BOOTS'],
 'jacket':['JACKET','Snow_trousers','BOOTS'],'muffs':['JACKET','Snow_trousers','BOOTS','MUFFS'],'all':['JACKET','Snow_trousers','BOOTS','MUFFS','GLASSES']}
@@ -35,7 +35,7 @@ def track(S):
     return at
 rp=Matrix;rng=np.random.default_rng(5)
 def frame(S,at,f,first):
-    x,y,e=at(f);n=lambda k,l=0:(lambda q:q[0][k]*(1-q[2])+q[1][k]*q[2])(at(f-l));CY=-.30 if S['close'] else 0;dz=0 if 'BOOTS' in WEAR[S['wear']] else -.022
+    x,y,e=at(f);LV=dict(w=(.13,41,.3),hr=(1.5,47,1.1),ty=(1.3,53,.2),hy=(1.4,59,2.),shrug=(.7,37,.6)) if JOB!='ref' else {};n=lambda k,l=0:(lambda q:q[0][k]*(1-q[2])+q[1][k]*q[2])(at(f-l))+(LV[k][0]*math.sin(2*math.pi*(f-l)/LV[k][1]+LV[k][2]) if k in LV else 0);CY=-.30 if S['close'] else 0;dz=0 if 'BOOTS' in WEAR[S['wear']] else -.022
     br=math.sin(2*math.pi*f/92);w=n('w');sh=n('shiver')*(math.sin(f*1.55)+.5*math.sin(f*2.3));D={};yaw=n('yaw');wl=n('w',3)
     D['root']=rz(dg(yaw+4*w))@ry(dg(-8*w))@rx(dg(.35*n('lean')));tq=rz(dg(yaw+n('ty',2)-3*wl+.5*sh))@ry(dg(3.6*wl+n('tr',2)))@rx(dg(n('lean',1)-.8+.7*br))
     mid=lambda t:Matrix(D['root'].tolist()).to_quaternion().slerp(Matrix(tq.tolist()).to_quaternion(),t).to_matrix();
@@ -78,6 +78,8 @@ for s in 'LR':
 kn=[n for n in dir(bpy) if 0]
 for ID in IDS:
     S=dict(close=0,st=.125);S.update(SHOTS[ID]);vis=set(sum([SET.get(n,[n]) for n in WEAR[S['wear']]],[]));prev.clear();rig.animation_data and rig.animation_data_clear();gz.animation_data_clear()
+    if JOB=='ref' and S.get('up'): vis-=set(SET['BOOTS']+['Snow_trousers'])
+    if JOB=='ref' and S.get('rk'): S=dict(S,keys=[(0,dict(S['rk']))])
     for n in ALL: ob[n].hide_render=n not in vis
     for o in ob:
         if o.name.startswith('P_'): o.hide_render=not any(o.name.startswith('P_'+q) for q in S.get('props',[]))
@@ -87,9 +89,9 @@ for ID in IDS:
     cam.data.lens=90 if S['close'] else 50;cam.data.shift_y=.4 if S['close'] else 0;at=track(S);L=S['len']
     for n in ('Floor','Backdrop'): ob[n].hide_render=JOB=='ref'
     ob['Floor'].location.z=-.028;r.film_transparent=JOB=='ref';r.image_settings.color_mode='RGBA' if JOB=='ref' else 'RGB'
-    fs={'ref':[S.get('ref',0)],'look':list(range(0,L,max(1,L//6))),'drive':range(L)}[JOB];r.resolution_x,r.resolution_y={'ref':(864,1536),'look':(216,384),'drive':(480,848)}[JOB];sc.cycles.samples={'ref':32,'look':6,'drive':14}[JOB]
+    fs={'ref':[S.get('ref',0)],'look':list(range(0,L,max(1,L//6))),'drive':range(L)}[JOB];r.resolution_x,r.resolution_y={'ref':(864,1536),'look':(216,384),'drive':(576,1024)}[JOB];sc.cycles.samples={'ref':32,'look':6,'drive':12}[JOB]
     for f in fs:
-        frame(S,at,f,f==fs[0]);rig.animation_data and rig.animation_data_clear();bpy.context.view_layer.update();r.filepath=f'/workspace/sg/reel/{JOB}/{ID}'+('.png' if JOB=='ref' else f'/{f+1:04d}.png')
+        frame(S,at,f,f==fs[0]);rig.animation_data and rig.animation_data_clear();bpy.context.view_layer.update();r.filepath=f'/workspace/sg/reelB/{JOB}/{ID}'+('.png' if JOB=='ref' else f'/{f+1:04d}.png')
         if os.environ.get('LOCAL'): r.filepath=r.filepath.replace('/workspace/sg','/tmp')
         bpy.ops.render.render(write_still=True)
     print('SHOT_OK',ID,len(fs),flush=True)
