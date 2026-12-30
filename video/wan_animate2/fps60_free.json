@@ -1,0 +1,26 @@
+{
+ "id": "fps60_free",
+ "reference": "/workspace/wa2/start/photo_b_480.png",
+ "driver": "/workspace/sg/out_fps/fps60_free.mp4",
+ "model": "wan_animate_2_distill_int8_convrot.safetensors",
+ "size": [
+  480,
+  848
+ ],
+ "length": 77,
+ "steps": 10,
+ "cache": true,
+ "seed": 830101,
+ "expected_minutes": 4,
+ "limit_usd": 1.0,
+ "character_prompt": "Character appearance description: A 25-year-old woman wearing glossy black rectangular sunglasses on her face at all times. The dark lenses completely hide her eyes. Soft oval face, naturally closed medium-full lips, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. The sunglasses sit firmly on her nose, their thin black side arms run back over her ears. Her hands are empty.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
+ "motion_prompt": "One continuous take. A woman with black sunglasses on her face slowly lowers her empty hands to her sides. The sunglasses stay on her face the whole time. The camera does not move.",
+ "clock": "t5",
+ "frames": 77,
+ "fps": 60,
+ "cache_device": "cpu",
+ "continue": {
+  "frame": "/workspace/wa2/base/output/ten_preview1/f_00149_.png",
+  "index": 0
+ }
+}
