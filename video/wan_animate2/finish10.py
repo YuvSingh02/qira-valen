@@ -29,7 +29,8 @@ rng=np.random.default_rng(5);H,W=g[0].shape;yy,xx=np.mgrid[0:H,0:W].astype(np.fl
 for k in range(N):
     a=I[k].astype(np.float32);lab=cv2.cvtColor(I[k],cv2.COLOR_BGR2LAB).astype(np.float32)
     skin=cv2.GaussianBlur(((lab[...,1]>134)&(lab[...,0]>95)).astype(np.float32),(0,0),.8*Z)
-    if LAY:
+    hg=HG[k].astype(np.float32)
+    if LAY and arm_w(k/FPS)>0:
         r=cv2.imread(f'{LAY}/{k:04d}.png',-1).astype(np.float32);al=r[...,3]/255.;rgb=r[...,:3]
         bq=C[k];wq=FR[k].astype(np.float32);hg=HG[k].astype(np.float32)
         out=np.zeros_like(a);ow=np.zeros((H,W),np.float32)

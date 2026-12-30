@@ -1,8 +1,8 @@
-"""layer10.py BLEND OUT FPS COUNT WIDTHxHEIGHT LAG_SECONDS SAMPLES MODE : MODE arms = arms only, MODE glasses = whole glasses. Transparent, her head hides what is behind it. Also writes the outline of front, lenses and hinges for every picture (track3d.json)."""
+"""layer10.py BLEND OUT FPS COUNT WIDTHxHEIGHT LAG_SECONDS SAMPLES MODE [PICTURES] : MODE arms = arms only, MODE glasses = whole glasses. Transparent, her head hides what is behind it. Also writes the outline of front, lenses and hinges for every picture (track3d.json)."""
 import bpy,sys,json,os,numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
-A=sys.argv[1:];bpy.ops.wm.open_mainfile(filepath=A[0]);O=A[1];FPS=float(A[2]);N=int(A[3]);WW,HH=map(int,A[4].split('x'));lag=float(A[5]);sc=bpy.context.scene;ob=bpy.data.objects;bod=ob['Body_skin'];os.makedirs(O,exist_ok=True);mode=A[7]
+A=sys.argv[1:];bpy.ops.wm.open_mainfile(filepath=A[0]);O=A[1];FPS=float(A[2]);N=int(A[3]);WW,HH=map(int,A[4].split('x'));lag=float(A[5]);sc=bpy.context.scene;ob=bpy.data.objects;bod=ob['Body_skin'];os.makedirs(O,exist_ok=True);mode=A[7];UP=int(A[8]) if len(A)>8 else N
 gn={g.index:g.name for g in bod.vertex_groups};vg=bod.vertex_groups.new(name='head_only')
 for v in bod.data.vertices:
     g=max(v.groups,key=lambda q:q.weight,default=None);n=gn.get(g.group,'') if g else ''
@@ -26,5 +26,5 @@ P['hinge']=np.array([[-.0768,0,.012],[.0768,0,.012]]);J=[]
 for k in range(N):
     f=max(1,min(sc.frame_end,1+(k/FPS-lag)*30));sc.frame_set(int(f+1e-6),subframe=max(0,min(.999,f-int(f+1e-6))));dg=bpy.context.evaluated_depsgraph_get();M=G.evaluated_get(dg).matrix_world;C=sc.camera
     J.append({n:[[round((q:=w2c(sc,C,M@Vector(x))).x*WW,2),round((1-q.y)*HH,2)] for x in a.tolist()] for n,a in P.items()})
-    if mode!='none': r.filepath=f'{O}/{k:04d}.png';bpy.ops.render.render(write_still=True)
+    if mode!='none' and k<UP: r.filepath=f'{O}/{k:04d}.png';bpy.ops.render.render(write_still=True)
 json.dump(J,open(O+'/track3d.json','w'));print('LAYER_OK',flush=True)
