@@ -58,3 +58,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-29: Posts 02 to 08 on 68792158: 77 photos, 969 s generation, about USD 0.18; about USD 0.46 for 22:17 to 22:59 UTC with checks and backup.
 
 - 2026-12-30: WAN 2.2 pilot 01 on 68792158: 1,000 steps, 23:35 to 00:59 UTC with setup, two failed launches and backup, about USD 0.93.
+
+- 2026-12-30: WAN pilot 01 checkpoint test on 68792158: 12 stills, 4 videos, 04:01 to about 05:32 UTC, about USD 1.00. Idle 00:59 to 04:01 UTC, about USD 2.00.
