@@ -12,4 +12,4 @@ a.upload_folder(repo_id=r,folder_path=U,path_in_repo=B,commit_message='Wan Anima
 for p in P:
     s=S.get(f'{B}/{p.relative_to(U)}');d=p.read_bytes()
     if not s or (hashlib.sha256(d).hexdigest()!=s.lfs.sha256 if s.lfs else hashlib.sha1(b'blob %d\0'%len(d)+d).hexdigest()!=s.blob_id): bad.append(p.name)
-print('WA2_BACKUP',len(P),'files bad',bad,'private',i.private,'all private',all(m.private for m in a.list_models(author='yuvraj1205')))
+print('WA2_BACKUP',len(P),'files bad',bad,'private',i.private,'project repos private',[a.repo_info(x).private for x in (r,'yuvraj1205/ai-character-film-studio-private')])

@@ -31,4 +31,4 @@ One low-resolution preview, one attempt. No training. No final render yet.
 2. Lower the glasses in the Blender clip between 2.5 and 3.3 s.
 3. One more low-resolution preview, then the final 720x1280 clip. Estimate USD 0.40 to 0.60 together. The final clip is an estimate only; it was not timed. The pose cache must move to system memory at that size.
 
-Cost of this test: 14:49 to about 15:15 UTC, about USD 0.29 (limit 1.00).
+Cost of this test: 14:49 to 15:13 UTC, about USD 0.26 (limit 1.00).
