@@ -4,9 +4,9 @@ from pathlib import Path
 D,O,K=sys.argv[1:4];LAY=sys.argv[4];sys.argv=['x',D,LAY+'/corners.json']
 exec(open(Path(__file__).parent/'track.py').read())
 K=json.load(open(K));k0=K['frame'];Q0=np.array(K['front'],np.float32);S=8;Path(O).mkdir(exist_ok=True,parents=True)
-def smooth(P,n=160):
-    from scipy.interpolate import splprep,splev
-    P=np.array(P,float);t,_=splprep(np.vstack([P,P[:1]]).T,s=0,per=1);return np.stack(splev(np.linspace(0,1,n),t),1).astype(np.float32)
+def smooth(P,n=14):  # closed Catmull-Rom curve
+    P=np.array(P,float);t=np.linspace(0,1,n,endpoint=False)[:,None];R=[np.roll(P,k,0) for k in (1,0,-1,-2)]
+    return np.vstack([.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3) for a,b,c,d in zip(*R)]).astype(np.float32)
 L0=[smooth(p) for p in K['lenses']];T,cc=run(Q0,k0)
 # steady the tracking a little (3-frame mean of the six numbers)
 A=np.array([T[k][:2] for k in range(120)]);B0=A.copy();B0[1:-1]=(A[:-2]+2*A[1:-1]+A[2:])/4;ks=sorted(cc);low=[(k,cc[k]) for k in ks if cc[k]<.9];print('weak frames',low[:12])
