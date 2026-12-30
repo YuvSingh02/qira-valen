@@ -33,7 +33,8 @@ for k in range(120):
             if side: msk=1-msk
             aw=cv2.warpAffine(al*msk,M,(W,H));cw=cv2.warpAffine(rgb*msk[...,None],M,(W,H));hs=1 if side==0 else -1;occ=skin*((xx-p[0])*hs<2)*(1 if k<K['hands_until'] else 0);aw=aw*(1-occ);out+=cw*(1-occ[...,None]);ow+=aw
         q=np.zeros((H*4,W*4),np.uint8);cv2.fillConvexPoly(q,cv2.convexHull((wq*4).astype(np.int32)),255);front=cv2.resize(q,(W,H),interpolation=cv2.INTER_AREA)/255.
-        ow=np.clip(ow*(1-front),0,1);
+        ow=np.clip(ow*(1-front),0,1)*float(np.clip((64-k)/6,0,1))  # from here on her hands, then her hair, cover the arms
+
         a=a*(1-ow[...,None])+np.minimum(out,55)*ow[...,None]
     for i in (0,1):
         p=smooth(LP[i][k]);c0,s0=(p.max(0)+p.min(0))/2,p.max(0)-p.min(0)
