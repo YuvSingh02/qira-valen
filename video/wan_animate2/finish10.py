@@ -12,7 +12,7 @@ def smooth(P,n=14):  # closed Catmull-Rom curve
 # several hand-marked frames; between two of them both tracks are mixed
 KF=sorted(K['frames'],key=lambda q:q['frame']);TR=[]
 FN=[q['frame'] for q in KF];E=1
-for n,q in enumerate(KF): q['front']=np.array(q['front'],np.float32);T,cc=run(q['front'],q['frame'],FN[n-1] if n else 0,FN[n+1] if n+1<len(KF) else N);TR.append((T,cc))
+for n,q in enumerate(KF): q['front']=np.array(q['front'],np.float32);T,cc=run(q['front'],q['frame'],FN[n-1] if n else 0,FN[n+1] if n+1<len(KF) else N,q['lenses'] if K.get('rim') else None);TR.append((T,cc))
 def at(k,key,idx=None):
     f=lambda n:cv2.transform((np.array(KF[n][key] if idx is None else KF[n][key][idx],np.float32))[None],TR[n][0][k][:2].astype(np.float32))[0]
     F=[q['frame'] for q in KF]
@@ -21,7 +21,7 @@ def at(k,key,idx=None):
     n=max(i for i in range(len(F)) if F[i]<=k);w=(k-F[n])/(F[n+1]-F[n]);w=w*w*(3-2*w);return f(n)*(1-w)+f(n+1)*w
 def steady(key,idx=None):
     P=np.array([at(k,key,idx) for k in range(N)]);Q=P.copy();Q[1:-1]=(P[:-2]+2*P[1:-1]+P[2:])/4;return Q
-FR=steady('front');HG=steady('hinge');LP=[steady('lenses',0),steady('lenses',1)];print('weak frames',[(q['frame'],k,c) for q,(T,cc) in zip(KF,TR) for k,c in cc.items() if c<.88][:8])
+FR=steady('front');HG=steady('hinge');LP=[steady('lenses',0),steady('lenses',1)];K.get('rim') and print('rim fit, lowest per key',[(q['frame'],min(cc.values())) for q,(T,cc) in zip(KF,TR)]);print('weak frames',[(q['frame'],k,c) for q,(T,cc) in zip(KF,TR) for k,c in cc.items() if c<(.70 if K.get('rim') else .88)][:8])
 def arm_w(t):  # stretches in which the Blender arms are used: [start, end, fade]
     return float(max([min(1,max(0,(t-a)/d+.0 if a>0 else 1),max(0,(b-t)/d)) for a,b,d in K['arms_s']]+[0]))
 iv=lambda n,t:float(np.interp(t,*zip(*K[n]))) if n in K else 1.

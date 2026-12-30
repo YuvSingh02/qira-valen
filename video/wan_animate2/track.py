@@ -8,12 +8,14 @@ def simi(A,B):
 h=lambda M:np.vstack([M,[0,0,1]]).astype(np.float64)
 def box(k,Q):  # hull of the front in frame k from corner estimate
     m=np.zeros(g[0].shape,np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(Q.astype(np.int32)),255);return m
-def refine(kr,k,Mi,Qr):  # only the neighbourhood of the glasses
+def refine(kr,k,Mi,Qr,lens=None):  # only the neighbourhood of the glasses
     q=np.vstack([Qr,cv2.transform(Qr[None].astype(np.float32),Mi.astype(np.float32))[0]]);x0,y0=np.maximum(np.floor(q.min(0)-14*Z),0).astype(int);x1,y1=np.ceil(q.max(0)+14*Z).astype(int);s=(slice(y0,y1),slice(x0,x1));o=np.array([x0,y0],float)
-    Y=Mi.astype(np.float64).copy();Y[:,2]+=Y[:,:2]@o-o;m=cv2.dilate(box(kr,Qr),np.ones((5,5),np.uint8))[s].copy()
+    Y=Mi.astype(np.float64).copy();Y[:,2]+=Y[:,:2]@o-o;m=cv2.dilate(box(kr,Qr),np.ones((int(5*Z)|1,)*2 if lens is not None else (5,5),np.uint8))
+    if lens is not None: e=np.zeros_like(m);[cv2.fillPoly(e,[np.array(L).astype(np.int32)],255) for L in lens];m[cv2.erode(e,np.ones((int(3*Z)|1,)*2,np.uint8))>0]=0  # rim only, not the reflections
+    m=m[s].copy()
     try: cc,V=cv2.findTransformECC(g[kr][s].copy(),g[k][s].copy(),Y.astype(np.float32),cv2.MOTION_AFFINE,(3,40,1e-4),m,5);V=V.astype(np.float64);V[:,2]+=o-V[:,:2]@o;return cc,V.astype(np.float32)
     except cv2.error: return 0,Mi.astype(np.float32)
-def run(Q0,k0,lo=0,hi=10**6):
+def run(Q0,k0,lo=0,hi=10**6,lens=None):
     """Q0: front quad in frame k0; returns affine from k0 to every frame lo..hi"""
     T={k0:np.eye(3)};cc={k0:1.}
     for rng in (range(k0+1,min(N,hi+1)),range(k0-1,max(lo,0)-1,-1)):
@@ -22,7 +24,8 @@ def run(Q0,k0,lo=0,hi=10**6):
             # Blender runs in its own picture position: use only the step
             q=cv2.transform(Q0[None],T[p][:2])[0];d=C[k].mean(0)-C[p].mean(0);Mi=np.array([[1,0,d[0]],[0,1,d[1]]],np.float32)
             c,W=refine(p,k,Mi,q);A=h(W)@T[p]
-            c2,W2=refine(k0,k,A[:2],Q0)
-            if c2>.93: A=h(W2)
+            c2,W2=refine(k0,k,A[:2],Q0,lens)
+            if c2>(.93 if lens is None else .70): A=h(W2)
+            if lens is not None: c=c2
             T[k]=A;cc[k]=round(c,3)
     return T,cc
