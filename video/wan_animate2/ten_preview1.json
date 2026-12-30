@@ -21,7 +21,7 @@
  "cache_device": "cpu",
  "windows": {
   "length": 81,
-  "overlap": 24,
+  "overlap": 32,
   "fuse": "pyramid",
   "freenoise": true
  }
