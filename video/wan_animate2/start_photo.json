@@ -1,0 +1,42 @@
+{
+ "size": [
+  864,
+  1536
+ ],
+ "model": "krea2_turbo_fp8_scaled, V2 LoRA step 1500 at 0.8, 8 steps, cfg 1, er_sde/simple, as in the approved posts",
+ "prompt": "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and dark brown hair in an elegant messy bun with face-framing curtain bangs, wearing a fitted ivory ribbed short-sleeve top. Vertical 50mm photo, waist up, facing the camera. She holds an open pair of black acetate sunglasses at chest height in front of her with both hands, pinching the two hinges between thumb and index finger, lenses towards the camera, and looks down at them with a calm face, lips closed. Light natural freckles, visible skin pores, real skin texture. Soft window daylight from the left, plain warm beige plaster wall, slightly out of focus, natural unretouched photo.",
+ "rounds": {
+  "1": [
+   {
+    "id": "r1_a",
+    "seed": 810101,
+    "denoise": 0.7
+   },
+   {
+    "id": "r1_b",
+    "seed": 810102,
+    "denoise": 0.78
+   },
+   {
+    "id": "r1_c",
+    "seed": 810103,
+    "denoise": 0.78
+   },
+   {
+    "id": "r1_d",
+    "seed": 810104,
+    "denoise": 0.85
+   },
+   {
+    "id": "r1_e",
+    "seed": 810105,
+    "denoise": 0.85
+   },
+   {
+    "id": "r1_f",
+    "seed": 810106,
+    "denoise": 0.92
+   }
+  ]
+ }
+}
