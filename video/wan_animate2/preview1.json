@@ -1,0 +1,8 @@
+{"id":"preview1_seed830101",
+ "reference":"/workspace/wa2/start/start_photo.png",
+ "driver":"/workspace/sg/out/sunglasses_reference_720x1280_24fps_for_wan.mp4",
+ "model":"wan_animate_2_distill_int8_convrot.safetensors",
+ "size":[480,848],"length":121,"steps":10,"cache":true,"seed":830101,
+ "expected_minutes":12,"limit_usd":0.90,
+ "character_prompt":"Character appearance description: A 25-year-old woman with an oval face, light green-hazel eyes, fair skin with natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. She holds one pair of glossy black rectangular sunglasses with dark grey lenses and thin black arms.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
+ "motion_prompt":"A woman stands facing the camera and holds a pair of black sunglasses in front of her chest with both hands. She raises them slowly to her face, slides them on over her ears, adjusts the frame with her fingertips, then lowers her hands. The camera does not move."}
