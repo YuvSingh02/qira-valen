@@ -1,6 +1,6 @@
 # WAN 2.2 image-to-video: plan for three tests
 
-Status, 2026-12-30: **prepared, waiting for approval. No video generated, no models downloaded, no training.**
+Status, 2026-12-30: **approved and run. Results: `2026-12-30_i2v_test1_report.md`.** The plan below is kept as written before the run.
 
 ## Mick's workflow
 Mick's WAN 2.2 file (`260713_MICKMUMPITZ_WAN-2-2-VID_1-0.json`) is text-to-video. He has no image-to-video workflow in our files. The proposal is his settings moved to the image-to-video models. This was already run on 8 clips in the earlier F05 project, on the same GPU type.

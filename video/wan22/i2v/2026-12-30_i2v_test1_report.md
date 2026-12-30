@@ -62,3 +62,9 @@ Suggested next step (not started): same three photos and seeds with the official
 
 ## Deleted before the run
 Only `models--ai-toolkit--Wan2.2-T2V-A14B-Diffusers-bf16` (public WAN text-to-video model). Before deleting: all 10 files matched the public repository by hash, no login needed to download it, no links from anywhere else. A file list of the whole workspace before and after shows no trained LoRA, dataset or backup removed or changed.
+
+## Cost
+11:54 to 13:04 UTC, 70 minutes at USD 0.662/h: **about USD 0.77** of the approved 1.50 (storage and bandwidth not included). Measured from the start of this run; preparation before that was USD 0.26.
+
+## Backup
+Private `yuvraj1205/qira-valen-private`, folder `qira_v2/video/wan22/i2v_test1/`: final clips, all 243 raw frames, comparison videos and sheets, exact workflows sent, start photos, logs, scripts. 307 files, every hash compared with the remote record, none different. Repository private. Public models are not copied. GitHub holds only text.

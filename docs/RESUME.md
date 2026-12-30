@@ -127,3 +127,5 @@ Status 2026-12-30 (WAN pilot 02): prepared and speed-tested, `video/wan22/pilot0
 Status 2026-12-30 (WAN pilot 02): trained to 3,000 steps, checkpoint 1,500 recommended, `video/wan22/pilot02/2026-12-30_pilot02_report.md`. Better than Pilot 01 in portraits and videos, likeness goal not reached. No further training without approval.
 
 Status 2026-12-30 (WAN image-to-video): three tests prepared and checked, `video/wan22/i2v/README.md`. Nothing generated. Next gate: owner approves cost and clearing the 54 GB WAN text-to-video cache.
+
+Status 2026-12-30 (WAN image-to-video test 1): three clips done, `video/wan22/i2v/2026-12-30_i2v_test1_report.md`. Skin and walking better than Pilot 02, likeness mixed, two clips get brighter and lose detail. Next gate: owner decides on the official-settings comparison. No training without approval.

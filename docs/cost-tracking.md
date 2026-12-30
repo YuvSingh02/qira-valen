@@ -66,3 +66,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-30: WAN pilot 02 on 68792158: 3,000 steps, 48 test stills, 2 videos, 06:30 to 11:18 UTC, about USD 3.18 (limit 3.50).
 
 - 2026-12-30: WAN image-to-video preparation on 68792158: compatibility check only, 11:18 to 11:42 UTC, about USD 0.26. No generation. Tests estimated at USD 0.90-1.20.
+
+- 2026-12-30: WAN image-to-video test 1 on 68792158: models downloaded, three clips, measuring, 11:54 to 13:04 UTC, about USD 0.77 (limit 1.50).
