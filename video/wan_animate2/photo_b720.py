@@ -7,7 +7,7 @@ def fit(src,dst,box,mode=cv2.MOTION_AFFINE):
 def tone(a,ref,s=25,lim=8): d=cv2.GaussianBlur(ref,(0,0),s*Z).astype(np.float32)-cv2.GaussianBlur(a,(0,0),s*Z).astype(np.float32);return np.clip(a.astype(np.float32)+np.clip(d,-lim,lim),0,255)
 sg=lambda v,s:1/(1+np.exp(-v/s));t2=tone(fit(t,b,(.27,.44,.73,.74)),b)
 lo=np.interp(y[:,0],[0,.44,.62,.66,.74,1],[.20,.20,.22,.29,.31,.27])[:,None];hi=np.interp(y[:,0],[0,.44,.62,.66,.74,1],[.80,.80,.79,.72,.70,.74])[:,None]
-w=sg(x-lo,.008)*sg(hi-x,.008)*sg(y-.455,.006);o=b*(1-w[...,None])+t2*w[...,None]
+w=sg(x-lo,.008)*sg(hi-x,.008)*sg(y-.575,.012);o=b*(1-w[...,None])+t2*w[...,None]
 if Hd!='-':
     h=cv2.imread(Hd);h=fit(h,o.round().astype(np.uint8),(.36,.385,.64,.45),cv2.MOTION_EUCLIDEAN);top=np.interp(x[0],[0,.30,.37,.63,.70,1],[.30,.335,.415,.415,.335,.30])[None];w=sg(top-y,.006);o=o*(1-w[...,None])+h.astype(np.float32)*w[...,None]
 cv2.imwrite(O,np.clip(o,0,255).round().astype(np.uint8));print('PHOTO_B720_OK')
