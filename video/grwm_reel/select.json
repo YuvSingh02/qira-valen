@@ -20,7 +20,10 @@
  "s12": "refs_f/s11_black.png",
  "s13": "refs_f/s13_990601.png",
  "s14": "refs_f/s14_990611.png",
- "s15": "refs_p/s15_990621.png",
+ "s15": {
+  "ref": "refs_p/s15_black.png",
+  "tag": "_2"
+ },
  "s16": "refs_p/s16_black.png",
  "s17": "refs_f/s17_990641.png",
  "s18": "refs_p/s18_990652.png",
