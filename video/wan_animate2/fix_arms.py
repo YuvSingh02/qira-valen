@@ -5,7 +5,10 @@ import cv2,numpy as np
 S='http://127.0.0.1:8388';W=Path('/workspace/wa2/start');I=Path('/workspace/acfs-env/ComfyUI/input');O=Path('/workspace/acfs-env/ComfyUI/output');a=cv2.imread(str(W/'r2_e.png'));g=cv2.cvtColor(a,cv2.COLOR_BGR2GRAY);m=np.zeros(g.shape,np.uint8)
 for x0,x1,y0,y1 in ((262,345,752,914),(562,645,752,914)):
     k=(g[y0:y1,x0:x1]<120).astype(np.uint8)*255;m[y0:y1,x0:x1]=cv2.dilate(k,np.ones((11,11),np.uint8))
-m[914:]=0;f=cv2.inpaint(a,m,7,cv2.INPAINT_TELEA);cv2.imwrite(str(I/'wa2_fill.png'),f);s=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9),np.uint8)),(0,0),4);cv2.imwrite(str(I/'wa2_mask.png'),cv2.merge([s]*3))
+m[914:]=0;f=a.copy()
+for x0,x1,d in ((262,345,64),(562,645,-64)):  # first fill: fabric copied from beside the arm (towards the middle), never from the black frame below
+    M=cv2.GaussianBlur(m,(0,0),1.5)[752:914,x0:x1,None]/255.;f[752:914,x0:x1]=(a[752:914,x0+d:x1+d]*M+a[752:914,x0:x1]*(1-M)).astype(np.uint8)
+cv2.imwrite(str(I/'wa2_fill.png'),f);s=cv2.GaussianBlur(cv2.dilate(m,np.ones((9,9),np.uint8)),(0,0),4);cv2.imwrite(str(I/'wa2_mask.png'),cv2.merge([s]*3))
 call=lambda p,d=None:json.load(u.urlopen(u.Request(S+p,json.dumps(d).encode() if d else None,{'Content-Type':'application/json'})));L=[]
 P="Q1r4V4l3n, a 25-year-old woman wearing a fitted ivory ribbed short-sleeve top. Close view of the plain ivory rib-knit fabric with fine vertical ribs, soft window daylight, natural unretouched photo."
 for i,(sd,dn) in enumerate(((820101,.45),(820102,.6))):
