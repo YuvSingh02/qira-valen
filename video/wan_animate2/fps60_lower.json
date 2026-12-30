@@ -18,5 +18,9 @@
  "clock": "t5",
  "frames": 121,
  "fps": 60,
- "cache_device": "gpu"
+ "cache_device": "cpu",
+ "continue": {
+  "frame": "/workspace/wa2/base/output/ten_preview1/f_00127_.png",
+  "index": 0
+ }
 }
