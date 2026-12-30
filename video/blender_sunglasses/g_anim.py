@@ -1,8 +1,8 @@
 """g_anim.py IN.blend OUT.blend : 10-second continuity shot (300 frames, 30 fps) from the finished 5-second scene. Opening hold shortened, sunglasses action at its original speed, then slow lowering, 30 degree turn to the window, look back with a one-sided smirk."""
-import bpy,math,sys,numpy as np
+import bpy,math,os,sys,numpy as np
 from mathutils import Vector,Quaternion,Euler
 IN,OUT=sys.argv[-2:];bpy.ops.wm.open_mainfile(filepath=IN);sc=bpy.context.scene;ob=bpy.data.objects;rig=ob['QiraRef_Rig'];pb=rig.pose.bones
-phi=lambda f:1+(f-1)*.5 if f<=31 else f-15 if f<=132 else 117+(f-132)*43/18   # 1..31 -> 1..16, action unchanged, release slower
+phi=lambda f:float(np.interp(f,[1,31,104,117,132,150],[1,16,89,110,121,160]))   # opening shorter, action unchanged, new grip 21 instead of 13 frames, release slower
 def cv(idb):
     ad=idb.animation_data
     if not ad or not ad.action: return []
@@ -52,11 +52,11 @@ for s,sg in (('L',1),('R',-1)):
         p=r;o.location=l;o.rotation_quaternion=r;o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_quaternion',frame=f)
     [auto(c) for c in cv(o)]
     h=ob['CTRL_hand.'+s];wipe(h,'constraints["RELAXED"]');k=h.constraints['RELAXED']
-    for f,v in ((1,0),(118+d//2,0),(136+d,1),(E,1)): k.influence=v;k.keyframe_insert('influence',frame=f)
+    for f,v in ((1,0),(122+d//2,0),(139+d,1),(E,1)): k.influence=v;k.keyframe_insert('influence',frame=f)
     e=ob['CTRL_elbow.'+s];e.location=(sg*.46,.30,.80);e.keyframe_insert('location',frame=182+d);e.location=(sg*.44,.36,.82);e.keyframe_insert('location',frame=E);[auto(c) for c in cv(e)]
 # one-sided smirk: the corner on her left (picture right) rises, the other hardly moves
 body=ob['Body_skin'];sk=body.data.shape_keys;n=len(body.data.vertices);B=np.empty(n*3,np.float32);S=B.copy();sk.key_blocks['Basis'].data.foreach_get('co',B);sk.key_blocks['smile'].data.foreach_get('co',S);B=B.reshape(-1,3);D=S.reshape(-1,3)-B
-w=np.clip((B[:,0]+.012)/.024,0,1);w=.16+.84*w*w*(3-2*w);m=sk.key_blocks.get('smirk') or body.shape_key_add(name='smirk',from_mix=False);m.data.foreach_set('co',(B+D*w[:,None]).ravel().astype(np.float32))
+w=np.clip((B[:,0]+.012)/.024,0,1);SM=os.environ.get('SMIRK','natural');w=(.16+.84*w*w*(3-2*w)) if SM=='natural' else (.02+.98*w*w*(3-2*w));m=sk.key_blocks.get('smirk') or body.shape_key_add(name='smirk',from_mix=False);m.data.foreach_set('co',(B+D*w[:,None]).ravel().astype(np.float32))
 def shape(nm,keys):
     for o in ob:
         if o.type!='MESH' or not o.data.shape_keys: continue
@@ -65,7 +65,7 @@ def shape(nm,keys):
         if K.animation_data and K.animation_data.action: wipe(K,f'key_blocks["{nm}"]')
         for f,v in keys: kb.value=v;kb.keyframe_insert('value',frame=f)
         [auto(c) for c in cv(K) if f'"{nm}"' in c.data_path]
-shape('smile',[(1,.30),(105,.30),(135,.26),(185,.22),(245,.22),(262,.20),(284,.16),(E,.16)]);shape('smirk',[(1,0),(256,0),(268,.18),(284,.74),(E,.78)]);shape('squint',[(1,0),(105,0),(262,.05),(286,.30),(E,.30)]);shape('brow_up',[(1,.08),(25,.05),(55,.08),(115,.05),(185,.05),(228,.10),(262,.06),(286,.16),(E,.16)])
+shape('smile',[(1,.30),(105,.30),(135,.26),(185,.22),(245,.22),(262,.20),(284,.16),(E,.16)] if SM=='natural' else [(1,.30),(105,.30),(135,.26),(185,.22),(245,.20),(262,.12),(284,.03),(E,.03)]);shape('smirk',[(1,0),(256,0),(268,.18),(284,.74),(E,.78)] if SM=='natural' else [(1,0),(256,0),(268,.22),(284,.88),(E,.92)]);shape('squint',[(1,0),(105,0),(262,.05),(286,.30),(E,.30)]);shape('brow_up',[(1,.08),(25,.05),(55,.08),(115,.05),(185,.05),(228,.10),(262,.06),(286,.16),(E,.16)])
 # the window must not appear as a white mirror image in lenses and arms during the turn
 ob['Window_daylight'].visible_glossy=False;ob['Rim'].visible_glossy=False
 sc.frame_start,sc.frame_end=1,E;sc.timeline_markers.clear()
