@@ -14,7 +14,7 @@ s06=(FU+'she stands with feet apart, arms relaxed at her sides,'+sm+' She wears 
 s08=(CL+'she holds the high neck of her sweater with both hands and pulls it up towards her chin,'+sm+' She wears '+kn+' and '+br+'.'+ba),
 s09=(FU+'she stands with feet apart, both hands on her hips,'+sm+' She wears '+kn+' tucked into '+br+' tucked into '+bo+'.'+ba),
 s10=(CL+'she holds up an empty cropped cherry-red puffer jacket with a few wide horizontal quilted panels and a high collar by its shoulders with both hands in front of her chest, the jacket hangs towards the camera with its sleeves down,'+sm+' She wears '+kn+'.'+ba),
-s11=(FU+'she stands with feet apart, arms relaxed at her sides,'+sm+' She wears '+ja+', '+br+' tucked into '+bo+'. Nothing on her head.'+ba),
+s11=(FU+'she stands with feet apart, arms relaxed at her sides,'+sm+' She wears '+ja+', '+br+' tucked into '+bo+', the whole boot above the sole is cream quilted fabric. Nothing on her head.'+ba),
 s13=(CL+'she holds '+mu+' with both hands in front of her chest, one furry cup in each hand,'+sm+' She wears '+ja+'. Nothing on her head.'+ba),
 s14=(CL+'she wears '+mu+', both hands lightly touch the two fur cups on her ears,'+sm+' She wears '+ja+', and '+br+'.'+ba+no),
 s15=(FU+'she turns to her left, body and face in three-quarter view, looking past the camera, lips closed. She wears '+mu+', '+ja+', '+br+' tucked into '+bo+', arms at her sides.'+ba+no),
@@ -30,5 +30,5 @@ for k,t in D.items():
     b=close if k in C else pl;a=cv2.imread(f'/workspace/sg/reel/ref/{k}.png',-1);al=a[...,3:].astype(np.float32)/255;i=(a[...,:3]*al+b*(1-al)).round().astype(np.uint8);z=1.6 if k in C else 1
     m=(al[...,0]>.05).astype(np.uint8)*255;q=int(56*z)|1;d=cv2.dilate(m,cv2.getStructuringElement(2,(q,q)));top=m.copy();top[int((.34 if k in C else .2)*1536):]=0;q=int(110*z)|1;d=np.maximum(d,cv2.dilate(top,cv2.getStructuringElement(2,(q,q))))
     if k not in C: ys=np.where(m.any(1))[0][0];hx=int(np.where(m[ys+60])[0].mean());cv2.ellipse(d,(hx,ys+40),(135,215),0,0,360,255,-1);xs=np.where(m[1150:].any(0))[0];d[1230:1530,max(0,xs[0]-95):xs[-1]+95]=255
-    cv2.imwrite(P+f'ref_{k}_i.png',i);cv2.imwrite(P+f'ref_{k}_m.png',d);J.append(dict(id=k,init=P+f'ref_{k}_i.png',mask=P+f'ref_{k}_m.png',base=P+('plate_close.png' if k in C else 'plate_full.png'),prompt=A+t+T,seeds=[(990000+n*10+j+(500 if k in('s10','s13') or k>='s14' else 0)) for j in (1,2,3)],denoise=.82 if k in C else .745,lora=.8,out=P+'refs'))
+    cv2.imwrite(P+f'ref_{k}_i.png',i);cv2.imwrite(P+f'ref_{k}_m.png',d);J.append(dict(id=k,init=P+f'ref_{k}_i.png',mask=P+f'ref_{k}_m.png',base=P+('plate_close.png' if k in C else 'plate_full.png'),prompt=A+t+T,seeds=[(990000+n*10+j+(700 if k in('s11','s15','s16') else 500 if k in('s10','s13') or k>='s14' else 0)) for j in (1,2,3)],denoise=.82 if k in C else .70 if k in('s15','s16') else .745,lora=.8,out=P+'refs'))
 json.dump(J,open(P+'refs.json','w'),ensure_ascii=False,indent=1);print('REFS',len(J))
