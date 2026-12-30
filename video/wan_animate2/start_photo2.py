@@ -2,7 +2,7 @@
 (1) face from the approved V2 master, placed by moving, turning and even scaling only; (2) glasses arms pointing down and back as in Blender, plain dark lenses, clean top; (3) the old upright arms are filled with matching fabric from the same photo. '--krea' repeats the rejected passes. Writes start/start_photo2.png"""
 import json,time,sys,urllib.request as u,cv2,numpy as np
 from pathlib import Path
-KREA='--krea' in sys.argv;V3='--v3' in sys.argv;sys.argv=['x'];from identity import face
+KREA='--krea' in sys.argv;V4='--v4' in sys.argv;V3='--v3' in sys.argv or V4;sys.argv=['x'];from identity import face
 S='http://127.0.0.1:8388';W=Path('/workspace/wa2/start');I=Path('/workspace/acfs-env/ComfyUI/input');O=Path('/workspace/acfs-env/ComfyUI/output')
 call=lambda p,d=None:json.load(u.urlopen(u.Request(S+p,json.dumps(d).encode() if d else None,{'Content-Type':'application/json'})))
 def krea(img,mask,box,scale,prompt,seed,dn,lora=.8):
@@ -53,15 +53,24 @@ a=(a*(1-.28*sh));a=a*(1-lay[...,None])+np.array([17,16,17])*lay[...,None];a=np.c
 mb,mL,_=face('/workspace/hf/v2/hairstyle_references/QIRA_V2_hairref_1_original_wavy.png');sb,sL,_=face(W/'r2_e.png');sL=sL*Wd/sb.shape[1]
 ix=list(range(36,48))+[27,30,33,4,8,12];A,B=mL[ix],sL[ix];ma,mc=A.mean(0),B.mean(0);U,D,Vt=np.linalg.svd((B-mc).T@(A-ma));R=U@np.diag([1,np.sign(np.linalg.det(U@Vt))])@Vt;k=(D*[1,np.sign(np.linalg.det(U@Vt))]).sum()/((A-ma)**2).sum();M=np.hstack([k*R,(mc-k*R@ma)[:,None]]);sig=.5/k
 f=cv2.warpAffine(cv2.GaussianBlur(mb,(0,0),max(.01,sig*.55)),M,(Wd,H),flags=cv2.INTER_AREA);L=(M[:,:2]@mL.T).T+M[:,2];ed=np.hypot(*(L[42:48].mean(0)-L[36:42].mean(0)));print('scale',round(k,3),'eye distance px',round(ed,1),'turn',round(float(np.degrees(np.arctan2(R[1,0],R[0,0]))),2))
-top=L[17:27]+[0,-(.075 if V3 else .30)*ed];jaw=L[1:16]-(L[1:16]-L[30])*.035;m=np.zeros((H,Wd),np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(np.vstack([jaw,top]).astype(np.int32)),255);w=cv2.GaussianBlur(m,(0,0),.05*ed)[...,None]/255.
+top=L[17:27]+[0,-(.17 if V4 else .075 if V3 else .30)*ed];jaw=L[1:16]-(L[1:16]-L[30])*.035;m=np.zeros((H,Wd),np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(np.vstack([jaw,top]).astype(np.int32)),255);w=cv2.GaussianBlur(m,(0,0),.05*ed)[...,None]/255.
+if V4:  # both brows from the approved messy-bun picture of the same face, where no hair covers them
+    bb,bL,_=face('/workspace/hf/v2/hairstyle_references/QIRA_V2_hairref_4_messy_bun.png');ib=list(range(17,48));A2,B2=bL[ib],L[ib];m2,c2=A2.mean(0),B2.mean(0);U,D,Vt=np.linalg.svd((B2-c2).T@(A2-m2));R2=U@Vt;k2=D.sum()/((A2-m2)**2).sum();M2=np.hstack([k2*R2,(c2-k2*R2@m2)[:,None]]);fb=cv2.warpAffine(bb,M2,(Wd,H),flags=cv2.INTER_AREA);print('brows: scale',round(k2,3),'fit px',round(float(np.abs((M2[:,:2]@A2.T).T+M2[:,2]-B2).mean()),2))
+    ey0=L[36:48,1].mean();band=np.clip(((ey0-.15*ed)-np.arange(H))/(.09*ed),0,1)[:,None,None];BROW=(fb,band)
 if V3:  # keep the photo's own bangs: thick dark hair of the photo stays on top, the master's hair tips are left out
     d=((cv2.cvtColor(a,cv2.COLOR_BGR2GRAY)<78)*255).astype(np.uint8);E=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n));hair=cv2.bitwise_and(cv2.dilate(cv2.morphologyEx(d,cv2.MORPH_OPEN,E(15)),E(9)),d);hair[int(L[36:48,1].mean()+.05*ed):]=0;ey=int(L[36:48,1].mean());hair[ey-int(.17*ed):,int(L[36,0]-.12*ed):int(L[45,0]+.14*ed)]=0
     w=w*(1-cv2.GaussianBlur(hair,(0,0),1.6)[...,None]/255.)
-la,lf=(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32) for x in (a,f));mm=(m>0).astype(np.float32);bl=lambda x:cv2.GaussianBlur(x*mm[...,None],(0,0),.45*ed)/np.maximum(cv2.GaussianBlur(mm,(0,0),.45*ed),1e-3)[...,None];lf=np.clip(lf+.85*(bl(la)-bl(lf)),0,255).astype(np.uint8);f=cv2.cvtColor(lf,cv2.COLOR_LAB2BGR);p=(f*w+a*(1-w)).astype(np.uint8);
-if V3:  # leftovers of the master's hair tips above the brows, and the outer end of the brow on the right
+la,lf=(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32) for x in (a,f));mm=(m>0).astype(np.float32);bl=lambda x:cv2.GaussianBlur(x*mm[...,None],(0,0),.45*ed)/np.maximum(cv2.GaussianBlur(mm,(0,0),.45*ed),1e-3)[...,None];lf=np.clip(lf+.85*(bl(la)-bl(lf)),0,255).astype(np.uint8);f=cv2.cvtColor(lf,cv2.COLOR_LAB2BGR);
+if V4:
+    fb,band=BROW;gx=lambda x:cv2.cvtColor(x,cv2.COLOR_BGR2GRAY);sk=lambda x:(cv2.erode((gx(x)>104).astype(np.uint8),np.ones((5,5),np.uint8))*(m>0)).astype(np.float32)
+    lw=lambda x,q:cv2.GaussianBlur(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32)*q[...,None],(0,0),.22*ed)/np.maximum(cv2.GaussianBlur(q,(0,0),.22*ed),1e-3)[...,None]
+    tgt=f.copy();up=np.clip(((ey0-.36*ed)-np.arange(H))/(.10*ed),0,1)[:,None,None];tgt=(a*up+f*(1-up)).astype(np.uint8)  # light: eyelids from the placed face, forehead from the photo
+    lb=np.clip(cv2.cvtColor(fb,cv2.COLOR_BGR2LAB).astype(np.float32)+np.clip(lw(tgt,sk(tgt))-lw(fb,sk(fb)),-45,45),0,255).astype(np.uint8);f=(cv2.cvtColor(lb,cv2.COLOR_LAB2BGR)*band+f*(1-band)).astype(np.uint8)
+p=(f*w+a*(1-w)).astype(np.uint8);
+if V3 and not V4:  # leftovers of the master's hair tips above the brows, and the outer end of the brow on the right
     t=np.zeros((H,Wd),np.uint8);cv2.fillPoly(t,[np.array([[487,414],[512,414],[512,424],[500,428],[487,429]]),np.array([[372,416],[389,416],[389,428],[378,431],[372,431]])],255);t=cv2.bitwise_and(t,cv2.dilate(((cv2.cvtColor(p,cv2.COLOR_BGR2GRAY)<105)*255).astype(np.uint8),np.ones((5,5),np.uint8)));q=cv2.inpaint(p,t,4,cv2.INPAINT_TELEA);z=cv2.GaussianBlur(t,(0,0),1.2)[...,None]/255.;p=(q*z+p*(1-z)).astype(np.uint8)
     b=np.zeros((H*4,Wd*4),np.uint8);cv2.polylines(b,[np.array([[503,432],[511,434],[520,440],[528,447]])*4],False,255,26,cv2.LINE_AA);b=cv2.GaussianBlur(cv2.resize(b,(Wd,H),interpolation=cv2.INTER_AREA),(0,0),1.5)[...,None]/255.*.62;p=(p*(1-b)+np.array([52,55,66])*b).astype(np.uint8)
-cv2.imwrite(str(W/('start_photo3.png' if V3 else 'start_photo2.png')),p);cv2.imwrite(str(W/'s2_glasses.jpg'),cv2.resize(p[700:1110,150:750],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),[1,92]);print('PHOTO_OK')
+cv2.imwrite(str(W/('start_photo4.png' if V4 else 'start_photo3.png' if V3 else 'start_photo2.png')),p);cv2.imwrite(str(W/'s2_glasses.jpg'),cv2.resize(p[700:1110,150:750],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),[1,92]);print('PHOTO_OK')
 if not KREA: sys.exit()
 # ---- light Krea pass over the glasses/top repair, then over face and hairline
 gm=np.zeros((H,Wd),np.uint8);gm[745:925,235:345]=255;gm[745:925,560:660]=255;gm[1000:1092,278:322]=255;gm[1000:1092,575:620]=255;gm=cv2.GaussianBlur(gm,(0,0),6)
