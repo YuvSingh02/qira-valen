@@ -60,7 +60,7 @@ The 4-bit setting costs far more than the 8-bit source. Unlikely to explain the 
 **To use the named repo:** add `use_comfy_weights: false` under `model_kwargs`. About 57 GB instead of 29 GB to download. With 48 GB of memory and a 15.6 GB peak, a lighter setting than 4-bit is probably the more useful change; not tested.
 
 ## Cost
-04:01 to about 05:32 UTC, about 91 min, **about USD 1.00** at USD 0.662/h. Stills about 30 s each, videos 17.7 min each. The instance also stood idle from 00:59 to 04:01 UTC, about USD 2.00.
+04:01 to 05:26 UTC, 85 min, **about USD 0.94** at USD 0.662/h. Stills about 30 s each, videos 17.7 min each. The instance also stood idle from 00:59 to 04:01 UTC, about USD 2.00.
 
 ## Files
 Private: `yuvraj1205/qira-valen-private`, `qira_v2/video/wan22/pilot01_eval/` (stills, all frames, videos, sheets, measurements, sent jobs, logs), compared by hash. The Krea LoRAs and the toolkit checkout are unchanged; a second ComfyUI on port 8399 was used and stopped.
