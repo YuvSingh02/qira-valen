@@ -11,8 +11,8 @@
 | AI Toolkit | `5686b55461cec35efbb7a7cec601df99f327076e`, torch 2.13.0 |
 | Base weights | Comfy-Org `wan2.2_t2v_high/low_noise_14B_fp8_scaled`, then 4-bit with ostris' accuracy adapter (repo `daf7bdfa...`) |
 | Training | about 2.2 s/step, 15.6 GB peak VRAM (sampled every 10 s), 86 C highest GPU temperature |
-| Time | 23:35 to about 01:05 UTC with review, two failed launches, training, previews and backup |
-| Cost | about USD 1.00 at USD 0.662/h, storage and bandwidth not included |
+| Time | 23:35 to 00:59 UTC with review, two failed launches, training, previews and backup |
+| Cost | about USD 0.93 at USD 0.662/h, storage and bandwidth not included |
 
 **Base weights differ from the name in `train.yaml`.** The config names `ai-toolkit/Wan2.2-T2V-A14B-Diffusers-bf16`, but this toolkit prefers Comfy's 8-bit files for that name. The effect should be small because the weights are cut to 4 bits anyway; not measured. `use_comfy_weights: false` under `model_kwargs` turns it off.
 
