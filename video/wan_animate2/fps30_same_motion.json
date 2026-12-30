@@ -1,0 +1,22 @@
+{
+ "id": "fps30_same_motion",
+ "reference": "/workspace/wa2/start/start_photo4.png",
+ "driver": "/workspace/sg/out_fps/fps30_same_motion.mp4",
+ "model": "wan_animate_2_distill_int8_convrot.safetensors",
+ "size": [
+  480,
+  848
+ ],
+ "length": 61,
+ "steps": 10,
+ "cache": true,
+ "seed": 830101,
+ "expected_minutes": 3,
+ "limit_usd": 1.0,
+ "character_prompt": "Character appearance description: A 25-year-old woman with a soft oval face, light green-hazel eyes, naturally soft dark brows, medium-full lips closed in a very slight smile, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. She holds one pair of glossy black rectangular sunglasses with smooth, evenly dark lenses showing one soft faint window reflection.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
+ "motion_prompt": "A woman holds a pair of black sunglasses in front of her chest with both hands and raises them to her eyes. The camera does not move.",
+ "clock": "t5",
+ "frames": 61,
+ "fps": 30,
+ "cache_device": "gpu"
+}
