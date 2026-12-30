@@ -6,7 +6,7 @@ def ev(o,dg):
 bpy.ops.wm.open_mainfile(filepath='g2.blend');s_=bpy.context.scene;s_.frame_set(290);dg_=bpy.context.evaluated_depsgraph_get();r_=bpy.data.objects['QiraRef_Rig'].evaluated_get(dg_);hm=r_.matrix_world@r_.pose.bones['head'].matrix;T_=np.array(r_.data.bones['head'].matrix_local@hm.inverted());GL=[]
 for o in bpy.data.objects:
     if o.type=='MESH' and o.name.startswith('Sunglasses'): v,f=ev(o,dg_);GL.append((o.name,(T_@np.c_[v,np.ones(len(v))].T).T[:,:3],f))
-exec(open('w_dress.py').read().replace("bpy.ops.wm.save_as_mainfile(filepath='w.blend',compress=True)",''))
+exec(open('w_dress.py').read().replace("bpy.ops.wm.save_as_mainfile(filepath='w.blend',compress=True);",''))
 k2=bod.vertex_groups.new(name='showl')
 for v in bod.data.vertices:
     g=max(v.groups,key=lambda q:q.weight,default=None);n=gn.get(g.group,'') if g else ''
