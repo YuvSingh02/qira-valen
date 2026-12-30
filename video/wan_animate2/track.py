@@ -29,3 +29,22 @@ def run(Q0,k0,lo=0,hi=10**6,lens=None):
             if lens is not None: c=c2
             T[k]=A;cc[k]=round(c,3)
     return T,cc
+
+def run_rim(Q0,k0,lo,hi,lens):
+    """as run, but every frame is matched directly to the marked frame on the rim of the glasses, starting from the Blender movement; results that leave that movement are refused"""
+    c0=Q0.mean(0);T={k0:np.eye(3)};cc={k0:1.}
+    def pred(k):  # similarity of the Blender glasses from k0 to k, applied around the centre of the marked glasses
+        S=simi(C[k0][:2+2],C[k][:4])[:, :2];d=C[k].mean(0)-C[k0].mean(0);M=np.eye(3);M[:2,:2]=S;M[:2,2]=c0+d-S@c0;return M
+    pt=lambda M,P:(M[:2,:2]@P.T).T+M[:2,2]
+    for rng in (range(k0+1,min(N,hi+1)),range(k0-1,max(lo,0)-1,-1)):
+        off=np.eye(3)
+        for k in rng:
+            P=pred(k);best=(0,None)
+            for O in ([off] if best[0]>.9 else [off]+[np.array([[1,0,x],[0,1,y],[0,0,1.]])@off for x,y in ((0,0),(0,6*Z),(0,-6*Z),(5*Z,0),(-5*Z,0))][1:]):
+                A=O@P;c,W=refine(k0,k,A[:2],Q0,lens);W=h(W)
+                if c>best[0] and np.abs(W[:2,:2]-P[:2,:2]).max()<.14 and np.abs(pt(W,Q0)-pt(off@P,Q0)).max()<16*Z: best=(c,W)
+                if best[0]>.88: break
+            if best[0]>.55: T[k]=best[1];off=best[1]@np.linalg.inv(P)
+            else: T[k]=off@P
+            cc[k]=round(float(best[0]),3)
+    return T,cc
