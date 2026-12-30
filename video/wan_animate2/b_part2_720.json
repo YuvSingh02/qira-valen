@@ -14,7 +14,7 @@
  "expected_minutes": 31,
  "limit_usd": 1.25,
  "character_prompt": "Character appearance description: A 25-year-old woman wearing glossy black rectangular sunglasses on her face at all times. The dark lenses completely hide her eyes. Soft oval face, naturally closed medium-full lips, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. The sunglasses sit firmly on her nose, their thin black side arms run back over her ears. Her hands are empty.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
- "motion_prompt": "One continuous take. A woman with black sunglasses on her face slowly lowers her empty hands to her sides, calmly turns her head towards the window on the left, then looks back at the camera with a subtle one-sided closed-lip smirk. The sunglasses stay on her face the whole time. The camera does not move.",
+ "motion_prompt": "One continuous take. A woman with black sunglasses on her face slowly lowers her empty hands to her sides, calmly turns her head towards the window on the left, then looks back at the camera. Then only the corner of her mouth on the right side of the picture lifts into a small, knowing closed-lip smirk, the other corner stays relaxed. The sunglasses stay on her face the whole time. The camera does not move.",
  "clock": "t6",
  "frames": 152,
  "fps": 30,
