@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Overfitting test, faces, sheets and table (dlib environment, after score_copy.py).
-identity: mean distance to the approved V2 master of I1 to I3, lower = closer. leak: distance to the master of L1, a different woman without the trigger; falling well below base means Qira leaks into other people. skin: fine detail in the cheek and forehead area relative to the master (1 = same).
-Rule: take the earliest step after which identity improves by less than 0.03, unless copying rises by more than 0.10 over base-to-Pilot level, leak falls by more than 0.08 below base, or P1, P2, L1, L2 stop following the prompt by eye."""
+"""Overfitting test, faces, sheets and table (dlib environment, after score_copy.py). Rules fixed on 2026-12-30, before Pilot 02 was trained, from the base and Pilot 01 results.
+identity5: mean distance to the approved V2 master of I1, I2, I3, F1, P1, lower = closer. Base WAN with the same words 0.53, Pilot 01 0.45. Goal 0.42 or less.
+leak_L1: distance to the master of another woman, prompted without the trigger. Base 0.70, Pilot 01 0.61. Below 0.55 = Qira leaks into other people, reject.
+copy_qira: mean DINOv2 similarity to the closest training photo over the six Qira pictures. Base 0.45, Pilot 01 0.53. Above 0.65, or any single picture above 0.85, = look for copied photos by eye.
+skin: weak measure, it reacts to light and focus. Skin is judged by eye.
+Choice: the earliest step that reaches the goal and is not rejected; a later step only if identity5 is better by 0.03 or more. P1, P2, L1, L2 must still follow the prompt by eye."""
 import json, os
 from pathlib import Path
 import cv2, numpy as np
@@ -19,7 +22,7 @@ for r, t in enumerate(tags):
         if not q.exists(): continue
         a, f, e, how, h = face(next(q.glob("*.png"))); v[n] = dict(distance=None if e is None else round(float(np.linalg.norm(e - me)), 3), view=how, skin=None if f is None else round(skin(f) / S0, 2), copy=C["pictures"][q.name]); G[r * 350 + 24:r * 350 + 344, 90 + c * 262:90 + c * 262 + 256] = cv2.resize(a, (256, 320), interpolation=cv2.INTER_AREA); cv2.putText(G, f"{n} {v[n]['distance']}", (92 + c * 262, r * 350 + 18), F, .45, (0, 0, 0), 1, cv2.LINE_AA)
         if f is not None and c < 7: x = (c + 1) * 256; A[r * 316 + 28:r * 316 + 312, x:x + 241] = cv2.resize(f, (241, 284)); cv2.putText(A, f"{t} {n} {v[n]['distance']}", (x + 2, r * 316 + 20), F, .42, (0, 0, 0), 1, cv2.LINE_AA)
-    m = lambda k, ns: round(float(np.mean([v[n][k] if k != "copy" else v[n][k][0] for n in ns])), 3); I = names[:3]; T[t] = dict(identity=m("distance", I), skin=m("skin", I), copy_qira=m("copy", names[:6]), copy_max=max(v[n]["copy"][0] for n in names[:6]), leak_L1=v["L1_other_woman"]["distance"], copy_others=m("copy", names[6:]), per_picture=v)
+    m = lambda k, ns: round(float(np.mean([v[n][k] if k != "copy" else v[n][k][0] for n in ns])), 3); I = names[:3]; T[t] = dict(identity5=m("distance", names[:5]), identity=m("distance", I), skin=m("skin", I), copy_qira=m("copy", names[:6]), copy_max=max(v[n]["copy"][0] for n in names[:6]), leak_L1=v["L1_other_woman"]["distance"], copy_others=m("copy", names[6:]), per_picture=v)
 def save(Z, n):
     for q in range(92, 40, -3):
         cv2.imwrite(str(D / n), Z, [1, q])

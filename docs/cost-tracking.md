@@ -60,3 +60,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-30: WAN 2.2 pilot 01 on 68792158: 1,000 steps, 23:35 to 00:59 UTC with setup, two failed launches and backup, about USD 0.93.
 
 - 2026-12-30: WAN pilot 01 checkpoint test on 68792158: 12 stills, 4 videos, 04:01 to 05:26 UTC, about USD 0.94. Idle 00:59 to 04:01 UTC, about USD 2.00.
+
+- 2026-12-30: WAN pilot 02 preparation on 68792158: three speed tests, 16 baseline stills, 05:45 to about 06:35 UTC, about USD 0.55.

@@ -1,6 +1,6 @@
 # Qira V2 · Wan 2.2 T2V A14B
 
-**Status — pilot 01 trained to 1,000 steps on 2026-12-30; likeness partial, motion stable. See [the report](2026-12-30_pilot01_report.md) and [the checkpoint test](2026-12-30_pilot01_checkpoint_test.md).** The Krea image pipeline stays separate. This pilot trains identity from the frozen 36 stills. Motion quality needs a separate video test.
+**Pilot 02 is prepared, not trained: [pilot02](pilot02/README.md).** **Status — pilot 01 trained to 1,000 steps on 2026-12-30; likeness partial, motion stable. See [the report](2026-12-30_pilot01_report.md) and [the checkpoint test](2026-12-30_pilot01_checkpoint_test.md).** The Krea image pipeline stays separate. This pilot trains identity from the frozen 36 stills. Motion quality needs a separate video test.
 
 ## Pilot 01
 
