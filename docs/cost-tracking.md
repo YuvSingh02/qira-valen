@@ -68,3 +68,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-30: WAN image-to-video preparation on 68792158: compatibility check only, 11:18 to 11:42 UTC, about USD 0.26. No generation. Tests estimated at USD 0.90-1.20.
 
 - 2026-12-30: WAN image-to-video test 1 on 68792158: models downloaded, three clips, measuring, 11:54 to 13:04 UTC, about USD 0.77 (limit 1.50).
+
+- 2026-12-30: Blender motion reference (sunglasses) rendered on 68792158: 14:26 to 14:47 UTC, about USD 0.23.
