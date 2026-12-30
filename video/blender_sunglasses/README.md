@@ -18,7 +18,7 @@ A 3D stand-in performs the movement. It is not Qira and will not be in the Reel.
 | 4.5-5 s | 136-150 | hands down, chin up, slight smile |
 
 ## How the contact works
-`solve.py` computes wrist and finger angles so that the skin of thumb, index and middle finger rests on chosen points of the frame. The hands follow the glasses, so they cannot slip. Checked on every frame before the last tilt, sleeve and lowering changes, and again on frames 60-121 after them (`check.py`):
+`solve.py` computes wrist and finger angles so that the skin of thumb, index and middle finger rests on chosen points of the frame. The hands follow the glasses, so they cannot slip. Checked on all 150 frames of the final version (`check.py`):
 - finger pads to the frame: at most 0.3 mm while holding, 0.6 mm while adjusting
 - fingers press at most 2.0 mm into the frame (skin does not flatten in this model)
 - glasses in the head: at most 1.9 mm, nose pads, frames 97-100
