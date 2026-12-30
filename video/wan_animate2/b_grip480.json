@@ -1,7 +1,7 @@
 {
  "id": "b_grip480",
  "reference": "/workspace/wa2/start/start_photo4.png",
- "driver": "/workspace/sg/out10/driver30_480.mp4",
+ "driver": "/workspace/sg/out10/driver480b.mp4",
  "model": "wan_animate_2_distill_int8_convrot.safetensors",
  "size": [
   480,
