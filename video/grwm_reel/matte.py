@@ -1,7 +1,7 @@
 """matte.py : watches refs/, cuts the person out (BiRefNet portrait, processor) and puts her on the one terrace plate; contact shadow on the deck kept -> refs/ID_SEED_p.png"""
 import os,sys,time,glob,cv2,numpy as np
-os.environ['U2NET_HOME']='/workspace/mat/models';from rembg import new_session,remove
-S=new_session(sys.argv[1] if len(sys.argv)>1 else 'birefnet-portrait',providers=['CPUExecutionProvider']);P='/workspace/wa2/grwm/';C={'s02','s05','s08','s10','s13','s14','s17','s18','s20'};t0=time.time();os.makedirs(P+'refs_p',exist_ok=True)
+os.environ['U2NET_HOME']='/workspace/mat/models';import onnxruntime as ort;ort.preload_dlls();from rembg import new_session,remove
+S=new_session(sys.argv[1] if len(sys.argv)>1 else 'birefnet-portrait',providers=['CUDAExecutionProvider','CPUExecutionProvider']);P='/workspace/wa2/grwm/';C={'s02','s05','s08','s10','s13','s14','s17','s18','s20'};t0=time.time();os.makedirs(P+'refs_p',exist_ok=True)
 while time.time()-t0<3000:
     n=0
     for f in sorted(glob.glob(P+'refs/*.png')):
