@@ -1,0 +1,70 @@
+# Pilot 02. NOT APPROVED FOR FULL TRAINING until the owner has seen the cost. Changes against ../train.yaml (Pilot 01) are listed in README.md.
+---
+job: extension
+config:
+  name: "qira_v2_wan22_pilot02"
+  process:
+    - type: 'sd_trainer'
+      training_folder: "/workspace/qira-wan02/output"
+      device: cuda:0
+      network:
+        type: "lora"
+        linear: 32
+        linear_alpha: 32
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 12          # keep all: 250 to 2750 plus the final 3000, each a high/low pair
+      datasets:
+        - folder_path: "/workspace/qira-wan02/data36"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          num_frames: 1
+          resolution: [768]
+      train:
+        batch_size: 1
+        steps: 3000
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: 'linear'
+        optimizer: "adamw8bit"
+        lr: 0.0001
+        optimizer_params:
+          weight_decay: 0.0001
+        dtype: bf16
+        switch_boundary_every: 10
+        cache_text_embeddings: true
+      model:
+        name_or_path: "ai-toolkit/Wan2.2-T2V-A14B-Diffusers-bf16"
+        arch: 'wan22_14b'
+        quantize: true
+        qtype: "qfloat8"                   # 8-bit; Pilot 01 used 4-bit
+        quantize_te: true
+        qtype_te: "qfloat8"
+        low_vram: true
+        model_kwargs:
+          train_high_noise: true
+          train_low_noise: true
+          use_comfy_weights: false         # load the repo named above; the toolkit would otherwise take Comfy's 8-bit files
+      sample:
+        sampler: "flowmatch"
+        sample_every: 500                  # quick look only; the real test is eval_pilot02.py
+        sample_start_step: 0
+        width: 768
+        height: 960
+        num_frames: 1
+        fps: 16
+        prompts:
+          - "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and long dark brown wavy hair with parted curtain bangs, frontal head-and-shoulders photo, plain grey t-shirt, soft daylight, natural skin texture"
+          - "Q1r4V4l3n, a 25-year-old woman with hazel-green eyes and a dark brown ponytail with parted curtain bangs, laughing, three-quarter view, denim jacket, coastal road, natural skin texture"
+        neg: ""
+        seed: 42
+        walk_seed: false
+        guidance_scale: 3.5
+        sample_steps: 20
+meta:
+  name: "[name]"
+  version: '1.0'
