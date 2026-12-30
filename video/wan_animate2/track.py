@@ -1,22 +1,22 @@
 """Follow the front of the glasses through the clip: affine per frame, started from the known Blender motion, refined on the picture."""
 import cv2,json,sys,numpy as np
 cv2.setNumThreads(4)
-D=sys.argv[1];J=json.load(open(sys.argv[2]));I=[cv2.imread(f'{D}/f_{k+1:05d}_.png') for k in range(120)];g=[cv2.GaussianBlur(cv2.cvtColor(i,cv2.COLOR_BGR2GRAY),(0,0),1).astype(np.float32) for i in I]
-C={k:np.array(J[str(k)],np.float32) for k in range(120)}
+D=sys.argv[1];J=json.load(open(sys.argv[2]));N=len(J);I=[cv2.imread(f'{D}/f_{k+1:05d}_.png') for k in range(N)];Z=I[0].shape[1]/480;g=[cv2.GaussianBlur(cv2.cvtColor(i,cv2.COLOR_BGR2GRAY),(0,0),Z).astype(np.float32) for i in I]
+C={k:np.array(J[str(k)],np.float32) for k in range(N)}
 def simi(A,B):
     a,b=A.mean(0),B.mean(0);H=(A-a).T@(B-b);U,S,V=np.linalg.svd(H);R=V.T@U.T;s=S.sum()/((A-a)**2).sum();M=np.zeros((2,3),np.float32);M[:,:2]=s*R;M[:,2]=b-s*R@a;return M
 h=lambda M:np.vstack([M,[0,0,1]]).astype(np.float64)
 def box(k,Q):  # hull of the front in frame k from corner estimate
     m=np.zeros(g[0].shape,np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(Q.astype(np.int32)),255);return m
 def refine(kr,k,Mi,Qr):  # only the neighbourhood of the glasses
-    q=np.vstack([Qr,cv2.transform(Qr[None].astype(np.float32),Mi.astype(np.float32))[0]]);x0,y0=np.maximum(np.floor(q.min(0)-14),0).astype(int);x1,y1=np.ceil(q.max(0)+14).astype(int);s=(slice(y0,y1),slice(x0,x1));o=np.array([x0,y0],float)
-    N=Mi.astype(np.float64).copy();N[:,2]+=N[:,:2]@o-o;m=cv2.dilate(box(kr,Qr),np.ones((5,5),np.uint8))[s].copy()
-    try: cc,V=cv2.findTransformECC(g[kr][s].copy(),g[k][s].copy(),N.astype(np.float32),cv2.MOTION_AFFINE,(3,40,1e-4),m,5);V=V.astype(np.float64);V[:,2]+=o-V[:,:2]@o;return cc,V.astype(np.float32)
+    q=np.vstack([Qr,cv2.transform(Qr[None].astype(np.float32),Mi.astype(np.float32))[0]]);x0,y0=np.maximum(np.floor(q.min(0)-14*Z),0).astype(int);x1,y1=np.ceil(q.max(0)+14*Z).astype(int);s=(slice(y0,y1),slice(x0,x1));o=np.array([x0,y0],float)
+    Y=Mi.astype(np.float64).copy();Y[:,2]+=Y[:,:2]@o-o;m=cv2.dilate(box(kr,Qr),np.ones((5,5),np.uint8))[s].copy()
+    try: cc,V=cv2.findTransformECC(g[kr][s].copy(),g[k][s].copy(),Y.astype(np.float32),cv2.MOTION_AFFINE,(3,40,1e-4),m,5);V=V.astype(np.float64);V[:,2]+=o-V[:,:2]@o;return cc,V.astype(np.float32)
     except cv2.error: return 0,Mi.astype(np.float32)
-def run(Q0,k0,keys=()):
-    """Q0: front quad in frame k0; returns affine from k0 to every frame"""
+def run(Q0,k0,lo=0,hi=10**6):
+    """Q0: front quad in frame k0; returns affine from k0 to every frame lo..hi"""
     T={k0:np.eye(3)};cc={k0:1.}
-    for rng in (range(k0+1,120),range(k0-1,-1,-1)):
+    for rng in (range(k0+1,min(N,hi+1)),range(k0-1,max(lo,0)-1,-1)):
         for k in rng:
             p=k-1 if k>k0 else k+1;Mi=simi(C[p],C[k])
             # Blender runs in its own picture position: use only the step
