@@ -33,7 +33,7 @@ Decision: generate at 30 FPS, make 60 FPS with RIFE. The interpolated hands are 
 | ten_part2b, from frame 148, new text | 473 s | Used |
 | 60 FPS test on the raise | partly | Stopped: not the fastest movement |
 | fps30_lower, from 4.2 s | 116 s, plus two stopped starts | She took the glasses off, not used for the comparison |
-| fps60_lower, from 4.2 s | 121 frames | Glasses stayed on, stutter |
+| fps60_lower, from 4.2 s | 327 s | Glasses stayed on, stutter |
 | fps60_free, from 4.93 s | 168 s | Used for the comparison |
 
 ## Faults left in the preview
@@ -46,3 +46,9 @@ Decision: generate at 30 FPS, make 60 FPS with RIFE. The interpolated hands are 
 - Wan reads the start photo again in every section. An object that changes place needs one start photo per state (photo A in the hands, photo B on the face).
 - Do not start a section while the hands still hold the glasses. Start it when they are free.
 - Text for photo B must not describe her eyes. "Lenses completely hide her eyes" and "her hands are empty" are needed.
+
+## Cost, backup
+4,089 s from start to verified backup, USD 0.75 of 1.00. Private backup `qira_v2/video/wan_animate2_10s_stageA`: 2,185 files, every hash matches, repository private. Preview 3, the final 5-second video, Krea and V1 were not changed.
+
+## Stage B estimate (not started)
+Two sections at 720x1280 (149 and 153 frames) about 28 to 31 min each, second start photo and Blender layers about 10 min, a small test of the smirk about 8 min, finishing, RIFE, checks and backup about 15 min: 90 to 95 min, about USD 1.00 to 1.05. Proposed limit USD 1.25.
