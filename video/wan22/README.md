@@ -1,6 +1,6 @@
 # Qira V2 · Wan 2.2 T2V A14B
 
-**Status — prepared, awaiting GPU execution.** The Krea image pipeline stays separate. This pilot trains identity from the frozen 36 stills. Motion quality needs a separate video test.
+**Status — pilot 01 trained to 1,000 steps on 2026-12-30; likeness partial, motion untested. See [the report](2026-12-30_pilot01_report.md).** The Krea image pipeline stays separate. This pilot trains identity from the frozen 36 stills. Motion quality needs a separate video test.
 
 ## Pilot 01
 
@@ -16,7 +16,7 @@ From the repository root in a persistent terminal run
 bash video/wan22/launch.sh /workspace/qira-run/dataset/training_final36
 ```
 
-Override AITK or PYTHON_BIN if the toolkit checkout or its Python interpreter lives elsewhere. Append --check-data for a fingerprint check only. The first launch refuses to overwrite existing data or resume silently. After a failure inspect /workspace/qira-wan/pilot01.log and preserve partial outputs before deciding how to resume.
+The launcher runs run_wan.py, which works around a toolkit memory fault without editing the toolkit. Start backup.py in a second terminal for private checkpoint copies. Override AITK or PYTHON_BIN if the toolkit checkout or its Python interpreter lives elsewhere. Append --check-data for a fingerprint check only. The first launch refuses to overwrite existing data or resume silently. After a failure inspect /workspace/qira-wan/pilot01.log and preserve partial outputs before deciding how to resume.
 
 ## Review and record
 
