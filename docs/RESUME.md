@@ -123,3 +123,5 @@ Status 2026-12-30 (WAN 2.2 pilot 01): trained to 1,000 steps, `video/wan22/2026-
 Status 2026-12-30 (WAN pilot 01 checkpoint test): `video/wan22/2026-12-30_pilot01_checkpoint_test.md`. 1,000 slightly ahead of 750, motion stable, likeness and skin not good enough. Base model question solved. Next gate: owner decides on pilot 02. No training without approval.
 
 Status 2026-12-30 (WAN pilot 02): prepared and speed-tested, `video/wan22/pilot02/README.md`. Full training about 4.8 h, about USD 3.15. Next gate: owner approves the cost.
+
+Status 2026-12-30 (WAN pilot 02): trained to 3,000 steps, checkpoint 1,500 recommended, `video/wan22/pilot02/2026-12-30_pilot02_report.md`. Better than Pilot 01 in portraits and videos, likeness goal not reached. No further training without approval.

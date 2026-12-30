@@ -1,6 +1,6 @@
 # WAN 2.2 pilot 02
 
-**Status: approved by the owner on 2026-12-30 (up to 3,000 steps, USD 3.50 in total). Training started, results follow.**
+**Status: trained to 3,000 steps on 2026-12-30. Recommended checkpoint 1,500. See [the report](2026-12-30_pilot02_report.md).**
 
 ## Changes against Pilot 01
 | | Pilot 01 | Pilot 02 |
