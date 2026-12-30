@@ -1,8 +1,8 @@
-"""The three image-to-video clips beside the two Pilot 02 (step 1,500) clips. dlib environment.
+"""The three image-to-video clips beside the two Pilot 02 (step 1,500) clips. dlib environment. measure.py CLIP...
 Face: same aligned crop and dlib distance to the approved V2 master as every earlier test (lower = closer), front-facing frames only.
 Skin: strength of fine detail on cheeks, nose and forehead at one common face size; only fair between faces that are at least that large.
 Motion: optical flow at half size. Body: ratios from pose.json."""
-import json,os
+import json,os,sys
 from pathlib import Path
 import cv2,numpy as np
 R=Path('/workspace/qira-valen');exec((R/'scripts/insta_v2/faces.py').read_text().split("\nref = ")[0])
@@ -20,6 +20,7 @@ def put(Z,t,x,y,c=(0,0,0)): cv2.putText(Z,t,(x+4,y+22),F,.55,c,1,cv2.LINE_AA)
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);res={}
 print('master skin',round(skin(mf),2))
 for c,v in C.items():
+    if c not in sys.argv[1:]: continue
     fr=sorted(Path(v['frames']).glob('*.png'));s0=v['trim'];I=[cv2.imread(str(p)) for p in fr];h,w=I[0].shape[:2]
     T=[(k,)+face(fr[k])[1:] for k in range(0,len(fr),2)];src=face(v['source']) if v.get('source') else None
     ref=src[2] if src else next(t[2] for t in T if t[2] is not None);use=[t for t in T if t[0]>=s0];fi=[t for t in use if t[3]=='front'];d=[dist(t[2]) for t in fi];o=[dist(t[2],ref) for t in fi]
@@ -47,5 +48,5 @@ for c,v in C.items():
     okf=[t for t in use if t[2] is not None]
     for i,k in enumerate(np.linspace(0,len(okf)-1,8-j).round().astype(int) if okf else []): t=okf[k];A[32:432,(i+j)*346:(i+j)*346+340]=t[1];put(A,f"{c} f{t[0]} {t[3]} {dist(t[2])}",(i+j)*346,0)
     save(A,f"{c}_faces.jpg")
-json.dump(res,open(W/'measure.json','w'),indent=1,default=float);print('MEASURE_OK')
+[json.dump(r,open(D/f'{c}.json','w'),indent=1,default=float) for c,r in res.items()];print('MEASURE_OK')
 for c,r in res.items(): print(c,json.dumps({k:v for k,v in r.items() if k!='face_track'},default=float));print('   ',r['face_track'])

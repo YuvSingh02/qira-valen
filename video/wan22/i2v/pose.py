@@ -5,9 +5,10 @@ from pathlib import Path
 import torch,numpy as np
 from PIL import Image
 from torchvision.models.detection import keypointrcnn_resnet50_fpn as K
-torch.set_num_threads(16);m=K(weights='DEFAULT').eval();O=json.load(open('/workspace/wan_i2v/clips.json'));R={}
+torch.set_num_threads(16);m=K(weights='DEFAULT').eval();O=json.load(open('/workspace/wan_i2v/clips.json'));J=Path('/workspace/wan_i2v/pose.json');R=json.load(open(J)) if J.exists() else {}
 N='nose leye reye lear rear lsh rsh lel rel lwr rwr lhip rhip lkn rkn lan ran'.split()
 for c,v in O.items():
+    if c in R: continue
     F=sorted(Path(v['frames']).glob('*.png'));R[c]=[]
     for k in range(0,len(F),4):
         x=torch.from_numpy(np.array(Image.open(F[k]).convert('RGB'))).permute(2,0,1).float()/255
