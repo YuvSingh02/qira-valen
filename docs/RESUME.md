@@ -135,3 +135,5 @@ Status 2026-12-30 (Blender motion reference): sunglasses clip done, `video/blend
 Status 2026-12-30 (Wan Animate 2 test 1): preview done, `video/wan_animate2/2026-12-30_wan_animate2_test1_report.md`. Movement, hands and face good; start photo and one part of the Blender clip need repair. Next gate: owner approves repair, second preview and final 720x1280 clip. No training without approval.
 
 Status 2026-12-30 (Wan Animate 2 test 2): `video/wan_animate2/2026-12-30_wan_animate2_test2_report.md`. Face drift mostly corrected, movement fixed. Open: hanging arms, reflection in one lens, tufts in the bangs. Next gate: owner approves one more preview. No training, no final render without approval.
+
+Status 2026-12-30 (Wan Animate 2 test 3): `video/wan_animate2/2026-12-30_wan_animate2_test3_report.md`. Bangs, arms and lenses fixed. Next gate: owner approves the final 720x1280 render. No training without approval.
