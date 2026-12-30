@@ -1,0 +1,26 @@
+{
+ "id": "ten_part2",
+ "reference": "/workspace/wa2/start/photo_b_480.png",
+ "driver": "/workspace/sg/out10/driver30_480.mp4",
+ "model": "wan_animate_2_distill_int8_convrot.safetensors",
+ "size": [
+  480,
+  848
+ ],
+ "length": 189,
+ "steps": 10,
+ "cache": true,
+ "seed": 830101,
+ "expected_minutes": 13,
+ "limit_usd": 1.0,
+ "character_prompt": "Character appearance description: A 25-year-old woman with a soft oval face, light green-hazel eyes, naturally soft dark brows, medium-full lips closed in a very slight smile, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. She wears one pair of glossy black rectangular sunglasses on her face with smooth, evenly dark lenses showing one soft faint window reflection.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
+ "motion_prompt": "One continuous take. A woman wearing black sunglasses adjusts them with her fingertips, slowly lowers her hands to her sides, calmly turns her head towards the window on the left, then looks back at the camera with a subtle one-sided closed-lip smirk. She keeps the sunglasses on. The camera does not move.",
+ "clock": "t5",
+ "frames": 188,
+ "fps": 30,
+ "cache_device": "cpu",
+ "continue": {
+  "frame": "/workspace/wa2/base/output/ten_preview1/f_00113_.png",
+  "index": 112
+ }
+}

@@ -1,6 +1,6 @@
 {
  "id": "fps30_lower",
- "reference": "/workspace/wa2/start/start_photo4.png",
+ "reference": "/workspace/wa2/start/photo_b_480.png",
  "driver": "/workspace/sg/out_fps/fps30_lower.mp4",
  "model": "wan_animate_2_distill_int8_convrot.safetensors",
  "size": [
@@ -13,7 +13,7 @@
  "seed": 830101,
  "expected_minutes": 3,
  "limit_usd": 1.0,
- "character_prompt": "Character appearance description: A 25-year-old woman with a soft oval face, light green-hazel eyes, naturally soft dark brows, medium-full lips closed in a very slight smile, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. She holds one pair of glossy black rectangular sunglasses with smooth, evenly dark lenses showing one soft faint window reflection.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
+ "character_prompt": "Character appearance description: A 25-year-old woman with a soft oval face, light green-hazel eyes, naturally soft dark brows, medium-full lips closed in a very slight smile, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands, wearing a fitted ivory ribbed short-sleeve top. She wears one pair of glossy black rectangular sunglasses on her face with smooth, evenly dark lenses showing one soft faint window reflection.\nBackground description: A plain warm beige plaster wall in a quiet room with soft window daylight from the side.",
  "motion_prompt": "A woman wearing black sunglasses lets go of them with both hands and lowers her hands naturally to her sides. The camera does not move.",
  "clock": "t5",
  "frames": 61,
