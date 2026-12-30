@@ -1,3 +1,5 @@
+import os
+V=[float(x) for x in os.environ.get('V','14,18.2,10.5,5,0,0').split(',')]
 import bpy,pickle,math,sys,numpy as np
 from mathutils import Matrix,Vector,Quaternion,Euler
 bpy.ops.wm.open_mainfile(filepath='/workspace/sg/e.blend');D=pickle.load(open('pose.pkl','rb'));sc=bpy.context.scene;ob=bpy.data.objects;rig=ob['QiraRef_Rig'];pb=rig.pose.bones;G=ob['CTRL_sunglasses'];S0=Vector(D['SEAT0']);vl=bpy.context.view_layer
@@ -23,8 +25,8 @@ seat=empty('SEAT_on_head',size=.02);seat.parent=rig;seat.parent_type='BONE';seat
 free=empty('PATH_sunglasses',size=.03,typ='CUBE')
 #        frame  x      y      z      pitch(back up +) roll yaw
 KEY=[(1,  .000,-.292,1.205,-12,  .0, 1.0),(16, .001,-.293,1.2075,-11,-.6, .4),(31,.001,-.292,1.206,-10.5,-.3,.2),
-     (39, .001,-.302,1.222,-9.0,-.1,.0),(52,.0015,-.322,1.335,-3,.6,-.4),(64,.001,-.304,1.442,3,.5,-.2),(75,.0005,-.270,1.4755,7,.1,.0),
-     (82, .000,-.240,1.4815,9.0,.0,.0),(91,.000,-.196,1.4855,9.5,.0,.0),(98,.000,-.1660,1.4940,7.5,.0,.0),(103,.000,S0.y-.002,S0.z+.0028,2.8,.0,.0),(108,.000,S0.y,S0.z,.0,.0,.0)]
+     (39, .001,-.302,1.222,-9.0,-.1,.0),(52,.0015,-.322,1.335,-3,.6,-.4),(64,.001,-.304,1.442,3,.5,-.2),(75,.0005,-.270,1.4755,8.5,.1,.0),
+     (82, .000,-.240,1.4815,V[0],.0,.0),(91,.000,-.196,1.4855+V[4],V[1],.0,.0),(98,.000,-.1660,1.4940+V[5],V[2],.0,.0),(103,.000,S0.y-.002,S0.z+.0028,2.8,.0,.0),(108,.000,S0.y,S0.z,.0,.0,.0)]
 for f,x,y,z,p,r,w in KEY: key(free,'location',f,(x,y,z));key(free,'rotation_quaternion',f,q(p,r,w))
 ease(free)
 c=G.constraints.new('COPY_TRANSFORMS');c.target=free;c.name='free path'
@@ -36,7 +38,7 @@ ease(seat)
 # temples flex open while they pass the temples of her head
 for s,sg in (('L',1),('R',-1)):
     h=ob['CTRL_hinge.'+s]
-    for f,a in ((1,.8),(60,.8),(78,5.0),(96,5.0),(106,0)): key(h,'rotation_quaternion',f,q(0,0,-sg*a))
+    for f,a in ((1,.8),(60,.8),(78,V[3]),(96,V[3]),(106,0)): key(h,'rotation_quaternion',f,q(0,0,-sg*a))
     ease(h)
 # ================= body: breathing, posture, head
 def pose(b,keys):
