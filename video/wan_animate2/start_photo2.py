@@ -16,7 +16,7 @@ a=cv2.imread(str(W/'r2_e.png'));H,Wd=a.shape[:2]
 lab=cv2.cvtColor(a,cv2.COLOR_BGR2LAB).astype(np.float32);g=lab[...,0];dark=(g<118).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(dark[740:909]);m=np.zeros((H,Wd),np.uint8)
 for x0,x1 in ((262,345),(562,645)):
     q=np.zeros_like(dark);q[740:909,x0:x1]=dark[740:909,x0:x1];n,l,st,_=cv2.connectedComponentsWithStats(q);i=max(range(1,n),key=lambda i:st[i,3]);m|=((l==i)*255).astype(np.uint8)
-m=cv2.dilate(m,np.ones((11,11),np.uint8));m[909:]=0;skin=cv2.dilate(((lab[...,1]>138)&(g>90)).astype(np.uint8),np.ones((5,5),np.uint8));src0=a.copy();hard=m.copy()
+m=cv2.dilate(m,np.ones((19,19),np.uint8));m[909:]=0;skin=cv2.dilate(((lab[...,1]>138)&(g>90)).astype(np.uint8),np.ones((5,5),np.uint8));src0=a.copy();hard=m.copy()
 for y in range(736,909,22):
     for x0,x1 in ((250,352),(555,657)):
         b=(slice(y,min(y+22,909)),slice(x0,x1));k=m[b]>0
@@ -32,6 +32,9 @@ for y in range(736,909,22):
         if best is None: continue
         e,dy,dx=best;P=src0[b[0].start+dy:b[0].stop+dy,x0+dx:x1+dx].astype(np.float32);a[b][k]=np.clip(P,0,255).astype(np.uint8)[k];hard[b]=0
 rest=((hard>0)&(m>0)).astype(np.uint8)*255;print('fabric rows left for plain fill',int(rest.sum()/255));a=cv2.inpaint(a,rest,5,cv2.INPAINT_TELEA) if rest.any() else a
+# soft edges and the light level of the surrounding fabric, no hard patch borders
+core=cv2.erode(m,np.ones((7,7),np.uint8));core[900:]=m[900:];al=cv2.GaussianBlur(core.astype(np.float32),(0,0),2.6)[...,None]/255.;out=(1-m/255.)*(skin==0)*(g>140);lf=lambda x,w:cv2.GaussianBlur(x.astype(np.float32)*w[...,None],(0,0),11)/np.maximum(cv2.GaussianBlur(w.astype(np.float32),(0,0),11),1e-3)[...,None]
+fl=cv2.bilateralFilter(a,5,18,3).astype(np.float32);lv=lf(src0,out.astype(np.float32))-lf(fl,np.ones((H,Wd),np.float32));fl=np.clip(fl+np.clip(lv,-14,14)*(m[...,None]>0),0,255);a=(fl*al+src0*(1-al)).astype(np.uint8)
 # ---- glasses: plain dark lenses
 for x0,x1 in ((296,436),(470,606)):
     g=cv2.cvtColor(a[925:1015,x0:x1],cv2.COLOR_BGR2GRAY);k=((g>38)&(g<125)).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(k);c=max(range(1,n),key=lambda i:st[i,4]);k=cv2.morphologyEx((l==c).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8));print('lens px',int((k>0).sum()))
