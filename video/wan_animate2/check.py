@@ -1,14 +1,14 @@
 """check.py ID : face distance per frame, contact sheets, face row, hand/glasses close-ups beside Blender, side-by-side video. facev python."""
 import sys,json,subprocess,cv2,numpy as np
 from pathlib import Path
-R=Path('/workspace/qira-valen');exec((R/'scripts/insta_v2/faces.py').read_text().split("\nref = ")[0]);W=Path('/workspace/wa2');I=sys.argv[1];D=W/'review';D.mkdir(exist_ok=True)
-_,mf,me,_,_=face(next(Path('/workspace/hf/v2/hairstyle_references').glob('*original_wavy*.png')));_,sf,se,_,_=face(W/'start/start_photo.png')
+R=Path('/workspace/qira-valen');exec((R/'scripts/insta_v2/faces.py').read_text().split("\nref = ")[0]);W=Path('/workspace/wa2');I=sys.argv[1];SP=sys.argv[2] if len(sys.argv)>2 else 'start_photo.png';D=W/'review';D.mkdir(exist_ok=True)
+_,mf,me,_,_=face(next(Path('/workspace/hf/v2/hairstyle_references').glob('*original_wavy*.png')));_,sf,se,_,_=face(W/'start'/SP)
 P=sorted((W/'base/output'/I).glob('*.png'))[:120];F=[cv2.imread(str(p)) for p in P];h,w=F[0].shape[:2]
 c=cv2.VideoCapture(str(W/'base/input/drive.mp4'));B=[]
 while (r:=c.read())[0]: B.append(cv2.resize(r[1],(w,h)))
 put=lambda Z,t,x,y,s=.5:cv2.putText(Z,t,(x+3,y),0,s,(0,0,200),1,cv2.LINE_AA)
 T=[]
-for k in range(0,len(P),3):
+for k in range(0,len(P),4):
     _,f,e,how,px=face(P[k]);T.append((k,f,None if e is None else round(float(np.linalg.norm(e-me)),3),None if e is None else round(float(np.linalg.norm(e-se)),3),how))
 g=lambda L:[cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in L];dis=cv2.DISOpticalFlow_create(1);fl=lambda G:np.array([np.percentile(np.linalg.norm(dis.calc(a,b,None),axis=2),95) for a,b in zip(G,G[1:])]);gq,gb=g(F),g(B);q,b=fl(gq),fl(gb);sm=lambda x:np.convolve(x,np.ones(5)/5,'same')
 lag=max(range(-8,9),key=lambda s:np.corrcoef(sm(q)[10:-10],np.roll(sm(b),s)[10:-10])[0,1])
