@@ -22,14 +22,14 @@ def bq(b,rx=0,ry=0,rz=0): R=rig.data.bones[b].matrix_local.to_3x3();return (R.in
 seat=empty('SEAT_on_head',size=.02);seat.parent=rig;seat.parent_type='BONE';seat.parent_bone='head';hb=rig.data.bones['head'];seat.matrix_parent_inverse=(hb.matrix_local@Matrix.Translation((0,hb.length,0))).inverted()
 free=empty('PATH_sunglasses',size=.03,typ='CUBE')
 #        frame  x      y      z      pitch(back up +) roll yaw
-KEY=[(1,  .000,-.292,1.205, 12,  .0, 1.0),(16, .001,-.293,1.2075,11,-.6, .4),(31,.001,-.292,1.206,10.5,-.3,.2),
-     (39, .001,-.302,1.222, 9.5,-.1,.0),(52,.0015,-.322,1.335,5,.6,-.4),(64,.001,-.306,1.452,8,.5,-.2),(75,.0005,-.268,1.505,13,.1,.0),
-     (82, .000,-.236,1.507,14.5,.0,.0),(92,.000,-.187,1.5075,17.0,.0,.0),(100,.000,S0.y-.004,S0.z+.0045,5.0,.0,.0),(106,.000,S0.y,S0.z,.0,.0,.0)]
-for f,x,y,z,p,r,w in KEY: key(free,'location',f,(x,y,z));key(free,'rotation_quaternion',f,q(-p,r,w))
+KEY=[(1,  .000,-.292,1.205,-12,  .0, 1.0),(16, .001,-.293,1.2075,-11,-.6, .4),(31,.001,-.292,1.206,-10.5,-.3,.2),
+     (39, .001,-.302,1.222,-9.0,-.1,.0),(52,.0015,-.322,1.335,-3,.6,-.4),(64,.001,-.304,1.448,4,.5,-.2),(75,.0005,-.266,1.500,10,.1,.0),
+     (82, .000,-.236,1.507,13.0,.0,.0),(91,.000,-.193,1.508,13.0,.0,.0),(98,.000,-.1635,1.5065,9.0,.0,.0),(103,.000,S0.y-.002,S0.z+.0028,2.8,.0,.0),(108,.000,S0.y,S0.z,.0,.0,.0)]
+for f,x,y,z,p,r,w in KEY: key(free,'location',f,(x,y,z));key(free,'rotation_quaternion',f,q(p,r,w))
 ease(free)
 c=G.constraints.new('COPY_TRANSFORMS');c.target=free;c.name='free path'
 c=G.constraints.new('COPY_TRANSFORMS');c.target=seat;c.name='on head'
-for f,v in ((1,0),(84,0),(106,1)): c.influence=v;c.keyframe_insert('influence',frame=f)
+for f,v in ((1,0),(93,0),(107,1)): c.influence=v;c.keyframe_insert('influence',frame=f)
 # seat: settles, then is nudged up by the fingertips
 for f,(dy,dz,p,r) in {106:(0,0,0,0),116:(0,-.0004,0,0),121:(-.0006,.0030,-1.6,.25),124:(-.0004,.0026,-1.2,.1),128:(0,.0036,-1.5,-.2),132:(.0002,.0010,-.2,0),137:(0,.0006,0,0)}.items(): key(seat,'location',f,(S0.x,S0.y+dy,S0.z+dz));key(seat,'rotation_quaternion',f,q(p,r,0))
 ease(seat)
@@ -78,7 +78,7 @@ for s,sg in (('L',1),('R',-1)):
     loc_keys(ad,[(100,A0+out,q(0,0,sg*4)@R0),(110+lag,A0+out*.85+Vector((sg*.004,-.006,0)),q(0,0,sg*3)@R0),(117+lag,A0,R0),(132+lag//2,A0,R0),(138+lag,A0+Vector((sg*.022,-.016,-.012)),q(0,0,sg*6)@R0)])
     lo=empty('RELAXED.'+s,None,.04);Mr=Matrix([list(r) for r in D['POSE'][s]['grip'][0]]);Rr=Mr.to_quaternion()
     # lowering: outward-down arc, still settling at the last frame
-    loc_keys(lo,[(130,Vector((sg*.150,-.150,1.440)),Rr),(138,Vector((sg*.176,-.225,1.360)),q(14,0,sg*2)@Rr),(144,Vector((sg*.196,-.255,1.175)),q(60,sg*4,sg*4)@Rr),(150,Vector((sg*.198,-.215,1.045)),q(104,sg*4,sg*6)@Rr),(157,Vector((sg*.200,-.185,.985)),q(118,sg*4,sg*6)@Rr)])
+    loc_keys(lo,[(130,Vector((sg*.150,-.150,1.440)),Rr),(138,Vector((sg*.176,-.225,1.360)),q(14,0,sg*2)@Rr),(144,Vector((sg*.180,-.265,1.185)),q(52,-sg*22,sg*4)@Rr),(150,Vector((sg*.150,-.245,1.050)),q(88,-sg*52,sg*4)@Rr),(157,Vector((sg*.142,-.225,.995)),q(98,-sg*58,sg*4)@Rr)])
     c=ob['CTRL_hand.'+s]
     for t in (gr,ad,lo): k=c.constraints.new('COPY_TRANSFORMS');k.target=t;k.name=t.name.split('.')[0]
     a,l=c.constraints[1],c.constraints[2]
@@ -89,7 +89,7 @@ for s,sg in (('L',1),('R',-1)):
     ease(p)
     # fingers
     gp,ap=D['POSE'][s]['grip'][1],D['POSE'][s]['adjust'][1]
-    ident=Quaternion((1,0,0,0));rel={n:Quaternion(gp[n]).slerp(ident,.35 if '1-' in n[:9] and n.startswith('finger1') else .30) for n in gp}
+    ident=Quaternion((1,0,0,0));rel={n:Quaternion(gp[n]).slerp(ident,.35 if '1-' in n[:9] and n.startswith('finger1') else .48) for n in gp}
     opn={n:Quaternion(gp[n]).slerp(ident,.28) for n in gp}
     for n in gp:
         b=pb[n];fi=int(n[6]);dl=(fi-1)*.6 if fi>1 else 0
@@ -111,9 +111,15 @@ for c in curves(free):
 # top follows the skin at the neck
 sh=ob['Top_ivory_tee'];g=sh.vertex_groups.new(name='neck_fit')
 for v in sh.data.vertices:
-    w=max(max(0,min(1,(v.co.z-1.225)/.04))*max(0,min(1,(.155-abs(v.co.x))/.03)),.75*max(0,min(1,(abs(v.co.x)-.175)/.03)))
+    w=max(0,min(1,(v.co.z-1.225)/.04))*max(0,min(1,(.155-abs(v.co.x))/.03))
     if w>0: g.add([v.index],w,'REPLACE')
 m=sh.modifiers.new('neck_fit','SHRINKWRAP');m.target=ob['Body_skin'];m.wrap_method='NEAREST_SURFACEPOINT';m.wrap_mode='ABOVE_SURFACE';m.offset=.0026;m.vertex_group='neck_fit';sh.modifiers.move(len(sh.modifiers)-1,1)
+g=sh.vertex_groups.new(name='sleeve_fit')
+import solve as _s
+for v in sh.data.vertices:
+    k='L' if v.co.x>0 else 'R';a=_s.hd('upperarm01.'+k);d=_s.hd('lowerarm01.'+k)-a;L=np.linalg.norm(d);t=(np.array(v.co)-a)@d/L/L;w=max(0,min(1,(t-.12)/.22)) if abs(v.co.x)>.17 else 0
+    if w>0: g.add([v.index],w,'REPLACE')
+m=sh.modifiers.new('sleeve_fit','SHRINKWRAP');m.target=ob['Body_skin'];m.wrap_method='NEAREST_SURFACEPOINT';m.wrap_mode='OUTSIDE_SURFACE';m.offset=.0020;m.vertex_group='sleeve_fit';sh.modifiers.move(len(sh.modifiers)-1,2)
 for f,n in ((1,'0.0s hold'),(31,'1.0s raise'),(76,'2.5s slide on'),(106,'3.5s adjust'),(136,'4.5s lower')): sc.timeline_markers.new(n,frame=f)
 co=bpy.data.collections;C={k:co.new(k) for k in ('Character','Sunglasses','Controls','Set')}
 for k in C.values(): sc.collection.children.link(k)

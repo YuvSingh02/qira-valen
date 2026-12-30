@@ -28,7 +28,7 @@ def depth(bv,pts,mx=.02):
     return r*1000,w
 out=[];step=int(sys.argv[1]) if len(sys.argv)>1 else 3
 prev=None
-for f in list(range(1,151,step)):
+for f in (list(range(1,151,step)) if step<100 else range(60,122)):
     sc.frame_set(f);dg=bpy.context.evaluated_depsgraph_get();A,_=ev(bod,dg)
     bf=BVHTree.FromPolygons([tuple(x) for x in A],ff);V=[];GF=[]
     row=dict(f=f)
