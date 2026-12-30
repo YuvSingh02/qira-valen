@@ -52,3 +52,9 @@ Rules learned:
 - Another movement of the same glasses: 1, then 3 to 6.
 - Another object: model and layer in Blender, new marks in 4, or no finishing at all if Wan keeps the object correct.
 - Movement from a real video instead of Blender: use that clip as `driver` at its own frame rate. There is then no Blender layer.
+
+## Longer than 5 seconds, turning head, 60 FPS (Stage A, 2026-12-30)
+- One section per state of the object, one start photo per state (`photo_b.py` makes the second one). No overlapping sections (`windows`): they re-read the start photo and the object jumps.
+- Next section: `continue` in the config, with the last good picture and its index. Join with `join.py` (evens out the small brightness step). Choose the join when the hands are free.
+- Finishing with a turning head: `finish10.py`, `track.py`, keys from `glasses_keys.json` + `glasses_keys_turn.json`. Check with `check10.py`.
+- 60 FPS: generate at 30, then `rife.py` (keeps the original pictures at the even positions). Native 60 stutters with this model, see the Stage A report.
