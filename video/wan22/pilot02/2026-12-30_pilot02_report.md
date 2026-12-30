@@ -47,7 +47,7 @@ Same prompts, seeds and settings, 81 frames, 640 x 800, 16 fps.
 - Checked on frames and numbers, not by watching playback. Two clips per version.
 
 ## Cost
-06:30 to about 11:25 UTC, 4.9 h, **about USD 3.25** of the approved 3.50 (USD 0.662/h, storage and bandwidth not included). Preparation before that: USD 0.46.
+06:30 to 11:18 UTC, 4.8 h, **about USD 3.18** of the approved 3.50 (USD 0.662/h, storage and bandwidth not included). Preparation before that: USD 0.46.
 
 ## Backup and unchanged files
 - Private `yuvraj1205/qira-valen-private`: `qira_v2/video/wan22/pilot02/` (12 checkpoint pairs, optimizer, config, previews, logs) and `pilot02_eval/` (stills, frames, videos, scores). Every file compared by hash.
