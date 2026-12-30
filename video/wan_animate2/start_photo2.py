@@ -1,7 +1,8 @@
-"""Start photo 2: (1) face from the approved V2 master, placed by moving, turning and even scaling only; (2) glasses arms pointing down and back as in Blender, plain dark lenses, clean top; (3) light Krea V2 LoRA pass over the joined areas only. Writes start/s2_*.png"""
+"""Start photo 2, final: no Krea repaint after the face is placed, because every pass moved the face away from the master (0.20 -> 0.37 to 0.47).
+(1) face from the approved V2 master, placed by moving, turning and even scaling only; (2) glasses arms pointing down and back as in Blender, plain dark lenses, clean top; (3) the old upright arms are filled with matching fabric from the same photo. '--krea' repeats the rejected passes. Writes start/start_photo2.png"""
 import json,time,sys,urllib.request as u,cv2,numpy as np
 from pathlib import Path
-sys.argv=['x'];from identity import face
+KREA='--krea' in sys.argv;sys.argv=['x'];from identity import face
 S='http://127.0.0.1:8388';W=Path('/workspace/wa2/start');I=Path('/workspace/acfs-env/ComfyUI/input');O=Path('/workspace/acfs-env/ComfyUI/output')
 call=lambda p,d=None:json.load(u.urlopen(u.Request(S+p,json.dumps(d).encode() if d else None,{'Content-Type':'application/json'})))
 def krea(img,mask,box,scale,prompt,seed,dn,lora=.8):
@@ -10,24 +11,45 @@ def krea(img,mask,box,scale,prompt,seed,dn,lora=.8):
     p=call('/prompt',{'prompt':{k:dict(class_type=c,inputs=v) for k,(c,v) in j.items()}})['prompt_id']
     while not (r:=call(f'/history/{p}')): time.sleep(.3)
     assert r[p]['status']['status_str']=='success',r[p]['status'];z=[q for o in r[p]['outputs'].values() for q in o.get('images',[])][0];b=cv2.resize(cv2.imread(str(O/z['subfolder']/z['filename'])),(x1-x0,y1-y0),interpolation=cv2.INTER_AREA);m=mask[y0:y1,x0:x1,None]/255.;o=img.copy();o[y0:y1,x0:x1]=(b*m+img[y0:y1,x0:x1]*(1-m)).round().astype(np.uint8);return o
-a=cv2.imread(str(W/'fixed_0.png'));H,Wd=a.shape[:2]
+a=cv2.imread(str(W/'r2_e.png'));H,Wd=a.shape[:2]
+# ---- old upright arms: best matching piece of the same fabric (skin and arms never used as source)
+lab=cv2.cvtColor(a,cv2.COLOR_BGR2LAB).astype(np.float32);g=lab[...,0];dark=(g<118).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(dark[740:909]);m=np.zeros((H,Wd),np.uint8)
+for x0,x1 in ((262,345),(562,645)):
+    q=np.zeros_like(dark);q[740:909,x0:x1]=dark[740:909,x0:x1];n,l,st,_=cv2.connectedComponentsWithStats(q);i=max(range(1,n),key=lambda i:st[i,3]);m|=((l==i)*255).astype(np.uint8)
+m=cv2.dilate(m,np.ones((11,11),np.uint8));m[909:]=0;skin=cv2.dilate(((lab[...,1]>138)&(g>90)).astype(np.uint8),np.ones((5,5),np.uint8));src0=a.copy();hard=m.copy()
+for y in range(736,909,22):
+    for x0,x1 in ((250,352),(555,657)):
+        b=(slice(y,min(y+22,909)),slice(x0,x1));k=m[b]>0
+        if not k.any(): continue
+        ys=slice(max(0,y-8),min(y+30,909));xs=slice(x0,x1);ring=(m[ys,xs]==0)&(skin[ys,xs]==0);best=None
+        for dy in range(-10,41,2):
+            for dx in range(-110,111):
+                if abs(dx)<14 or x0+dx<200 or x1+dx>700 or ys.stop+dy>918 or ys.start+dy<700: continue
+                S0=lab[ys.start+dy:ys.stop+dy,x0+dx:x1+dx];bad=(m[ys.start+dy:ys.stop+dy,x0+dx:x1+dx]>0)|(skin[ys.start+dy:ys.stop+dy,x0+dx:x1+dx]>0)|(S0[...,0]<140);kk=m[ys,xs]>0
+                if (bad&kk).any() or ring.sum()<60: continue
+                e=float(np.abs(S0-lab[ys,xs])[ring&~bad].mean())
+                if best is None or e<best[0]: best=(e,dy,dx)
+        if best is None: continue
+        e,dy,dx=best;P=src0[b[0].start+dy:b[0].stop+dy,x0+dx:x1+dx].astype(np.float32);a[b][k]=np.clip(P,0,255).astype(np.uint8)[k];hard[b]=0
+rest=((hard>0)&(m>0)).astype(np.uint8)*255;print('fabric rows left for plain fill',int(rest.sum()/255));a=cv2.inpaint(a,rest,5,cv2.INPAINT_TELEA) if rest.any() else a
 # ---- glasses: plain dark lenses
 for x0,x1 in ((296,436),(470,606)):
     g=cv2.cvtColor(a[925:1015,x0:x1],cv2.COLOR_BGR2GRAY);k=((g>38)&(g<125)).astype(np.uint8);n,l,st,_=cv2.connectedComponentsWithStats(k);c=max(range(1,n),key=lambda i:st[i,4]);k=cv2.morphologyEx((l==c).astype(np.uint8)*255,cv2.MORPH_CLOSE,np.ones((13,13),np.uint8));print('lens px',int((k>0).sum()))
     y=np.linspace(0,1,90)[:,None,None];t=np.array([40,37,37])*(1-y)+np.array([25,23,23])*y;m=cv2.GaussianBlur(k,(0,0),1)[...,None]/255.;a[925:1015,x0:x1]=(t*m+a[925:1015,x0:x1]*(1-m)).astype(np.uint8)
 # ---- arms: seen from the front they run down and back below the frame
 s=4;lay=np.zeros((H*s,Wd*s),np.uint8);hi=lay.copy()
-for P in (((294,990),(298,1030),(303,1066),(309,1080)),((603,990),(599,1030),(594,1066),(588,1080))):
+for P in (((294,990),(298,1030),(303,1064),(307,1080)),((603,990),(599,1030),(594,1064),(590,1080))):
     P=np.array(P,float);t=np.linspace(0,1,60);c=np.stack([np.interp(t,[0,.45,.85,1],P[:,i]) for i in (0,1)],1)
-    for q,p in enumerate(c): r=4.2-.9*t[q]+(.9*max(0,(t[q]-.75)/.25));cv2.circle(lay,tuple((p*s).astype(int)),int(r*s),255,-1);cv2.circle(hi,tuple(((p-[1.6,0])*s).astype(int)),int(.6*s),255,-1)
+    for q,p in enumerate(c): r=4.2-.9*t[q];cv2.circle(lay,tuple((p*s).astype(int)),int(r*s),255,-1);cv2.circle(hi,tuple(((p-[1.6,0])*s).astype(int)),int(.6*s),255,-1)
 lay,hi=(cv2.resize(cv2.GaussianBlur(x,(0,0),2),(Wd,H),interpolation=cv2.INTER_AREA)/255. for x in (lay,hi));sh=cv2.GaussianBlur(np.roll(lay,(4,7),(0,1)),(0,0),5)[...,None]
 a=(a*(1-.28*sh));a=a*(1-lay[...,None])+np.array([17,16,17])*lay[...,None];a=np.clip(a+hi[...,None]*lay[...,None]*42,0,255).astype(np.uint8)
 # ---- face from the approved master
-mb,mL,_=face('/workspace/hf/v2/hairstyle_references/QIRA_V2_hairref_1_original_wavy.png');sb,sL,_=face(W/'fixed_0.png');sL=sL*Wd/sb.shape[1]
+mb,mL,_=face('/workspace/hf/v2/hairstyle_references/QIRA_V2_hairref_1_original_wavy.png');sb,sL,_=face(W/'r2_e.png');sL=sL*Wd/sb.shape[1]
 ix=list(range(36,48))+[27,30,33,4,8,12];A,B=mL[ix],sL[ix];ma,mc=A.mean(0),B.mean(0);U,D,Vt=np.linalg.svd((B-mc).T@(A-ma));R=U@np.diag([1,np.sign(np.linalg.det(U@Vt))])@Vt;k=(D*[1,np.sign(np.linalg.det(U@Vt))]).sum()/((A-ma)**2).sum();M=np.hstack([k*R,(mc-k*R@ma)[:,None]]);sig=.5/k
 f=cv2.warpAffine(cv2.GaussianBlur(mb,(0,0),max(.01,sig*.55)),M,(Wd,H),flags=cv2.INTER_AREA);L=(M[:,:2]@mL.T).T+M[:,2];ed=np.hypot(*(L[42:48].mean(0)-L[36:42].mean(0)));print('scale',round(k,3),'eye distance px',round(ed,1),'turn',round(float(np.degrees(np.arctan2(R[1,0],R[0,0]))),2))
-top=L[17:27]+[0,-.30*ed];jaw=L[1:16]+(L[1:16]-L[30])*.015;m=np.zeros((H,Wd),np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(np.vstack([jaw,top]).astype(np.int32)),255);m=cv2.erode(m,np.ones((5,5),np.uint8));w=cv2.GaussianBlur(m,(0,0),.05*ed)[...,None]/255.
-la,lf=(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32) for x in (a,f));mm=(m>0).astype(np.float32);bl=lambda x:cv2.GaussianBlur(x*mm[...,None],(0,0),.45*ed)/np.maximum(cv2.GaussianBlur(mm,(0,0),.45*ed),1e-3)[...,None];lf=np.clip(lf+.85*(bl(la)-bl(lf)),0,255).astype(np.uint8);f=cv2.cvtColor(lf,cv2.COLOR_LAB2BGR);p=(f*w+a*(1-w)).astype(np.uint8);cv2.imwrite(str(W/'s2_paste.png'),p)
+top=L[17:27]+[0,-.30*ed];jaw=L[1:16]-(L[1:16]-L[30])*.035;m=np.zeros((H,Wd),np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(np.vstack([jaw,top]).astype(np.int32)),255);w=cv2.GaussianBlur(m,(0,0),.05*ed)[...,None]/255.
+la,lf=(cv2.cvtColor(x,cv2.COLOR_BGR2LAB).astype(np.float32) for x in (a,f));mm=(m>0).astype(np.float32);bl=lambda x:cv2.GaussianBlur(x*mm[...,None],(0,0),.45*ed)/np.maximum(cv2.GaussianBlur(mm,(0,0),.45*ed),1e-3)[...,None];lf=np.clip(lf+.85*(bl(la)-bl(lf)),0,255).astype(np.uint8);f=cv2.cvtColor(lf,cv2.COLOR_LAB2BGR);p=(f*w+a*(1-w)).astype(np.uint8);cv2.imwrite(str(W/'start_photo2.png'),p);cv2.imwrite(str(W/'s2_glasses.jpg'),cv2.resize(p[700:1110,150:750],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),[1,92]);print('PHOTO_OK')
+if not KREA: sys.exit()
 # ---- light Krea pass over the glasses/top repair, then over face and hairline
 gm=np.zeros((H,Wd),np.uint8);gm[745:925,235:345]=255;gm[745:925,560:660]=255;gm[1000:1092,278:322]=255;gm[1000:1092,575:620]=255;gm=cv2.GaussianBlur(gm,(0,0),6)
 GP="Q1r4V4l3n, a 25-year-old woman in a fitted ivory ribbed short-sleeve top holds black rectangular sunglasses in front of her chest with both hands, fingertips on the hinges, the thin black arms hanging down behind the frame. Close view of hands, dark lenses and fine rib-knit fabric, soft window daylight, natural unretouched photo."

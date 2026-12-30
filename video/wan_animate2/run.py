@@ -1,7 +1,7 @@
 """Wan Animate 2 (distilled, official settings: 10 steps, simple, shift 5, lcm, cfg 1). run.py CONFIG. 24 fps, 120 frames = the 5.0 s of the Blender clip. Stops before the cost limit."""
 import json,sys,time,subprocess,shutil,urllib.request as u
 from pathlib import Path
-S='http://127.0.0.1:8402';W=Path('/workspace/wa2');C=json.load(open(Path(__file__).parent/sys.argv[1]));T0=int((W/'t0').read_text());RATE=.662
+S='http://127.0.0.1:8402';W=Path('/workspace/wa2');C=json.load(open(Path(__file__).parent/sys.argv[1]));T0=int((W/C.get('clock','t0')).read_text());RATE=.662
 spent=lambda:(time.time()-T0)/3600*RATE
 assert spent()+C['expected_minutes']/60*RATE<C['limit_usd'],('would pass the limit',round(spent(),2))
 call=lambda p,d=None:json.load(u.urlopen(u.Request(S+p,json.dumps(d).encode() if d else None,{'Content-Type':'application/json'})))
@@ -23,7 +23,7 @@ except u.HTTPError as e: print(e.read()[:2500]);sys.exit(1)
 pk=0
 while not (r:=call(f'/history/{p}')):
     pk=max(pk,int(subprocess.run('nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits',shell=True,capture_output=True,text=True).stdout));time.sleep(2)
-    if spent()>C['limit_usd']-.08: call('/interrupt',{});print('STOPPED at the cost limit');break
+    if spent()>C['limit_usd']-.02: call('/interrupt',{});print('STOPPED at the cost limit');break
 st=r[p]['status'] if r else {};print(C['id'],st.get('status_str'),round(time.time()-t),'s peak MiB',pk,'spent',round(spent(),2),flush=True)
 if st.get('status_str')!='success': print(json.dumps(st)[-2500:]);sys.exit(1)
 F=sorted(O.glob('*.png'));print('frames',len(F));(W/'final').mkdir(exist_ok=True)
