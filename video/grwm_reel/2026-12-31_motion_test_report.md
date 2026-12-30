@@ -6,15 +6,19 @@ Approved scope: sway and turn only, winter outfit, no sunglasses, limit USD 0.40
 | Length | 81 frames, 2.7 s | 113 frames, 3.8 s |
 | Size | 576x1024, 30 FPS | same |
 | Movement | written by hand, both feet planted | recorded human turn on the spot (CMU 69_17, free for research and commercial use), pauses tightened, Qira's own upright posture |
-| Wan time | 310 s | 527 s |
+| Wan time | 309 s | 523 s |
 
 ## Results
 | Check | Sway | Turn |
 |---|---|---|
-| Face distance to the V2 master (start photo 0.25; lower is closer) | 0.32 to 0.40, one blink 0.48 | 0.41 to 0.55 while turning away, 0.34 to 0.52 after the turn |
-| Planted soles | no measurable movement (match 0.98 or higher) | 6 of 9 planted phases at most 1.3 cm; in 3 phases one boot covers the other and the measurement is not valid, by eye no sliding |
-| Background light | 185.8 to 186.8 | 184.8 to 186.6 |
+| Face distance to the V2 master (start photo 0.25; lower is closer) | 0.31 to 0.44 | 0.41 to 0.54 before turning away, 0.35 to 0.52 after; not measurable from 0.9 to 2.7 s |
+| Planted soles | no measurable movement (match 0.98 or higher) | automatic check valid in only 4 of 9 planted phases (at most 1.1 cm), see below |
+| Background light | 184.7 to 185.5 | 183.5 to 185.4 |
 | Outfit | same jacket, trousers, boots, earmuffs throughout | same; the back was made up by the model from one front photo and is plausible |
+
+Figures are from a second run of `w_check.py` on the two delivered files. The first version of this report had slightly different face and light figures and wrongly counted 6 of 9 boot phases as measured.
+
+Boots in the turn: 2 phases measured the deck instead of the sole (dark share 0.11 and 0.12), 3 lost the sole (readings of 5.5, 7.7 and 8.9 cm, match 0.30 to 0.85). Those 3 phases, and the second deck phase, were checked by eye on enlarged frames: the edge of the planted sole stays on the same board within about 2 pixels of the video. The other deck phase (left boot, frames 3 to 38) was only looked at in part. `w_check.py` needs a better sole tracker before the boot numbers can be trusted in a turn.
 
 ## Faults
 1. Earmuff band: slim from the front and back, but a wide headband from the side (about 0.7 to 1.2 s and 2.2 to 2.9 s).
