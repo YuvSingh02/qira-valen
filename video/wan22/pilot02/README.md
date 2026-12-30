@@ -61,4 +61,4 @@ Order: `launch.sh` with `APPROVED=yes`, `backup.py` beside it, then `server.sh`,
 ## Unchanged
 Pilot 01 checkpoints, optimizer and base files, both Krea LoRAs and the toolkit checkout have the same hashes as before. Pilot 02 uses `/workspace/qira-wan02`, tests `/workspace/qira-wan02_test`.
 
-Preparation cost: 05:45 to about 06:35 UTC, about USD 0.55.
+Preparation cost: 05:45 to 06:27 UTC, about USD 0.46.
