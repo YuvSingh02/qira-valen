@@ -75,4 +75,4 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 
 - 2026-12-30: Wan Animate 2 test 2 on 68792158: face comparison, Blender re-render, start photo 2, one 5 s preview, backup, 15:24 to 15:42 UTC, about USD 0.20 (limit 0.25).
 
-- 2026-12-30: Wan Animate 2 test 3 on 68792158: start photo 3, Blender arm layer, one lost run, one preview, finishing, backup, 15:47 to about 16:04 UTC, about USD 0.19 (limit 0.20).
+- 2026-12-30: Wan Animate 2 test 3 on 68792158: start photo 3, Blender arm layer, one lost run, one preview, finishing, backup, 15:48 to 16:04 UTC, about USD 0.17 (limit 0.20).

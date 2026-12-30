@@ -20,7 +20,9 @@ A first run of this preview was lost: Claude stopped the server at about 70 perc
 | Fingers | No extra, missing or merged fingers seen in the frames checked |
 
 ## Limits
+- The brow on the right of the picture has a small dark peak and a greyish outer end, left over from joining the face to the bangs. To repair in the still photo before the final render.
+- The face comparison sheet shows frames before the lens finish, so the rough reflection is still visible in its last picture.
 - The ends of the arms behind the ears are hidden by her hair in this front view, so they cannot be seen there.
 - Arms and lenses are placed after generation. The marked points must be scaled for the final size, and checked again there.
 
-Cost: 15:47 to about 16:04 UTC, about USD 0.19 (limit 0.20). Waiting time of the GPU before 15:47 is not included.
+Cost: 15:48 to 16:04 UTC, about USD 0.17 (limit 0.20). Waiting time of the GPU before 15:48 is not included.
