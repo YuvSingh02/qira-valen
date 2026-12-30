@@ -1,0 +1,22 @@
+{
+ "id": "w_sway",
+ "driver": "/workspace/sg/w_sway.mp4",
+ "length": 81,
+ "frames": 81,
+ "expected_minutes": 6.5,
+ "motion_prompt": "A woman stands on a chalet deck with both hands on her hips and shifts her weight from one leg to the other, her hips swaying slowly and confidently, both boots staying planted on the boards. The camera does not move.",
+ "reference": "/workspace/wa2/grwm/start/start_w.png",
+ "model": "wan_animate_2_distill_int8_convrot.safetensors",
+ "size": [
+  576,
+  1024
+ ],
+ "steps": 10,
+ "cache": true,
+ "seed": 880501,
+ "limit_usd": 0.4,
+ "clock": "t7",
+ "fps": 30,
+ "cache_device": "cpu",
+ "character_prompt": "Character appearance description: A 25-year-old woman with a soft oval face, light green-hazel eyes, naturally soft dark brows, medium-full lips closed in a slight smile, fair skin with light natural freckles and visible skin texture, dark brown hair in a high messy bun with soft curtain bangs and a few loose strands. She wears a cropped cherry-red quilted puffer jacket with a high collar over a cream turtleneck, chocolate-brown slim snow trousers tucked into cream padded snow boots with thick black soles, and cream faux-fur earmuffs with a slim black headband. She wears no glasses, her eyes are visible.\nBackground description: The timber deck of a mountain chalet in winter, a wooden railing with snow, a stone wall at the right edge, white aspen trunks, firs and snow-covered mountains in soft morning sun."
+}
