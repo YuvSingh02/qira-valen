@@ -131,3 +131,5 @@ Status 2026-12-30 (WAN image-to-video): three tests prepared and checked, `video
 Status 2026-12-30 (WAN image-to-video test 1): three clips done, `video/wan22/i2v/2026-12-30_i2v_test1_report.md`. Skin and walking better than Pilot 02, likeness mixed, two clips get brighter and lose detail. Next gate: owner decides on the official-settings comparison. No training without approval.
 
 Status 2026-12-30 (Blender motion reference): sunglasses clip done, `video/blender_sunglasses/README.md`. Next gate: owner approves preview and Wan Animate 2 cost (about USD 0.75-1.20).
+
+Status 2026-12-30 (Wan Animate 2 test 1): preview done, `video/wan_animate2/2026-12-30_wan_animate2_test1_report.md`. Movement, hands and face good; start photo and one part of the Blender clip need repair. Next gate: owner approves repair, second preview and final 720x1280 clip. No training without approval.
