@@ -1,0 +1,26 @@
+"""Follow the front of the glasses through the clip: affine per frame, started from the known Blender motion, refined on the picture."""
+import cv2,json,sys,numpy as np
+D=sys.argv[1];J=json.load(open(sys.argv[2]));I=[cv2.imread(f'{D}/f_{k+1:05d}_.png') for k in range(120)];g=[cv2.GaussianBlur(cv2.cvtColor(i,cv2.COLOR_BGR2GRAY),(0,0),1).astype(np.float32) for i in I]
+C={k:np.array(J[str(k)],np.float32) for k in range(120)}
+def simi(A,B):
+    a,b=A.mean(0),B.mean(0);H=(A-a).T@(B-b);U,S,V=np.linalg.svd(H);R=V.T@U.T;s=S.sum()/((A-a)**2).sum();M=np.zeros((2,3),np.float32);M[:,:2]=s*R;M[:,2]=b-s*R@a;return M
+h=lambda M:np.vstack([M,[0,0,1]]).astype(np.float64)
+def box(k,Q):  # hull of the front in frame k from corner estimate
+    m=np.zeros(g[0].shape,np.uint8);cv2.fillConvexPoly(m,cv2.convexHull(Q.astype(np.int32)),255);return m
+def refine(kr,k,Mi,Qr):
+    m=cv2.dilate(box(kr,Qr),np.ones((5,5),np.uint8))
+    try: cc,W=cv2.findTransformECC(g[kr],g[k],Mi.astype(np.float32),cv2.MOTION_AFFINE,(3,60,1e-5),m,5);return cc,W
+    except cv2.error: return 0,Mi.astype(np.float32)
+def run(Q0,k0,keys=()):
+    """Q0: front quad in frame k0; returns affine from k0 to every frame"""
+    T={k0:np.eye(3)};cc={k0:1.}
+    for rng in (range(k0+1,120),range(k0-1,-1,-1)):
+        for k in rng:
+            p=k-1 if k>k0 else k+1;Mi=simi(C[p],C[k])
+            # Blender runs in its own picture position: use only the step
+            q=cv2.transform(Q0[None],T[p][:2])[0];d=C[k].mean(0)-C[p].mean(0);Mi=np.array([[1,0,d[0]],[0,1,d[1]]],np.float32)
+            c,W=refine(p,k,Mi,q);A=h(W)@T[p]
+            c2,W2=refine(k0,k,A[:2],Q0)
+            if c2>.93: A=h(W2)
+            T[k]=A;cc[k]=round(c,3)
+    return T,cc
