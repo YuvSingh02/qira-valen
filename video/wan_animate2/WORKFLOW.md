@@ -32,6 +32,7 @@ Rules learned:
 2. Settings file, see `final.json`: `size`, `length` (4n+1, at least the number of frames), `frames`, `fps`, `cache_device` (`gpu` for previews, `cpu` for full size), `limit_usd`, `clock` (file with the start time).
 3. `run.py final.json`. It refuses to start, and stops, at the cost limit.
 4. Always make a 480x848 preview first (`preview3.json`, 24 fps, 121 frames, about 5.5 min).
+   Full size 720x1280 with 153 frames takes about 31.5 min (about USD 0.35). Start `after_final.sh` as soon as Wan is running: it does steps 4 to 6 by itself.
 5. 30 fps: render the Blender clip at 30 fps and generate every frame. No interpolation is needed.
 6. Wait for `RUN_DONE` in the log before stopping the server.
 
@@ -44,7 +45,7 @@ Rules learned:
 `final_check.py` : distance to the master over time, flicker on the still wall and the whole picture, repeated or soft frames, speed against Blender, sheets of both hands and of the face. Look at the sheets, numbers alone miss finger errors.
 
 ## 6. Backup and documents
-`backup.py` : private repository only, compares the hash of every file. Then add the report, a line in `docs/cost-tracking.md` and a status line in `docs/RESUME.md`.
+`backup.py` (tests) and `backup_final.py pre|post` (final) : private repository only, compares the hash of every file. Then add the report, a line in `docs/cost-tracking.md` and a status line in `docs/RESUME.md`.
 
 ## New movement or object: what changes
 - Only another place or outfit: new start photo (2), the rest stays.
