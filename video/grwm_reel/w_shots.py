@@ -11,13 +11,13 @@ H={'side':('root',(.235,-.045,.835),(0,-.22,-1),(1,-.25,0),(.45,1,0)),'hip':('ro
 'waist':('root',(.150,-.135,1.035),(-.45,-.35,-.8),(.55,-.8,.2),(1,.6,0)),'hold':('spine01',(.165,-.300,1.235),(-.25,-.75,.35),(.45,-.25,.9),(.8,.2,-1)),
 'boots':('spine01',(.200,-.270,1.315),(-.2,-.6,.3),(.8,-.3,.5),(.8,.2,-1)),'low':('spine01',(.165,-.285,1.10),(-.25,-.85,.1),(.45,-.25,.9),(.8,.2,-1)),
 'collar':('spine01',(.105,-.150,1.285),(-.25,.15,.95),(.45,-.9,0),(.9,.1,-.9)),'neck':('neck01',(.080,-.165,1.355),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),'necklow':('neck01',(.080,-.160,1.318),(-.30,.12,.95),(.4,-.9,0),(.9,.1,-.9)),
-'ears':('head',(.165,-.045,1.455),(-.15,.05,1),(1,-.1,.1),(.9,-.1,-.8)),'cups':('spine01',(.130,-.270,1.240),(-.25,-.25,.95),(1,.05,.1),(.9,.1,-1)),
+'ears':('head',(.165,-.045,1.455),(-.15,.05,1),(1,-.1,.1),(.55,-.25,-1)),'cups':('spine01',(.130,-.275,1.075),(-.25,-.25,.95),(1,.05,.1),(.9,.1,-1)),
 'wide':('spine01',(.560,-.120,1.330),(.95,-.25,.15),(0,.25,-1),(.1,.6,-1)),'high':('spine01',(.480,-.100,1.560),(.75,-.1,.65),(0,1,-.5),(.4,.5,-1)),
-'show':('spine01',(.205,-.265,1.290),(-.55,-.2,.8),(.75,.6,.1),(.8,.2,-1)),'palm':('spine01',(.035,-.270,1.270),(-.45,-.85,.12),(0,-.1,-1),(.8,.1,-1)),'temple':('head',(.150,-.120,1.440),(-.35,.10,.93),(.9,.35,-.1),(.9,0,-1))}
-WEAR={'lounge':['Top_ivory','Shorts','Socks'],'trousers':['Top_ivory','Snow_trousers','Socks'],'boots':['Top_ivory','Snow_trousers','BOOTS'],'knit':['Knit_body','Knit_neck','Snow_trousers','BOOTS'],
+'show':('spine01',(.265,-.265,1.190),(-.55,-.2,.8),(.75,.6,.1),(.8,.2,-1)),'palm':('spine01',(.035,-.270,1.270),(-.45,-.85,.12),(0,-.1,-1),(.8,.1,-1)),'temple':('head',(.150,-.120,1.440),(-.35,.10,.93),(.9,.35,-.1),(.9,0,-1))}
+WEAR={'lounge':['Top_ivory','Shorts','Socks','Legs_skin'],'trousers':['Top_ivory','Snow_trousers','Socks'],'boots':['Top_ivory','Snow_trousers','BOOTS'],'knit':['Knit_body','Knit_neck','Snow_trousers','BOOTS'],
 'jacket':['JACKET','Snow_trousers','BOOTS'],'muffs':['JACKET','Snow_trousers','BOOTS','MUFFS'],'all':['JACKET','Snow_trousers','BOOTS','MUFFS','GLASSES']}
 SET={'BOOTS':['Snow_boots','Toecap.L','Toecap.R','Sole.L','Sole.R'],'JACKET':['Puffer_red','Puffer_collar','Knit_neck'],'MUFFS':['Earmuff.L','Earmuff.R','Earmuff_band'],'GLASSES':[o.name for o in ob if o.name.startswith('W_Sung')]}
-ALL=['Top_ivory','Shorts','Socks','Snow_trousers','Knit_body']+sum(SET.values(),[]);cam=ob['Camera_full'];cam.location=(.0107,-3.004,.98);cam.rotation_euler=(1.52367,0,0);cam.data.lens=50
+ALL=['Top_ivory','Shorts','Socks','Snow_trousers','Knit_body','Legs_skin']+sum(SET.values(),[]);cam=ob['Camera_full'];cam.location=(.0107,-3.004,.98);cam.rotation_euler=(1.52367,0,0);cam.data.lens=50
 face=[o for o in ob if o.type=='MESH' and o.data.shape_keys];gz=ob['CTRL_gaze'];pbod=ob['Body_skin'].modifiers['show']
 def shape(nm,v):
     for o in face:
@@ -64,9 +64,9 @@ def frame(S,at,f,first):
     for nm in S.get('props',[]):
         e_=ob['P_'+nm];g={s:X['wrist.'+s]+G['wrist.'+s]@(H0['finger3-1.'+s]-H0['wrist.'+s])*1.15 for s in 'LR'};R_=tq@rz(dg(n('prot')))@rx(dg(n('swing')))
         if nm.startswith('boot'): c=g[nm[-1]]+np.array([0,-.02,-.02]);R_=tq@rz(dg((1 if nm[-1]=='L' else -1)*-28+n('prot')))@rx(dg(n('swing')))
-        elif nm=='glasses': c=g['R']+tq@np.array([.085,-.02,.035]);R_=tq@rz(dg(-14+n('prot')))@ry(dg(6))
+        elif nm=='glasses': c=g['R']+tq@np.array([.055,-.02,.045]);R_=tq@rz(dg(-14+n('prot')))@ry(dg(6))
         elif nm=='muffs': c=(g['L']+g['R'])/2+tq@np.array([0,-.01,-.02])
-        else: c=(g['L']+g['R'])/2+tq@np.array([0,-.025,.0])
+        else: c=(g['L']+g['R'])/2+tq@np.array([0,.030,-.035])
         e_.rotation_mode='QUATERNION';e_.matrix_world=Matrix.Translation(Vector(c.tolist()))@Matrix(R_.tolist()).to_4x4()
     return {s:(ank[s],wr[s]) for s in 'LR'}
 r=sc.render;r.use_motion_blur=False;r.image_settings.file_format='PNG';p=bpy.context.preferences.addons['cycles'].preferences
@@ -81,7 +81,7 @@ for ID in IDS:
     for n in ALL: ob[n].hide_render=n not in vis
     for o in ob:
         if o.name.startswith('P_'): o.hide_render=not any(o.name.startswith('P_'+q) for q in S.get('props',[]))
-    pbod.vertex_group='showl' if S['wear']=='lounge' else 'show'
+    pbod.vertex_group='showl' if S['wear'] in('lounge','trousers','boots') else 'show'
     for s in 'LR':
         cu=S.get('fing',1.);[setattr(pb[n_],'rotation_quaternion',Quaternion((1,0,0,0)).slerp(q,cu)) for n_,q in FING[s].items()]
     cam.data.lens=90 if S['close'] else 50;cam.data.shift_y=.4 if S['close'] else 0;at=track(S);L=S['len']

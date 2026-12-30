@@ -10,11 +10,12 @@ exec(open('w_dress.py').read().replace("bpy.ops.wm.save_as_mainfile(filepath='w.
 k2=bod.vertex_groups.new(name='showl')
 for v in bod.data.vertices:
     g=max(v.groups,key=lambda q:q.weight,default=None);n=gn.get(g.group,'') if g else ''
-    if n.startswith(('finger','metacarpal','wrist')) or (rest[v.index][2]>1.335 and abs(rest[v.index][0])<.12) or rest[v.index][2]<.86 and abs(rest[v.index][0])<.30: k2.add([v.index],1,'REPLACE')
+    if n.startswith(('finger','metacarpal','wrist')) or (rest[v.index][2]>1.335 and abs(rest[v.index][0])<.12) or (rest[v.index][2]>1.30 and abs(rest[v.index][0])<.12): k2.add([v.index],1,'REPLACE')
 ivory=mat('Ivory_top',(.80,.76,.68),.85,.2,(260,.25));grey=mat('Grey_shorts',(.36,.36,.37),.9,.2,(200,.2));oat=mat('Oat_socks',(.55,.46,.35),.95,.3,(220,.5));gb=mat('Glasses_black',(.012,.012,.013),.25);knit2=mat('Knit_body',(.74,.67,.56),.9,.3,(160,.5))
-shell('Top_ivory',jk,lambda i,p:.007,ivory,3);shell('Knit_body',jk,lambda i,p:.018,knit2,14)
+shell('Top_ivory',{i for i in jk if P[i][2]<1.352 or isarm[i]>=.5},lambda i,p:.007,ivory,3);shell('Knit_body',jk,lambda i,p:.018,knit2,14)
 shell('Shorts',{i for i in tg if .72<P[i][2]<1.03 and isarm[i]<.3},lambda i,p:.014+.010*max(0,(.88-p[2])/.16),grey,8)
 shell('Socks',{i for i in ft if P[i][2]<.27},lambda i,p:.007,oat,20,2,.3)
+sk=ob['Body_skin'].data.materials[0];shell('Legs_skin',{i for i in body if .06<P[i][2]<.84 and isarm[i]<.2},lambda i,p:.001,sk,1,2,.8)
 for n,v,f in GL:
     me=bpy.data.meshes.new('W_'+n);me.from_pydata([tuple(x) for x in v],[],f);o=ob.new('W_'+n,me);sc.collection.objects.link(o);me.materials.append(gb);onhead(o)
 # ---- held items: one empty each, meshes relative to where the hands hold them
