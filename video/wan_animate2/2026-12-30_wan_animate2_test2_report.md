@@ -23,7 +23,7 @@ Distance to the approved V2 master (dlib, lower is closer, noise about 0.05). Pr
 ## Result
 | Check | Finding |
 |---|---|
-| Face | Fixed for the most part: 0.42 to about 0.25 |
+| Face | Better: 0.42 to about 0.25 in open-eyed frames (1.4 to 1.8 s); 0.45 to 0.37 on average before the glasses go on, which includes the frames where she looks down |
 | Glasses on forehead | Fixed |
 | Faint patches on the top | Fixed |
 | Arms of the glasses | Half fixed. Visible while held. From about 2.2 to 3.9 s they hang down beside her cheeks instead of running back to her ears. Copied by Wan from the start photo; in Blender they are hidden behind her head. |
@@ -39,4 +39,4 @@ Distance to the approved V2 master (dlib, lower is closer, noise about 0.05). Pr
 3. Cover the lenses in the finished frames with a plain dark tint that follows the frame, since Wan invents the reflection.
 4. One more preview (about USD 0.15), then the final clip.
 
-Cost: 15:24 to 15:45 UTC, about USD 0.23 (limit 0.25).
+Cost: 15:24 to 15:42 UTC, about USD 0.20 (limit 0.25).
