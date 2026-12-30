@@ -143,3 +143,5 @@ Status 2026-12-30 (final sunglasses video): done, `video/wan_animate2/2026-12-30
 Status 2026-12-30 (10-second Stage A): done, `video/wan_animate2/2026-12-30_ten_second_stageA_report.md`. 30 FPS plus RIFE recommended, native 60 stutters. Next gate: owner approves Stage B (720x1280). No training without approval.
 
 Status 2026-12-31 (10-second video): done, `video/wan_animate2/2026-12-31_ten_second_final_report.md`. Reusable steps and failed approaches: `video/wan_animate2/WORKFLOW.md`. Next gate: owner reviews the videos. No training without approval.
+
+Status 2026-12-31 (GRWM Reel): movement test done, `video/grwm_reel/2026-12-31_motion_test_report.md`. Next gate: owner approves the rest of Stage A. No training without approval.

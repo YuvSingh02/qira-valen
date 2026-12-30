@@ -82,3 +82,5 @@ Instance 67773031, RTX PRO 5000 Blackwell 48 GB, $0.734/hour (rate given by the 
 - 2026-12-30: 10-second continuity test, Stage A (480x848) on 68792158: Blender movement, three 10-second section runs, frame rate tests, finishing, backup, about 68 min, about USD 0.75 (limit 1.00).
 
 - 2026-12-31: 10-second video, Stage B (720x1280, 30 FPS and interpolated 60 FPS) on 68792158: grip and smirk test, two full-size sections, finishing, checks, backup, about 94 min, about USD 1.03 (limit 1.25).
+
+- 2026-12-31: GRWM Reel, full-body movement test (sway, turn) on 68792158: six start photos, two Blender clips, two previews at 576x1024, 1,187 s, about USD 0.22 (limit 0.40). Idle time during preparation not included.
