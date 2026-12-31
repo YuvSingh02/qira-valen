@@ -23,7 +23,7 @@ for n,a,k in C:
         G=sorted(glob.glob(str(D6/'*.png')));assert len(G) in(2*k-1,2*k),(n,len(G));P60+=[(n,j/60,G[min(j,len(G)-1)]) for j in range(2*k)]
 fps=30 if PRE else 60
 # ---- falling snow: one continuous flurry, small and light, three depths
-rng=np.random.default_rng(7);N=110;dep=rng.uniform(0,1,N)**1.6;X0=rng.uniform(-60,W+60,N);Y0=rng.uniform(0,H+80,N);vy=70+190*dep;am=rng.uniform(8,30,N);fr=rng.uniform(.25,.7,N);ph=rng.uniform(0,6.28,N);rad=1.0+2.3*dep;op=.30+.38*rng.uniform(0,1,N)
+rng=np.random.default_rng(7);N=170;dep=rng.uniform(0,1,N)**1.6;X0=rng.uniform(-60,W+60,N);Y0=rng.uniform(0,H+80,N);vy=70+190*dep;am=rng.uniform(8,30,N);fr=rng.uniform(.25,.7,N);ph=rng.uniform(0,6.28,N);rad=1.5+2.9*dep;op=.45+.42*rng.uniform(0,1,N)
 def dots(im,xs,ys,rs,os_,dy=0,dx=0):
     L=np.zeros((H,W),np.float32)
     for x,y,r,o,vy_,vx_ in zip(xs,ys,rs,os_,np.broadcast_to(dy,np.shape(xs)),np.broadcast_to(dx,np.shape(xs))):
