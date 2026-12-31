@@ -147,3 +147,5 @@ Status 2026-12-31 (10-second video): done, `video/wan_animate2/2026-12-31_ten_se
 Status 2026-12-31 (GRWM Reel): movement test done, `video/grwm_reel/2026-12-31_motion_test_report.md`. Next gate: owner approves the rest of Stage A. No training without approval.
 
 Status 2026-12-31 (GRWM Reel): Stage A complete, `video/grwm_reel/2026-12-31_stageA_report.md`. Next gate: owner reviews the low-resolution Reel and approves Stage B. No training without approval.
+
+Status 2026-12-31 (GRWM Reel): Stage B complete, `video/grwm_reel/2026-12-31_stageB_final_report.md`. Final 30 and 60 FPS files delivered, private backup verified, nothing published. Next gate: owner reviews the Reel. No training without approval.

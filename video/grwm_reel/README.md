@@ -13,3 +13,7 @@ One locked terrace picture, one start photo per outfit stage and distance, one B
 | 8 | `backup_a.py` | Private backup, every hash compared |
 
 "Close" shots use the same camera position with a 1.8x tighter crop of the same picture; she also stands 30 cm nearer. The camera itself never moves.
+
+
+## Stage B (final, 720x1280)
+Same steps with new scripts: `shotsB.py` (movements), `refsB.py`, `matteB.py`, `hipband.py`, `legfix.py` (start photos), `selectB.json` + `wanqB.py` (queue with cost stop), `cutsB.json` + `finB.py` (edit, 60 FPS, snow, breath), `checkB.py`, `backup_b.py`, then `verify_b.py`. Clothes that must stay the same are the same pixels in every start photo. Results: `2026-12-31_stageB_final_report.md`.

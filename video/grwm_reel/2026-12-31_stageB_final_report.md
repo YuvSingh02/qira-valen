@@ -26,6 +26,8 @@ Close with visible eyes: 0.26 to 0.44. Full body with visible eyes, facing the c
 - Turn photos with diamond-quilted boots, sunglasses photo with a ragged sleeve: photos made again before any video.
 - Shots 13, 14, 18, 20: a step in the hip line where master trousers and painted part meet. An automatic warp made it worse and was dropped; a light Krea touch-up of the hip band worked (`hipband.py`), four shots made again.
 - First private backup stopped: disk full, because files were copied first. Now links are used.
+- The second backup run reported about 1,000 files as bad. False alarm: `repo_info` returns a shortened list for large repositories. `verify_b.py` reads the full listing: 3,473 of 3,473 files present, every hash equal, repository private.
+
 28 video runs, 23 used.
 
 ## Method, new parts
@@ -33,4 +35,4 @@ Close with visible eyes: 0.26 to 0.44. Full body with visible eyes, facing the c
 Rule learned: clothes that must stay the same have to be the same pixels in the start photos. Words alone are not enough.
 
 ## Cost
-Counted from the end of Stage A (23:17 UTC) with all idle time and retries; the final figure is in `docs/cost-tracking.md`. Storage and traffic charges are not included.
+23:17 to 02:36 UTC, 199 min including idle time and retries, at USD 0.662/h: about USD 2.20 (limit 3.50). Storage and traffic charges are not included.
