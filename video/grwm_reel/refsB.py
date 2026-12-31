@@ -38,6 +38,7 @@ for n,(k,t) in enumerate(D.items(),1):
     else: cv2.ellipse(d,(hx,ytop+40),(140,215),0,0,360,255,-1)
     if k in UP and not c: d[820:]=np.where(cv2.dilate(m,e(41))[820:]>0,255,0);cv2.rectangle(d,(290,640),(575,755),255,-1)
     if k in JK: d[yh+70:]=np.where(cv2.dilate(m,e(61))[yh+70:]>0,255,0)
+    if k=='s17': w_=np.zeros_like(m);w_[560:1200,:520]=m[560:1200,:520];d=np.maximum(d,cv2.dilate(w_,e(201)));d[:300]=np.where(d[:300]>0,d[:300],0)
     if k in('s15','s16'): d=np.maximum(d,cv2.dilate(m,e(121)));xs=np.where(m[1150:].any(0))[0];d[1230:1530,max(0,xs[0]-95):xs[-1]+95]=255
     cv2.imwrite(P+f'refB_{k}_i.png',i);cv2.imwrite(P+f'refB_{k}_m.png',d);cv2.imwrite(P+f'refB_{k}_b.png',b);J.append(dict(id=k,init=P+f'refB_{k}_i.png',mask=P+f'refB_{k}_m.png',base=P+f'refB_{k}_b.png',prompt=A+t+T,seeds=[995000+n*20+OFF+j for j in range(1,NS+1)],denoise=.78 if c else .745,lora=.8,out=P+'refsB'))
 json.dump(J,open(P+'refsB.json','w'),ensure_ascii=False,indent=1);R=[]
