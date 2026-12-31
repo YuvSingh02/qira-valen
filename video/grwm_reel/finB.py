@@ -39,9 +39,16 @@ def puff(im,t):
     if not k.any(): return im
     b=np.zeros((H//8,W//8),np.float32);np.add.at(b,(np.clip(y[k]/8,0,H//8-1).astype(int),np.clip(x[k]/8,0,W//8-1).astype(int)),o[k]);b=cv2.resize(cv2.GaussianBlur(b,(0,0),3.2),(W,H),interpolation=cv2.INTER_CUBIC);b=1-np.exp(-b*1.5);im=im*(1-.62*b[...,None])+np.array([250,246,243],np.float32)*.62*b[...,None]
     return dots(im,x[k],y[k],(rr*s)[k].clip(.6,11),(o/np.sqrt(np.clip(s,1,9)))[k],(dvy*np.exp(-2.2*a)*s/45)[k],(dvx*np.exp(-2.2*a)*s/45)[k])
+BR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'breath.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'breath.json')) else {}
+nz=np.random.default_rng(5);NZ=[cv2.GaussianBlur(nz.normal(0,1,(H//4,W//4)).astype(np.float32),(0,0),s_) for s_ in (5,11,22)];NZ=sum(a/a.std()*w_ for a,w_ in zip(NZ,(.5,.8,1.)))
+def breath(im,t,e):  # cold breath: a soft cloud that leaves the mouth, grows, drifts and fades
+    a=t-e['t0']
+    if a<=0 or a>1.1: return im
+    g=1-np.exp(-3.2*a);cx,cy=e['x']+e['dx']*g,e['y']+e['dy']*g-14*a;rx,ry=16+92*g,11+58*g;yy,xx=np.mgrid[0:H//4,0:W//4].astype(np.float32)*4;d=((xx-cx)/rx)**2+((yy-cy)/ry)**2;n_=np.roll(NZ,(int(-30*a),int(14*a)),(0,1));m=np.clip(np.exp(-d*1.25)*(1+.55*n_),0,1.4)*np.clip(a/.07,0,1)*np.clip((1.1-a)/.75,0,1)*e.get('o',.5);m=cv2.resize(cv2.GaussianBlur(m,(0,0),1.2),(W,H),interpolation=cv2.INTER_CUBIC)[...,None].clip(0,.75);return im*(1-m)+np.array([246,243,241],np.float32)*m
 def make(q):
     i,(n,t,f)=q;g=i/fps;im=cv2.imread(f).astype(np.float32)
     if BL and base(n)=='b_s20': im=puff(im,t)
+    for e_ in BR.get(base(n),[]): im=breath(im,t,e_)
     y=(Y0+vy*g)%(H+80)-40;x=(X0+16*g*(.4+dep)+am*np.sin(6.283*fr*g+ph)+60)%(W+120)-60;return dots(im,x,y,rad,op,vy/75).clip(0,255).astype(np.uint8)
 enc=lambda r,o:subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(r),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-crf','15','-preset','slow','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',o],stdin=subprocess.PIPE)
 E=[(1,enc(30,OUT+'_30fps.mp4'))] if PRE else [(2,enc(30,OUT+'_30fps.mp4')),(1,enc(60,OUT+'_60fps.mp4'))];S=[]
