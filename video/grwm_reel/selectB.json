@@ -1,6 +1,10 @@
 {
  "h1": "refsB_f/h1_995022.png",
- "h2": "refs_f/s01_990711.png",
+ "h2": {
+  "ref": "refs_f/s01_legs.png",
+  "tag": "_2",
+  "seed": 890761
+ },
  "s02": "refsB_f/s02_995041.png",
  "s03": "refs_f/s04_990032.png",
  "s04": "refs_f/s04_990032.png",
