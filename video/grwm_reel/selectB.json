@@ -16,14 +16,26 @@
  "s10": "refsB_f/s10_995101.png",
  "s11": "refsB_f/s11_995123.png",
  "s12": "refsB_f/s11_995123.png",
- "s13": "refsB_f/s13_995142.png",
- "s14": "refsB_f/s14_995161.png",
- "s18": "refsB_p/s18_995241.png",
+ "s13": {
+  "ref": "refsB_h/s13_996001.png",
+  "tag": "_2"
+ },
+ "s14": {
+  "ref": "refsB_h/s14_996001.png",
+  "tag": "_2"
+ },
+ "s18": {
+  "ref": "refsB_h/s18_996001.png",
+  "tag": "_2"
+ },
  "s19": "refsB_p/s19_995261.png",
- "s20": "refsB_p/s20_995282.png",
+ "s20": {
+  "ref": "refsB_h/s20_996001.png",
+  "tag": "_2"
+ },
  "s21": "refsB_p/s19_995261.png",
  "s22": "refsB_p/s19_995261.png",
  "s15": "refsB_f/s15_995194.png",
  "s16": "refsB_f/s15_995194.png",
- "s17": "refsB_f/s17_995231.png"
+ "s17": "refsB_h/s17_996001.png"
 }
