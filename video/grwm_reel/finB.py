@@ -33,11 +33,11 @@ def dots(im,xs,ys,rs,os_,dy=0,dx=0):
     return im*(1-L[...,None])+np.array([252,248,244],np.float32)*L[...,None]
 BL=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'blow.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'blow.json')) else None
 if BL:
-    r2=np.random.default_rng(11);M=1500;te=BL['t0']+r2.beta(1.3,2.2,M)*BL['dur'];sx=r2.normal(0,BL['sx'],M);sy=r2.normal(0,BL['sy'],M);an=r2.uniform(0,6.283,M);sp=r2.gamma(2.,.5,M);dvx=np.cos(an)*sp*95;dvy=np.sin(an)*sp*70-55;vz=r2.uniform(.5,2.1,M);rr=r2.uniform(.7,2.0,M);oo=r2.uniform(.35,.9,M);li=r2.uniform(.45,.95,M)
+    r2=np.random.default_rng(11);M=2600;te=BL['t0']+r2.beta(1.3,2.2,M)*BL['dur'];sx=r2.normal(0,BL['sx'],M);sy=r2.normal(0,BL['sy'],M);an=r2.uniform(0,6.283,M);sp=r2.gamma(2.,.5,M);dvx=np.cos(an)*sp*290;dvy=np.sin(an)*sp*200-70;vz=r2.uniform(.3,2.0,M);rr=.8+1.9*r2.beta(1.2,3.,M);oo=r2.uniform(.35,.9,M);li=r2.uniform(.6,1.25,M)
 def puff(im,t):
     a=t-te;k=(a>0)&(a<li);s=1/np.clip(1-vz*a*.62,.18,9);drag=(1-np.exp(-2.2*np.clip(a,0,9)))/2.2;x=BL['x']+(sx+dvx*drag*1.6)*s;y=BL['y']+(sy+dvy*drag*1.5+130*a*a)*s+18*a;o=oo*np.clip((li-a)/.3,0,1)*np.clip(a/.03,0,1)
     if not k.any(): return im
-    b=np.zeros((H//8,W//8),np.float32);np.add.at(b,(np.clip(y[k]/8,0,H//8-1).astype(int),np.clip(x[k]/8,0,W//8-1).astype(int)),o[k]);b=cv2.resize(cv2.GaussianBlur(b,(0,0),3.2),(W,H),interpolation=cv2.INTER_CUBIC);b=1-np.exp(-b*1.5);im=im*(1-.62*b[...,None])+np.array([250,246,243],np.float32)*.62*b[...,None]
+    b=np.zeros((H//8,W//8),np.float32);np.add.at(b,(np.clip(y[k]/8,0,H//8-1).astype(int),np.clip(x[k]/8,0,W//8-1).astype(int)),o[k]);b=cv2.resize(cv2.GaussianBlur(b,(0,0),5.5),(W,H),interpolation=cv2.INTER_CUBIC);b=1-np.exp(-b*1.1);im=im*(1-.45*b[...,None])+np.array([250,246,243],np.float32)*.45*b[...,None]
     return dots(im,x[k],y[k],(rr*s)[k].clip(.6,11),(o/np.sqrt(np.clip(s,1,9)))[k],(dvy*np.exp(-2.2*a)*s/45)[k],(dvx*np.exp(-2.2*a)*s/45)[k])
 BR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'breath.json'))) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'breath.json')) else {}
 nz=np.random.default_rng(5);NZ=[cv2.GaussianBlur(nz.normal(0,1,(H//4,W//4)).astype(np.float32),(0,0),s_) for s_ in (5,11,22)];NZ=sum(a/a.std()*w_ for a,w_ in zip(NZ,(.5,.8,1.)))
